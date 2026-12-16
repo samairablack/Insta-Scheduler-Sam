@@ -82,23 +82,41 @@ Instagram downloads your media from this same site.
 
 ### 3. Get an Instagram access token
 
-1. Go to [developers.facebook.com/apps](https://developers.facebook.com/apps) and choose
-   **Create app**. Pick the use case for **managing messaging and content on Instagram**,
-   then finish the wizard. Any app name will do.
-2. In the app dashboard, open the Instagram product's **API setup with Instagram login**
-   page.
-3. In the **Generate access tokens** section, click **Add account** and log in with
-   your Instagram Business account. Approve the permissions; it needs
-   `instagram_business_basic`, `instagram_business_content_publish` and
-   `instagram_business_manage_insights` (the last one is for the Insights page).
-4. Click **Generate token** next to your account and copy it. Tokens generated here are
-   *long-lived*, so they last 60 days, and the weekly refresh job keeps renewing them.
+Meta now sets up new apps with **Unified Login**. Older apps may still offer
+"Instagram login" instead; see the note at the end of this step. The scheduler works
+with either kind of token and detects which one you've given it.
 
-> You're the app's owner and you're posting to your own account, so the app can stay in
-> development mode; App Review is only for apps that other people log into. If Meta
-> says your account isn't authorized, add it under **App roles → Roles → Instagram
-> testers**, then accept the invite in Instagram under *Settings → Website permissions →
-> Apps and websites*.
+**You need a business portfolio** (free, no verification) at
+[business.facebook.com](https://business.facebook.com). Your app must belong to it, and
+so must your Instagram account. To add the Instagram account: in Business settings, go
+to **Accounts → Instagram accounts → Add** and log in to Instagram. If the *API setup
+with Unified login* option doesn't appear in your app, this is usually why.
+
+1. Go to [developers.facebook.com/apps](https://developers.facebook.com/apps) and choose
+   **Create app**. Pick the use case **Manage messaging & content on Instagram**, and
+   connect your business portfolio when asked. Any app name will do.
+2. Open **Use cases → Customize** (on the Instagram use case) → **API setup with
+   Unified login**.
+3. Under **1. Configure your app**, click **Create new configuration**. Make sure it
+   includes `instagram_basic`, `instagram_content_publish` and `instagram_manage_insights`.
+   You can remove the ads permissions. If you're offered a token setting, choose
+   **never expire**. Save, and make sure the configuration is selected.
+4. Under **2. Generate access tokens**, click **Add account** and add your Instagram
+   username as an **Instagram Tester**.
+5. Accept the invite on **instagram.com in a web browser**, not the app: go to
+   *Settings → Website permissions → Apps and websites → Tester invites*.
+6. Back in the dashboard, refresh the page and click **Generate token** next to your
+   account. Log in, pick your business portfolio and Instagram account, and finish.
+   **Copy the token straight away**, because Meta only shows it once.
+
+You're posting to your own account, so the app can stay **unpublished** (development
+mode); App Review is only for apps that other people log into.
+
+> **Older apps with "API setup with Instagram login":** add your account under
+> *Generate access tokens*, approve `instagram_business_basic`,
+> `instagram_business_content_publish` and `instagram_business_manage_insights`, and
+> generate a token (it starts with `IG`). These last 60 days; the weekly job renews them
+> (see step 7).
 
 ### 4. Add the token to GitHub
 
@@ -117,6 +135,7 @@ In your repo, open **Settings → Secrets and variables → Actions**.
 | `TIMEZONE` | `America/Toronto` | Time zone for times you type into `schedule.csv` by hand without an offset. The dashboard always saves an exact offset. |
 | `LATE_LIMIT_HOURS` | `12` | Stories more than this many hours overdue are skipped instead of posted. |
 | `MEDIA_BASE_URL` | your Pages URL | Only set this if your media is hosted somewhere else. |
+| `IG_ACCOUNT` | (first account) | Your Instagram username, only needed if your token covers more than one account. |
 
 ### 5. Test it
 
@@ -140,9 +159,13 @@ them**. Then choose **Check setup → Run workflow**. In the log you should see:
    connect**. Owner and repo are filled in for you. The token is saved only in that
    browser. Do this once on each device you use, e.g. your phone and your laptop.
 
-### 7. (Recommended) Let the token renew itself
+### 7. (Only for "IG…" tokens) Let the token renew itself
 
-When Instagram renews a token it may issue a new one. To let the weekly job save that
+With **Unified Login** and a token set to *never expire*, you can skip this step. The
+weekly job just checks the token still works and emails you (via GitHub) if it stops.
+
+Instagram Login tokens (starting with `IG`) last 60 days. When Instagram renews a token,
+it may issue a new one. To let the weekly job save that
 new token automatically, create a second fine-grained token limited to the same repo with
 **Secrets: Read and write**, and add it as a repository secret named **`GH_PAT`**.
 
@@ -172,8 +195,9 @@ from the dashboard.
 The analysis uses a few short requests a week. Without a key, the Insights page still
 works and the weekly summary is written from the statistics alone.
 
-> **Already set up before this version?** Generate a new Instagram token with the
-> `instagram_business_manage_insights` permission (step 3) and paste it into the
+> **Already set up before this version?** Make sure your Instagram token includes the
+> insights permission (`instagram_manage_insights`, or `instagram_business_manage_insights`
+> for "IG…" tokens). If not, generate a new one (step 3) and paste it into the
 > `IG_ACCESS_TOKEN` secret. Otherwise stories still post, but the Insights page stays empty.
 
 ---
@@ -388,6 +412,8 @@ promo2,2027-01-10 18:30,media/promo2.mp4,uses the TIMEZONE variable
 | *Waiting for upload* | GitHub Pages hasn't published the file yet, usually for 1–2 minutes after upload. Check **Settings → Pages** is on. It retries automatically. |
 | `account type: MEDIA_CREATOR` in *Check setup* | Switch the Instagram account to Business (see *Before you start*). |
 | `Invalid OAuth access token` / `code 190` | The token expired or was revoked. Generate a new one (step 3) and update `IG_ACCESS_TOKEN`. |
+| "This token has no Instagram account assigned" | Generate the token again and tick your Instagram account when Meta asks which accounts to share. The account must be in the same business portfolio as the app. |
+| No *API setup with Unified login* option in Meta | The app isn't connected to a business portfolio. Create one at business.facebook.com and connect the app to it under *App settings → Basic*. |
 | Error mentioning the media/format | Images must be JPEG (the dashboard converts them). Videos should be MP4/MOV under 60 s. |
 | Insights page stays empty | Your Instagram token needs the `instagram_business_manage_insights` permission: generate a new token (step 3) and update `IG_ACCESS_TOKEN`. Numbers appear about an hour after a story posts. |
 | "Too few viewers" on stories | Instagram hides numbers for stories with very few viewers. Nothing to fix; they're skipped in averages. |

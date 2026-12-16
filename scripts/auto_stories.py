@@ -567,7 +567,7 @@ def make_story(kind: str, data: dict, key: str, rec: dict, post: bool = True) ->
         return url
     if not Ctx.ig_id:
         acct = ig.get_account()
-        Ctx.ig_id = str(acct.get("user_id") or acct.get("id"))
+        Ctx.ig_id = acct["user_id"]
     media_id = ig.publish_story(rec, Ctx.ig_id, url, is_video=False)
     rec.update(state="posted", posted_at=ig.iso(now_utc()), error=None)
     rec.pop("container_id", None)

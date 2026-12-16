@@ -19,8 +19,8 @@ How it works
     recommend; it cannot invent new actions or numbers. Nothing is applied
     automatically: you click Apply in the dashboard.
 
-Environment: IG_ACCESS_TOKEN (needs the instagram_business_manage_insights
-permission), ANTHROPIC_API_KEY (optional), AI_MODEL (default claude-haiku-5-5).
+Environment: IG_ACCESS_TOKEN (needs the instagram_manage_insights permission with
+Unified Login, or instagram_business_manage_insights with Instagram Login), ANTHROPIC_API_KEY (optional), AI_MODEL (default claude-haiku-5-5).
 """
 from __future__ import annotations
 
@@ -191,7 +191,7 @@ def fetch_story_metrics(media_id: str) -> dict:
     except ig.ApiError:
         pass
     if not out:
-        raise ig.ApiError("No insights returned (does the token have the instagram_business_manage_insights permission?)")
+        raise ig.ApiError("No insights returned (does the token have the instagram_manage_insights permission?)")
     return out
 
 

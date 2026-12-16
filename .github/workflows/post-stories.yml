@@ -30,6 +30,7 @@ jobs:
         id: auto
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNT: ${{ vars.IG_ACCOUNT }}
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TEAM_ID: ${{ vars.TEAM_ID }}
@@ -44,6 +45,7 @@ jobs:
         if: always()
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNT: ${{ vars.IG_ACCOUNT }}
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
           TIMEZONE: ${{ vars.TIMEZONE }}
           LATE_LIMIT_HOURS: ${{ vars.LATE_LIMIT_HOURS }}
@@ -53,6 +55,7 @@ jobs:
         if: always()
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNT: ${{ vars.IG_ACCOUNT }}
         run: python scripts/insights.py collect
 
       - name: Save status

@@ -21,7 +21,9 @@ Environment variables:
     TIMEZONE          used for post_at values without a UTC offset
                       (default America/Toronto)
     LATE_LIMIT_HOURS  skip stories more than this many hours overdue (default 12)
-    IG_API_HOST       default https://graph.instagram.com (Instagram Login)
+    IG_ACCOUNT        optional: Instagram username to post as, if the token covers several accounts
+    IG_API_HOST       normally automatic: graph.instagram.com for Instagram Login tokens
+                      (they start with "IG"), graph.facebook.com for Unified Login tokens
     IG_API_VERSION    default v26.0
     DRY_RUN           "1" to log what would happen without posting
 """
@@ -43,9 +45,15 @@ ROOT = Path(__file__).resolve().parent.parent
 SCHEDULE_FILE = ROOT / "schedule.csv"
 STATUS_FILE = ROOT / "status.json"
 
-API_HOST = (os.environ.get("IG_API_HOST") or "https://graph.instagram.com").rstrip("/")
-API_VERSION = os.environ.get("IG_API_VERSION") or "v26.0"
 TOKEN = (os.environ.get("IG_ACCESS_TOKEN") or "").strip()
+# Two kinds of token work:
+#  * Unified Login (Meta's setup for new apps): a business "system user" token, used on graph.facebook.com
+#  * Instagram Login (older apps): an Instagram user token starting with "IG", used on graph.instagram.com
+API_HOST = (os.environ.get("IG_API_HOST")
+            or ("https://graph.instagram.com" if TOKEN.startswith("IG") else "https://graph.facebook.com")).rstrip("/")
+LOGIN_TYPE = "Instagram Login" if "graph.instagram.com" in API_HOST else "Unified Login"
+API_VERSION = os.environ.get("IG_API_VERSION") or "v26.0"
+IG_ACCOUNT = (os.environ.get("IG_ACCOUNT") or "").strip().lstrip("@").lower()
 TZ = ZoneInfo(os.environ.get("TIMEZONE") or "America/Toronto")
 LATE_LIMIT = timedelta(hours=float(os.environ.get("LATE_LIMIT_HOURS") or 12))
 DRY_RUN = (os.environ.get("DRY_RUN") or "").lower() in ("1", "true", "yes")
@@ -169,8 +177,30 @@ def api(method: str, path: str, params: dict | None = None) -> dict:
     return body
 
 
+def list_accounts() -> list[dict]:
+    """Instagram accounts this token can post to, as [{user_id, username, account_type}]."""
+    if LOGIN_TYPE == "Instagram Login":
+        a = api("GET", "me", {"fields": "user_id,username,account_type"})
+        return [{"user_id": str(a.get("user_id") or a.get("id")), "username": a.get("username"),
+                 "account_type": a.get("account_type")}]
+    # Unified Login: /me is the business's system user, so ask which Instagram accounts it was given
+    res = api("GET", "me/assigned_instagram_accounts", {"fields": "id,username", "limit": 50})
+    return [{"user_id": str(a["id"]), "username": a.get("username"), "account_type": None}
+            for a in res.get("data", []) if a.get("id")]
+
+
 def get_account() -> dict:
-    return api("GET", "me", {"fields": "user_id,username,account_type"})
+    accounts = list_accounts()
+    if not accounts:
+        raise ApiError("This token has no Instagram account assigned. Generate the token again and "
+                       "tick your Instagram account when Meta asks which accounts to share.")
+    if IG_ACCOUNT:
+        for a in accounts:
+            if IG_ACCOUNT in ((a.get("username") or "").lower(), a["user_id"]):
+                return a
+        raise ApiError(f"The IG_ACCOUNT variable is @{IG_ACCOUNT}, but the token only covers: "
+                       + ", ".join("@" + (a.get("username") or a["user_id"]) for a in accounts))
+    return accounts[0]
 
 
 def container_info(cid: str) -> dict:
@@ -226,18 +256,25 @@ def publish_story(st: dict, ig_id: str, url: str, is_video: bool) -> str | None:
 # --------------------------------------------------------------------------- #
 def check_setup() -> int:
     ok = True
-    log(f"API host: {API_HOST}/{API_VERSION}")
+    log(f"Token type: {LOGIN_TYPE} · API host: {API_HOST}/{API_VERSION}")
     log(f"Media base URL: {media_base_url()}")
     if not TOKEN:
         log("❌ IG_ACCESS_TOKEN secret is missing.")
         return 1
     try:
         acct = get_account()
+        others = [a for a in list_accounts() if a["user_id"] != acct["user_id"]]
     except ApiError as e:
         log(f"❌ Token check failed: {e}")
         return 1
-    log(f"✅ Connected to @{acct.get('username')} (id {acct.get('user_id')}), "
-        f"account type: {acct.get('account_type')}")
+    log(f"✅ Connected to @{acct.get('username')} (id {acct.get('user_id')})"
+        + (f", account type: {acct['account_type']}" if acct.get("account_type") else ""))
+    if others:
+        log("ℹ️  The token also covers " + ", ".join("@" + (a.get("username") or a["user_id"]) for a in others)
+            + ". To post as a different one, set the IG_ACCOUNT variable to its username.")
+    if acct.get("account_type") is None:
+        log("ℹ️  Make sure this is a Business account: Instagram only allows story publishing "
+            "through the API for Business accounts.")
     if acct.get("account_type") not in (None, "BUSINESS"):
         ok = False
         log("⚠️  Instagram only allows story publishing through the API for Business "
@@ -300,7 +337,7 @@ def run() -> int:
         log(f"Could not reach the Instagram account: {e}")
         save_status(status)
         return 1
-    ig_id = str(acct.get("user_id") or acct.get("id"))
+    ig_id = acct["user_id"]
     log(f"Posting as @{acct.get('username')} ({len(due)} due)")
 
     had_error = False

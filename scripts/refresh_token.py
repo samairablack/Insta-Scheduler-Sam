@@ -2,6 +2,11 @@
 """
 Keep the Instagram access token alive.
 
+Unified Login tokens (Meta's setup for new apps) are business "system user" tokens.
+If you chose "never expire" when creating the configuration, there is nothing to
+renew: this job just checks the token still works and fails loudly (GitHub emails
+you) if it doesn't. The rest of this file is for Instagram Login tokens ("IG..."):
+
 Long-lived Instagram tokens last 60 days. Refreshing one (it must be at least
 24 hours old) gives a token valid for another 60 days. This script refreshes
 the token and, if Instagram returns a new token string, saves it back into
@@ -67,9 +72,29 @@ def save_secret(value: str) -> None:
         sys.exit(f"❌ Couldn't update the {SECRET_NAME} secret (HTTP {put.status_code}).")
 
 
+def check_unified() -> None:
+    try:
+        r = requests.get("https://graph.facebook.com/v26.0/me/assigned_instagram_accounts",
+                         params={"fields": "id,username", "access_token": TOKEN}, timeout=60)
+    except requests.RequestException as e:
+        sys.exit(f"Network error checking the token ({type(e).__name__})")
+    body = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
+    if r.status_code != 200:
+        msg = (body.get("error") or {}).get("message") or r.text[:300]
+        sys.exit(f"❌ The Instagram token no longer works (HTTP {r.status_code}): {msg}\n"
+                 "Generate a new one under API setup with Unified login (choose 'never expire') "
+                 "and update the IG_ACCESS_TOKEN secret.")
+    names = ", ".join("@" + (a.get("username") or a.get("id", "?")) for a in body.get("data", []))
+    print(f"✅ Unified Login token works ({names or 'no accounts assigned!'}). "
+          "Tokens set to 'never expire' don't need renewing.")
+
+
 def main() -> None:
     if not TOKEN:
         sys.exit("IG_ACCESS_TOKEN secret is missing.")
+    if not TOKEN.startswith("IG"):
+        check_unified()
+        return
     new_token, expires_in = refresh(TOKEN)
     days = expires_in // 86400
     if new_token == TOKEN:
