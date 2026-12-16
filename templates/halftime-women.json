@@ -3,30 +3,15 @@
   "enabled": true,
   "boxes": [
     {
-      "text": "HALF-TIME",
-      "x": 90,
-      "y": 250,
-      "w": 900,
-      "h": 200,
-      "font": "Anton",
-      "weight": 400,
-      "size": 170,
-      "color": "#FFFFFF",
-      "align": "center",
-      "valign": "middle",
-      "wrap": false,
-      "upper": false
-    },
-    {
       "text": "{competition}",
-      "x": 90,
-      "y": 470,
+      "x": 83,
+      "y": 534,
       "w": 900,
       "h": 80,
       "font": "Oswald",
       "weight": 600,
       "size": 54,
-      "color": "#FFD3D3",
+      "color": "#000000",
       "align": "center",
       "valign": "middle",
       "wrap": false,
@@ -78,5 +63,6 @@
       "upper": true
     }
   ],
-  "background": "templates/halftime-women.jpg"
+  "background": "templates/halftime-women-1797426844173.jpg",
+  "updated": "2026-12-16T13:14:06.791Z"
 }
