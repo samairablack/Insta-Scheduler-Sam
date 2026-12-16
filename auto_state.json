@@ -247,7 +247,8 @@
       "https://www.arsenal.com/long-read/jurrien-timber-were-not-at-our-top-yet-aQG6D0G7dXBF",
       "https://www.arsenal.com/news/five-talking-points-from-timbers-national-gallery-chat-agueu3x1hgLp",
       "https://www.arsenal.com/news/the-best-training-snaps-ahead-of-manchester-united-aP5xR1U9mH3s",
-      "https://www.arsenal.com/news/behind-the-scenes-from-timbers-contract-day-aKanM6B2tOdT"
+      "https://www.arsenal.com/news/behind-the-scenes-from-timbers-contract-day-aKanM6B2tOdT",
+      "https://www.arsenal.com/news/team-news-maanum-makes-200th-appearance-asKOv8U7WWAf"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -264,10 +265,24 @@
       "state": "posted",
       "type": "preview-women",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-16T20:05:55Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/d0a778cfd875868ed037625b90c8dd2d8cac8d8c/headline-https-www-arsenal-com-news-team-news-maanum-makes-200th-appe-1797451542.jpg",
+      "key": "https://www.arsenal.com/news/team-news-maanum-makes-200th-appearance-asKOv8U7WWAf",
+      "label": "Team news: Maanum makes 200th appearance",
+      "media_id": "18197704957402053",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {},
   "variant_counts": {
+    "headline": {
+      "A": 1,
+      "B": 0
+    },
     "preview-women": {
       "A": 1,
       "B": 0

@@ -6,11 +6,25 @@
    "match_id": "women-2026-12-16",
    "posted_at": "2026-12-16T17:15:47Z",
    "preview_hours": 3.0,
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-16T20:05:55Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "team": "women",
    "type": "preview-women",
+   "variant": "A"
+  },
+  "18197704957402053": {
+   "label": "Team news: Maanum makes 200th appearance",
+   "posted_at": "2026-12-16T20:05:55Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
    "variant": "A"
   }
  }
