@@ -1,6 +1,6 @@
 {
   "name": "Women: Half-time score",
-  "enabled": false,
+  "enabled": true,
   "boxes": [
     {
       "text": "HALF-TIME",
