@@ -3,30 +3,15 @@
   "enabled": true,
   "boxes": [
     {
-      "text": "FULL-TIME",
-      "x": 90,
-      "y": 250,
-      "w": 900,
-      "h": 200,
-      "font": "Anton",
-      "weight": 400,
-      "size": 170,
-      "color": "#FFFFFF",
-      "align": "center",
-      "valign": "middle",
-      "wrap": false,
-      "upper": false
-    },
-    {
       "text": "{competition}",
-      "x": 90,
-      "y": 470,
+      "x": 86,
+      "y": 534,
       "w": 900,
       "h": 80,
       "font": "Oswald",
       "weight": 600,
       "size": 54,
-      "color": "#FFD3D3",
+      "color": "#000000",
       "align": "center",
       "valign": "middle",
       "wrap": false,
@@ -123,5 +108,6 @@
       "upper": false
     }
   ],
-  "background": "templates/fulltime-women.jpg"
+  "background": "templates/fulltime-women-1797426878138.jpg",
+  "updated": "2026-12-16T13:14:40.866Z"
 }
