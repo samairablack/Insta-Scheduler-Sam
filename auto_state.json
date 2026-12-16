@@ -1,5 +1,13 @@
 {
-  "matches": {},
+  "matches": {
+    "women-2026-12-16": {
+      "fulltime": {},
+      "halftime": {},
+      "kickoff": "2026-12-16T20:00:00Z",
+      "preview": {},
+      "preview_hours": 3.0
+    }
+  },
   "news": {
     "initialized": true,
     "pending": {},
