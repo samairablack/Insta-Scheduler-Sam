@@ -1,0 +1,43 @@
+name: Weekly insights
+
+on:
+  schedule:
+    - cron: "41 12 * * 1"    # Mondays (UTC), after the weekend's matches
+  workflow_dispatch:          # the dashboard's "Run analysis now" button
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-stories         # never runs at the same time as the posting job
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Analyse the last 4 weeks
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNT: ${{ vars.IG_ACCOUNT }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+        run: python scripts/insights.py analyze
+      - name: Save
+        run: |
+          if git diff --quiet -- insights.json; then exit 0; fi
+          git config user.name "story-scheduler[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add insights.json
+          git commit -m "Weekly insights"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --quiet && git push --quiet && exit 0
+            sleep $((i * 3))
+          done
+          exit 1

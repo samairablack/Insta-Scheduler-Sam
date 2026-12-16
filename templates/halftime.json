@@ -1,0 +1,82 @@
+{
+  "name": "Half-time score",
+  "enabled": false,
+  "boxes": [
+    {
+      "text": "HALF-TIME",
+      "x": 90,
+      "y": 250,
+      "w": 900,
+      "h": 200,
+      "font": "Anton",
+      "weight": 400,
+      "size": 170,
+      "color": "#FFFFFF",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": false
+    },
+    {
+      "text": "{competition}",
+      "x": 90,
+      "y": 470,
+      "w": 900,
+      "h": 80,
+      "font": "Oswald",
+      "weight": 600,
+      "size": 54,
+      "color": "#FFD3D3",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": true
+    },
+    {
+      "text": "{home_short}",
+      "x": 90,
+      "y": 720,
+      "w": 900,
+      "h": 140,
+      "font": "Anton",
+      "weight": 400,
+      "size": 110,
+      "color": "#FFFFFF",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": true
+    },
+    {
+      "text": "{home_score} \u2013 {away_score}",
+      "x": 90,
+      "y": 870,
+      "w": 900,
+      "h": 330,
+      "font": "Anton",
+      "weight": 400,
+      "size": 300,
+      "color": "#FFFFFF",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": false
+    },
+    {
+      "text": "{away_short}",
+      "x": 90,
+      "y": 1210,
+      "w": 900,
+      "h": 140,
+      "font": "Anton",
+      "weight": 400,
+      "size": 110,
+      "color": "#FFFFFF",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": true
+    }
+  ],
+  "background": "templates/halftime.jpg"
+}
