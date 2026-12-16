@@ -1,6 +1,6 @@
 {
   "name": "Half-time score",
-  "enabled": false,
+  "enabled": true,
   "boxes": [
     {
       "text": "HALF-TIME",
@@ -48,7 +48,7 @@
       "upper": true
     },
     {
-      "text": "{home_score} \u2013 {away_score}",
+      "text": "{home_score} – {away_score}",
       "x": 90,
       "y": 870,
       "w": 900,
