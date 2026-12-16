@@ -1,6 +1,6 @@
 {
   "name": "New Arsenal headline",
-  "enabled": true,
+  "enabled": false,
   "boxes": [
     {
       "text": "ARSENAL NEWS",
