@@ -1,6 +1,6 @@
 {
   "name": "Women: Matchday preview",
-  "enabled": false,
+  "enabled": true,
   "boxes": [
     {
       "text": "{competition}",
