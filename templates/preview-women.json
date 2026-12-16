@@ -3,24 +3,9 @@
   "enabled": false,
   "boxes": [
     {
-      "text": "{team}",
-      "x": 90,
-      "y": 250,
-      "w": 900,
-      "h": 200,
-      "font": "Anton",
-      "weight": 400,
-      "size": 170,
-      "color": "#FFFFFF",
-      "align": "center",
-      "valign": "middle",
-      "wrap": false,
-      "upper": true
-    },
-    {
       "text": "{competition}",
-      "x": 90,
-      "y": 470,
+      "x": 83,
+      "y": 608,
       "w": 900,
       "h": 80,
       "font": "Oswald",
@@ -34,10 +19,10 @@
     },
     {
       "text": "{home_short}",
-      "x": 90,
-      "y": 740,
-      "w": 900,
-      "h": 160,
+      "x": -50,
+      "y": 1256,
+      "w": 655,
+      "h": 131,
       "font": "Anton",
       "weight": 400,
       "size": 130,
@@ -48,26 +33,11 @@
       "upper": true
     },
     {
-      "text": "VS",
-      "x": 90,
-      "y": 905,
-      "w": 900,
-      "h": 110,
-      "font": "Bebas Neue",
-      "weight": 400,
-      "size": 96,
-      "color": "#FFB4B4",
-      "align": "center",
-      "valign": "middle",
-      "wrap": false,
-      "upper": false
-    },
-    {
       "text": "{away_short}",
-      "x": 90,
-      "y": 1020,
-      "w": 900,
-      "h": 160,
+      "x": 490,
+      "y": 1263,
+      "w": 569,
+      "h": 123,
       "font": "Anton",
       "weight": 400,
       "size": 130,
@@ -79,8 +49,8 @@
     },
     {
       "text": "{date}",
-      "x": 90,
-      "y": 1320,
+      "x": 88,
+      "y": 728,
       "w": 900,
       "h": 90,
       "font": "Oswald",
@@ -94,8 +64,8 @@
     },
     {
       "text": "{kickoff_times}",
-      "x": 90,
-      "y": 1415,
+      "x": 84,
+      "y": 856,
       "w": 900,
       "h": 80,
       "font": "Oswald",
@@ -109,8 +79,8 @@
     },
     {
       "text": "{venue}",
-      "x": 90,
-      "y": 1510,
+      "x": 89,
+      "y": 978,
       "w": 900,
       "h": 70,
       "font": "Inter",
@@ -123,5 +93,6 @@
       "upper": false
     }
   ],
-  "background": "templates/preview-women.jpg"
+  "background": "templates/preview-women-1797425869783.jpg",
+  "updated": "2026-12-16T12:57:52.306Z"
 }
