@@ -1,0 +1,50 @@
+name: Test the feed post
+
+on:
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "Which week"
+        type: choice
+        options: [this week, next week]
+        default: this week
+      post:
+        description: "Actually post it to Instagram? (unticked = only make the images and print their links)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-stories
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Make the feed post
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNT: ${{ vars.IG_ACCOUNT }}
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FEED_PHOTOS: ${{ vars.FEED_PHOTOS }}
+          CLUB_MEN_TEAM_ID: ${{ vars.CLUB_MEN_TEAM_ID }}
+          CLUB_WOMEN_TEAM_ID: ${{ vars.CLUB_WOMEN_TEAM_ID }}
+          CLUB_APP_VERSION: ${{ vars.CLUB_APP_VERSION }}
+        run: python scripts/feed_posts.py --test ${{ inputs.week == 'next week' && '--next' || '' }} ${{ inputs.post && '--post' || '' }}
+      - name: Save the history (only when posted)
+        if: inputs.post
+        run: |
+          if git diff --quiet -- feed_state.json; then exit 0; fi
+          git config user.name "story-scheduler[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed_state.json && git commit -m "Feed post test" && git pull --rebase --quiet && git push --quiet

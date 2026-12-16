@@ -565,12 +565,40 @@ def clean(s: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(TAG.sub("", s or ""))).strip()
 
 
+CLUB_FEED_SUFFIX = " (club data)"
+
+
+def club_news_team(url: str) -> str | None | bool:
+    """For an arsenal.com news page: which team it lists ('men', 'women' or None for all).
+    False for any other address."""
+    from urllib.parse import urlsplit
+    u = urlsplit(url)
+    if u.netloc.lower().removeprefix("www.") != "arsenal.com" or not u.path.startswith("/news"):
+        return False
+    parts = [p for p in u.path.split("/") if p]
+    return parts[1] if len(parts) > 1 and parts[1] in ("men", "women") else None
+
+
 def fetch_news(sources: list[str] | None = None) -> list[dict]:
     """Articles from every source in NEWS_FEEDS, oldest first. Each source can be an
     RSS/Atom feed or an ordinary news web page; the type is detected automatically."""
     import feedparser
     items = []
     for url in sources or NEWS_FEEDS:
+        team = club_news_team(url)
+        if team is not False:
+            # arsenal.com builds its news list with JavaScript, so read the list it loads instead
+            try:
+                arts = arsenal_api.articles(24)
+            except arsenal_api.ClubError as e:
+                log(f"⚠️  News source unavailable: {url}: {e}")
+                continue
+            for a in reversed(arts):  # newest first on the site; newest last here
+                if team and a["team"] != team:
+                    continue
+                items.append({"id": a["id"], "link": a["link"], "title": a["title"], "source": "Arsenal.com",
+                              "published": None, "feed": url + CLUB_FEED_SUFFIX, "from_page": True, "club": True})
+            continue
         try:
             r = webpage_news.get(url)
         except webpage_news.FetchError as e:
@@ -618,7 +646,8 @@ def add_page_details(it: dict) -> None:
     except webpage_news.FetchError as e:
         log(f"   couldn't open the article page ({e}); using the headline from the news page")
         d = {}
-    it["title"] = d.get("title") or it.get("title") or ""
+    # the club's own article list has clean titles; for other pages the article's title is better
+    it["title"] = (it.get("title") if it.get("club") else None) or d.get("title") or it.get("title") or ""
     it["published"] = d.get("published") or it.get("published")
     if d.get("site"):
         it["source"] = d["site"]
@@ -645,12 +674,22 @@ def gh(method: str, path: str, body: dict | None = None) -> requests.Response:
 
 
 def host_image(jpeg: bytes, name: str) -> str:
+    return host_images([(jpeg, name)])[0]
+
+
+def host_images(files: list[tuple[bytes, str]]) -> list[str]:
+    """Upload images in one commit on the media branch; returns their public URLs."""
     if not (GH_TOKEN and REPO):
         raise ig.ApiError("GITHUB_TOKEN/GITHUB_REPOSITORY missing; can't host the image")
-    blob = gh("POST", "/git/blobs", {"content": base64.b64encode(jpeg).decode(), "encoding": "base64"})
-    tree = gh("POST", "/git/trees", {"tree": [{"path": name, "mode": "100644", "type": "blob",
-                                               "sha": blob.json().get("sha")}]}) if blob.ok else blob
-    commit = gh("POST", "/git/commits", {"message": f"Auto story {name}", "tree": tree.json().get("sha"),
+    entries = []
+    for jpeg, name in files:
+        blob = gh("POST", "/git/blobs", {"content": base64.b64encode(jpeg).decode(), "encoding": "base64"})
+        if not blob.ok:
+            raise ig.ApiError(f"Couldn't upload image to GitHub (HTTP {blob.status_code})")
+        entries.append({"path": name, "mode": "100644", "type": "blob", "sha": blob.json().get("sha")})
+    names = ", ".join(n for _, n in files)
+    tree = gh("POST", "/git/trees", {"tree": entries})
+    commit = gh("POST", "/git/commits", {"message": f"Auto media {names}", "tree": tree.json().get("sha"),
                                          "parents": []}) if tree.ok else tree
     if not commit.ok:
         raise ig.ApiError(f"Couldn't upload image to GitHub (HTTP {commit.status_code})")
@@ -660,15 +699,16 @@ def host_image(jpeg: bytes, name: str) -> str:
         ref = gh("POST", "/git/refs", {"ref": f"refs/heads/{MEDIA_BRANCH}", "sha": sha})
     if not ref.ok:
         raise ig.ApiError(f"Couldn't update the {MEDIA_BRANCH} branch (HTTP {ref.status_code})")
-    url = f"https://raw.githubusercontent.com/{REPO}/{sha}/{name}"
-    for _ in range(12):  # wait until it's downloadable
-        try:
-            if requests.head(url, timeout=15).status_code == 200:
-                return url
-        except requests.RequestException:
-            pass
-        time.sleep(5)
-    return url
+    urls = [f"https://raw.githubusercontent.com/{REPO}/{sha}/{name}" for _, name in files]
+    for url in urls:
+        for _ in range(12):  # wait until it's downloadable
+            try:
+                if requests.head(url, timeout=15).status_code == 200:
+                    break
+            except requests.RequestException:
+                pass
+            time.sleep(5)
+    return urls
 
 
 # --------------------------------------------------------------------------- #
@@ -993,12 +1033,22 @@ def check() -> int:
     except arsenal_api.ClubError as e:
         log(f"❌ arsenal.com, women's league table: {e}")
         ok = False
+    try:
+        arts = arsenal_api.articles(50)
+        for team in TEAMS:
+            pick = next((x for x in arts if x["team"] == team and x["image"]
+                         and not re.search(r"fixture|16x9|ticket|graphic|lineup|matchday", x["image"].rsplit("/", 1)[-1])), None)
+            log(f"✅ arsenal.com photo for the {team}'s feed slide: " + (f"from \"{pick['title']}\"" if pick
+                else "none among the latest articles (the template's photo will be used)"))
+    except arsenal_api.ClubError as e:
+        log(f"❌ arsenal.com articles: {e}")
+        ok = False
     items = fetch_news()
     if items:
         add_page_details(items[-1])
         log(f"✅ News: {len(items)} article(s). Latest: {items[-1]['title']} ({items[-1]['source']})")
         for src in NEWS_FEEDS:
-            n = sum(1 for i in items if i["feed"] == src)
+            n = sum(1 for i in items if i["feed"] in (src, src + CLUB_FEED_SUFFIX))
             log(f"   {src}: {n} article(s)" + ("  ⚠️ nothing found" if not n else ""))
     else:
         log("⚠️  No news articles found. Check the NEWS_FEEDS variable.")

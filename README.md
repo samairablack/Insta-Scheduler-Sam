@@ -25,6 +25,9 @@ for free, even when your computer is off.
   [Auto stories](#auto-stories-arsenal). It also tells the match story: a milestone
   (comeback, winning or unbeaten run, big win, clean sheet) and the updated league table.
   The men's and women's teams each have their own set of templates.
+* **Weekly feed post** (`scripts/feed_posts.py`): every Monday at 9:00 AM UK time, a
+  "Fixtures this week" carousel on your feed, with a men's and a women's slide. See
+  [Feed posts](#feed-posts-fixtures-this-week).
 * **Insights & experiments** (`scripts/insights.py`): saves every story's numbers before
   Instagram deletes them, runs A/B tests on designs and preview timing, and writes a
   weekly summary with Claude. Recommendations appear in the dashboard with an **Apply**
@@ -267,8 +270,11 @@ It defaults to The Athletic's Arsenal feed. A source can be an **RSS feed** or a
 https://www.arsenal.com/news/all/1
 ```
 
-For a web page, the bot collects the article links on it, then opens each new
-article to read its proper headline and publish time. Separate several sources with
+For arsenal.com news pages, the bot reads the article list the page itself loads from
+the club's data service (the page builds that list with JavaScript, so the plain page has
+no articles in it). `https://www.arsenal.com/news/women/1` or `/news/men/1` give only that
+team's articles. For any other web page, the bot collects the article links on it. Either
+way, it opens each new article to read its proper headline and publish time. Separate several sources with
 commas. For general football feeds, also set `NEWS_KEYWORD` to `Arsenal`. Whenever a
 source is new to the bot (on first use, or after you change `NEWS_FEEDS`), it only
 records the articles already there, so you won't get a burst of old headlines.
@@ -350,9 +356,50 @@ free under the SIL Open Font License; the licences are in `fonts/`.
 | `TEAM_ID` | `57` | football-data.org team (57 = Arsenal) |
 | `CLUB_MEN_TEAM_ID` | `4dsgumo7d4zupm2ugsvm4zm4d` | arsenal.com id of the men's team |
 | `CLUB_WOMEN_TEAM_ID` | `5rurqie3qt1qav9ir5mkqinn` | arsenal.com id of the women's team |
+| `FEED_WEEKDAY` | `0` | Day for the weekly feed post: 0 = Monday … 6 = Sunday |
+| `FEED_TIME` | `09:00` | UK time for the weekly feed post |
+| `FEED_PHOTOS` | `club` | `club`: feed slides use the newest arsenal.com photo for that team; `off`: always the template's photo |
 | `CLUB_APP_VERSION` | `2.10.1` | Website version sent to arsenal.com. Only change it if arsenal.com requests start failing after a site update. |
 
 ---
+
+## Feed posts (Fixtures this week)
+
+The **Feed posts** tab in the Auto stories panel has two 1080 × 1350 templates: a men's
+slide and a women's slide. Every **Monday at 9:00 AM UK time** the bot posts **one
+carousel** to your feed: the men's slide first, then the women's. It posts automatically,
+with no approval step.
+
+* **Fixtures:** each slide lists that team's matches from Monday to Sunday, one line per
+  match, e.g. `DEC 16: INTER WOMEN (A)`. They come from arsenal.com's match data, with
+  football-data.org as the back-up for the men's team. A team with no matches that week
+  is left out, and a week with only one slide becomes a normal single-image post.
+* **Photo:** each slide uses the main photo of the newest arsenal.com article tagged for
+  that team (Men or Women), in the best portrait size the club provides, cropped to 4:5.
+  Designed graphics such as fixture and ticket cards are skipped, as are academy articles.
+  If no suitable photo is found, the slide uses the photo set in its template (*Edit
+  template → Change back-up photo*). Set the variable `FEED_PHOTOS` to `off` to always use your own.
+* **Wash and frame:** a tint over the photo (colour and %, under *Photo* in the editor)
+  and your frame on top: a transparent PNG at 1080 × 1350, e.g. the red "FIXTURES THIS
+  WEEK" bar and dots exported from Canva (*Change frame (PNG)*).
+* **Text:** `{fixture_1}` … `{fixture_4}` (one line each, in capitals), plus
+  `{fixture_lines}`, `{fixture_count}`, `{team}` and `{week}` (e.g. 14–20 DEC). The
+  default template has a white bar behind each line that only appears when that line has
+  a match (*Show → when {fixture_2} has a value*), so the white box grows with the number
+  of matches.
+* **Caption and team names:** edit both under the templates. `{fixture_text}` in the
+  caption becomes the week's matches for both teams. arsenal.com uses official names
+  ("Internazionale", "Tottenham Hotspur"); common ones are shortened automatically, and
+  you can add your own as `Official name = Short name`.
+
+Turn a slide on with its card's **Turn on** button. To see the real post first, run
+**Actions → Test the feed post** (this week or next week). Leave *post* unticked and the
+log shows links to the images and the caption.
+
+If arsenal.com is unreachable on Monday morning, the bot keeps trying every 5 minutes.
+After 3 hours it posts whatever slides it can make (the men's from football-data.org), and
+it gives up at midnight. Instagram errors are retried up to 3 times. `feed_state.json`
+records each week's post so nothing posts twice.
 
 ## Insights and experiments
 
@@ -465,7 +512,7 @@ promo2,2027-01-10 18:30,media/promo2.mp4,uses the TIMEZONE variable
 | "Too few viewers" on stories | Instagram hides numbers for stories with very few viewers. Nothing to fix; they're skipped in averages. |
 | Weekly summary says "statistics" instead of Claude | `ANTHROPIC_API_KEY` is missing or the API call failed. Check the *Weekly insights* run log. |
 | No match stories | Check that the template is turned on, in the right tab (men's or women's). *Check setup* shows the next matches the bot can see from each source. |
-| `arsenal.com match data` errors | arsenal.com may have changed its site. Women's and cup stories pause until it's fixed; men's league stories continue if `FOOTBALL_DATA_TOKEN` is set. |
+| `arsenal.com data` errors | arsenal.com may have changed its site. Women's and cup stories pause until it's fixed; men's league stories continue if `FOOTBALL_DATA_TOKEN` is set. |
 | Auto story image looks wrong | Open the template in the editor. The preview uses the same layout as the bot. Or run *Test an auto story* without posting. |
 | *Missed* | The job couldn't post within `LATE_LIMIT_HOURS` of the scheduled time. Reschedule by adding it again. |
 | Nothing happens at all | Actions tab: make sure workflows are enabled. GitHub pauses scheduled jobs in repos with no activity for 60 days; posting and uploading count as activity, and you can re-enable the job from the Actions tab. |
@@ -483,6 +530,8 @@ promo2,2027-01-10 18:30,media/promo2.mp4,uses the TIMEZONE variable
 | `scripts/refresh_token.py` | Renews the Instagram token |
 | `scripts/auto_stories.py` | Auto stories: watches matches and news, posts template stories |
 | `scripts/webpage_news.py` | Reads news from ordinary web pages such as arsenal.com |
+| `scripts/feed_posts.py` | The weekly "Fixtures this week" feed post |
+| `feed_state.json` | What the feed-post bot has posted (written by the bot) |
 | `scripts/arsenal_api.py` | Reads fixtures, live scores and the women's table from arsenal.com |
 | `scripts/render.py` | Draws templates (same layout rules as the dashboard preview) |
 | `templates/` | The auto-story templates (JSON + background image); women's ones end in `-women` |

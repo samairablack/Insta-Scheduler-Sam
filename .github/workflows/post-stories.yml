@@ -44,6 +44,21 @@ jobs:
           CLUB_APP_VERSION: ${{ vars.CLUB_APP_VERSION }}
         run: python scripts/auto_stories.py
 
+      - name: Weekly feed post (Fixtures this week)
+        if: always()
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNT: ${{ vars.IG_ACCOUNT }}
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FEED_WEEKDAY: ${{ vars.FEED_WEEKDAY }}
+          FEED_TIME: ${{ vars.FEED_TIME }}
+          FEED_PHOTOS: ${{ vars.FEED_PHOTOS }}
+          CLUB_MEN_TEAM_ID: ${{ vars.CLUB_MEN_TEAM_ID }}
+          CLUB_WOMEN_TEAM_ID: ${{ vars.CLUB_WOMEN_TEAM_ID }}
+          CLUB_APP_VERSION: ${{ vars.CLUB_APP_VERSION }}
+        run: python scripts/feed_posts.py
+
       - name: Publish scheduled stories
         if: always()
         env:
@@ -64,13 +79,13 @@ jobs:
       - name: Save status
         if: always()
         run: |
-          if git diff --quiet -- status.json auto_state.json insights.json; then
+          if git diff --quiet -- status.json auto_state.json insights.json feed_state.json; then
             echo "No status changes."
             exit 0
           fi
           git config user.name "story-scheduler[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add status.json auto_state.json insights.json
+          git add status.json auto_state.json insights.json feed_state.json
           git commit -m "Update story status"
           for i in 1 2 3 4 5; do
             git pull --rebase --quiet && git push --quiet && exit 0

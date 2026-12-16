@@ -101,11 +101,11 @@ def gql(operation: str, query: str, variables: dict) -> dict:
         data = None
     if isinstance(data, dict) and data.get("errors"):
         msg = "; ".join(str(e.get("message", "")) for e in data["errors"] if isinstance(e, dict))[:300]
-        raise QueryRejected(f"arsenal.com match data error: {msg or 'unknown'}")
+        raise QueryRejected(f"arsenal.com data error: {msg or 'unknown'}")
     if r.status_code != 200:
-        raise ClubError(f"arsenal.com match data: HTTP {r.status_code}")
+        raise ClubError(f"arsenal.com data: HTTP {r.status_code}")
     if not isinstance(data, dict):
-        raise ClubError("arsenal.com match data: the reply wasn't data (the site may have changed)")
+        raise ClubError("arsenal.com data: the reply wasn't data (the site may have changed)")
     return data.get("data") or {}
 
 
@@ -223,6 +223,53 @@ def convert(raw: dict, team: str, us_id=57) -> dict | None:
         "score": score,
     })
     return m
+
+
+# --------------------------------------------------------------------------- #
+# News articles (the list behind arsenal.com/news, which the page loads with JavaScript)
+# --------------------------------------------------------------------------- #
+SITE = "https://www.arsenal.com"
+_ARTICLES = """query GetArticlesByTaxonomy($taxonomy: String = "", $pageNumber: Float = 1, $pageSize: Float = 50,
+  $sortField: String = "updated_at", $sort: String = "", $articleTypes: String = "", $excludedArticles: [Float!]! = [],
+  $platform: String = "web") {
+  getArticlesByTaxonomy(taxonomy: $taxonomy, pageNumber: $pageNumber, pageSize: $pageSize, articleTypes: $articleTypes,
+    excludedArticles: $excludedArticles, sortField: $sortField, sort: $sort, platform: $platform) {
+    total
+    articles { articleId glideId title path taxonomies promoImage promoImageRenditions { type src } articleType }
+  }
+}"""
+NEWS_ARTICLE_TYPES = "40,37,22,29,28"  # the set the news page asks for
+
+
+def articles(page_size: int = 24, taxonomy: str = "") -> list[dict]:
+    """Newest arsenal.com articles first: {id, link, title, tags, team, type, image, renditions}."""
+    data = gql("GetArticlesByTaxonomy", _ARTICLES, {
+        "taxonomy": taxonomy, "pageNumber": 0, "pageSize": page_size, "sortField": "updated_at", "sort": "",
+        "articleTypes": NEWS_ARTICLE_TYPES, "excludedArticles": [], "platform": "web"})
+    out = []
+    for a in (data.get("getArticlesByTaxonomy") or {}).get("articles") or []:
+        path = a.get("path") or ""
+        if not path or not a.get("title"):
+            continue
+        tags = [t for t in (a.get("taxonomies") or []) if isinstance(t, str)]
+        link = path if path.startswith("http") else SITE + path
+        out.append({"id": link, "link": link, "title": a["title"].strip(), "tags": tags, "team": article_team(tags),
+                    "type": a.get("articleType") or "", "image": a.get("promoImage") or "",
+                    "renditions": {r.get("type"): r.get("src") for r in a.get("promoImageRenditions") or []
+                                   if isinstance(r, dict) and r.get("src")}})
+    return out
+
+
+def article_team(tags: list[str]) -> str | None:
+    """'men', 'women' or None (academy, club news...) from an article's tags."""
+    low = {t.lower() for t in tags}
+    if low & {"academy", "arsenal u18", "arsenal u21", "hale end"}:
+        return None
+    if "women" in low:
+        return "women"
+    if "men" in low:
+        return "men"
+    return None
 
 
 # --------------------------------------------------------------------------- #

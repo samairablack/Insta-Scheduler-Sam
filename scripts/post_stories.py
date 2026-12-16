@@ -238,6 +238,10 @@ def publish_story(st: dict, ig_id: str, url: str, is_video: bool) -> str | None:
         cid = api("POST", f"{ig_id}/media", params)["id"]
         st["container_id"] = cid
 
+    return finish_publish(st, ig_id, cid, is_video)
+
+
+def finish_publish(st: dict, ig_id: str, cid: str, is_video: bool = False) -> str | None:
     info = wait_until_ready(cid, is_video)
     code = info.get("status_code")
     if code == "PUBLISHED":
@@ -249,6 +253,34 @@ def publish_story(st: dict, ig_id: str, url: str, is_video: bool) -> str | None:
 
     res = api("POST", f"{ig_id}/media_publish", {"creation_id": cid})
     return res.get("id")
+
+
+def publish_feed(st: dict, ig_id: str, urls: list[str], caption: str) -> str | None:
+    """Publish a feed post: one image, or a carousel of 2-10 images. Images must be JPEG.
+    Resumes a container saved in st. Returns the media id (None if already published)."""
+    cid = st.get("container_id")
+    if cid:
+        code = container_info(cid).get("status_code")
+        if code == "PUBLISHED":
+            return None
+        if code in ("ERROR", "EXPIRED") or not code:
+            cid = None
+            st.pop("container_id", None)
+    if not cid:
+        if len(urls) == 1:
+            cid = api("POST", f"{ig_id}/media", {"image_url": urls[0], "caption": caption})["id"]
+        else:
+            children = []
+            for u in urls[:10]:
+                child = api("POST", f"{ig_id}/media", {"image_url": u, "is_carousel_item": "true"})["id"]
+                info = wait_until_ready(child, False)
+                if info.get("status_code") != "FINISHED":
+                    raise ApiError(f"Instagram couldn't process a carousel image ({info.get('status') or info.get('status_code')})")
+                children.append(child)
+            cid = api("POST", f"{ig_id}/media", {"media_type": "CAROUSEL", "children": ",".join(children),
+                                                  "caption": caption})["id"]
+        st["container_id"] = cid
+    return finish_publish(st, ig_id, cid)
 
 
 # --------------------------------------------------------------------------- #

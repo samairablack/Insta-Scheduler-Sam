@@ -18,6 +18,12 @@ Coordinates are pixels on the 1080x1920 canvas. Text in {braces} is replaced
 with live data; unknown placeholders become empty. Text shrinks until it fits
 its box. The dashboard's preview uses the same layout rules (index.html).
 
+Optional template keys (feed posts):
+  "width", "height"  canvas size (default 1080x1920; feed posts use 1080x1350)
+  "photo": "club"    the background is a photo supplied at render time (the
+                     "background" image is the fallback and the editor's example)
+  "wash": {"color": "#FFFFFF", "opacity": 0.35}   tint laid over that photo
+  "overlay": "templates/x.png"   transparent PNG frame drawn over the background
 Optional box keys:
   "kind": "rect"   draw a filled rectangle (uses "color" and "opacity" 0-1) instead of text
   "when": "field"  only draw this box if data[field] is non-empty (e.g. highlight Arsenal's row)
@@ -151,21 +157,51 @@ def draw_box(draw: ImageDraw.ImageDraw, box: dict, data: dict) -> None:
         draw.text((lx, baseline), line, font=font, fill=color, anchor="ls")
 
 
-def load_background(template: dict) -> Image.Image:
-    bg_path = template.get("background")
-    if bg_path and (ROOT / bg_path).is_file():
-        im = Image.open(ROOT / bg_path).convert("RGB")
-        if im.size != (W, H):  # cover-crop to 9:16
-            k = max(W / im.width, H / im.height)
-            im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
-            left, top = (im.width - W) // 2, (im.height - H) // 2
-            im = im.crop((left, top, left + W, top + H))
+def size_of(template: dict) -> tuple[int, int]:
+    return int(template.get("width") or W), int(template.get("height") or H)
+
+
+def cover(im: Image.Image, w: int, h: int) -> Image.Image:
+    """Scale and centre-crop an image to exactly w x h."""
+    im = im.convert("RGB")
+    if im.size == (w, h):
         return im
-    return Image.new("RGB", (W, H), (20, 20, 20))
+    k = max(w / im.width, h / im.height)
+    im = im.resize((max(w, round(im.width * k)), max(h, round(im.height * k))), Image.LANCZOS)
+    left, top = (im.width - w) // 2, (im.height - h) // 2
+    return im.crop((left, top, left + w, top + h))
 
 
-def render(template: dict, data: dict) -> Image.Image:
-    im = load_background(template)
+def load_background(template: dict, photo: Image.Image | None = None) -> Image.Image:
+    w, h = size_of(template)
+    bg_path = template.get("background")
+    if photo is not None:
+        im = cover(photo, w, h)
+    elif bg_path and (ROOT / bg_path).is_file():
+        im = cover(Image.open(ROOT / bg_path), w, h)
+    else:
+        im = Image.new("RGB", (w, h), (20, 20, 20))
+    wash = template.get("wash") or {}
+    if template.get("photo") and float(wash.get("opacity") or 0) > 0:
+        # tint over the photo (or over the background standing in for it), as in the dashboard
+        draw_rect(im, {"x": 0, "y": 0, "w": w, "h": h, "color": wash.get("color") or "#FFFFFF",
+                       "opacity": wash.get("opacity")})
+    return im
+
+
+def draw_overlay(im: Image.Image, template: dict) -> None:
+    path = template.get("overlay")
+    if not path or not (ROOT / path).is_file():
+        return
+    ov = Image.open(ROOT / path).convert("RGBA")
+    if ov.size != im.size:
+        ov = ov.resize(im.size, Image.LANCZOS)
+    im.paste(Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB"))
+
+
+def render(template: dict, data: dict, photo: Image.Image | None = None) -> Image.Image:
+    im = load_background(template, photo if template.get("photo") else None)
+    draw_overlay(im, template)
     for box in template.get("boxes", []):
         if not visible(box, data):
             continue
@@ -176,9 +212,9 @@ def render(template: dict, data: dict) -> Image.Image:
     return im
 
 
-def render_jpeg(template: dict, data: dict, quality: int = 90) -> bytes:
+def render_jpeg(template: dict, data: dict, quality: int = 90, photo: Image.Image | None = None) -> bytes:
     buf = io.BytesIO()
-    render(template, data).save(buf, "JPEG", quality=quality, optimize=False, progressive=False)
+    render(template, data, photo).save(buf, "JPEG", quality=quality, optimize=False, progressive=False)
     return buf.getvalue()
 
 

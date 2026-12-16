@@ -170,6 +170,10 @@
   .seg-btn:hover { color: var(--ink); }
   .seg-btn[aria-selected="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
   .seg-btn .n { font-weight: 500; color: var(--muted); margin-left: 4px; }
+  .feed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .feed-grid textarea { width: 100%; font: inherit; font-size: 13px; }
+  @media (max-width: 720px) { .feed-grid { grid-template-columns: 1fr; } }
+  #editor:not(.photo) .photo-only { display: none; }
   .fields input { font-size: 12px; padding: 4px 8px; }
   @media (max-width: 800px) {
     .ed-body { flex-direction: column; }
@@ -250,8 +254,29 @@
       <button class="seg-btn" role="tab" data-tab="men">Men's matches</button>
       <button class="seg-btn" role="tab" data-tab="women">Women's matches</button>
       <button class="seg-btn" role="tab" data-tab="news">News</button>
+      <button class="seg-btn" role="tab" data-tab="feed">Feed posts</button>
     </div>
+    <p class="hint hidden" id="feedHint">"Fixtures this week" goes to your feed every <strong>Monday at 9:00 AM UK time</strong>
+      as one carousel: the men's slide, then the women's. Each slide lists that team's matches from Monday to Sunday, over
+      the photo of the newest arsenal.com article for that team (or the slide's own photo if none suits). A team with
+      no matches that week is left out. The photo in the preview is only an example.</p>
     <div class="cards" id="autoCards"></div>
+    <div id="feedExtras" class="hidden" style="margin-top:14px">
+      <div class="feed-grid">
+        <label class="field">Caption ({fixture_text} = the week's matches for both teams; also {men_lines}, {women_lines}, {week})
+          <textarea id="feedCaption" rows="6"></textarea></label>
+        <label class="field">Shorter team names, one per line: <code>Official name = Short name</code>
+          <textarea id="feedNames" rows="6" placeholder="Internazionale = Inter"></textarea></label>
+      </div>
+      <div class="row" style="gap:8px;margin-top:8px">
+        <button class="btn primary small" id="feedSave">Save caption and names</button>
+        <span class="muted" style="font-size:13px">Common ones (Inter, Tottenham, Man United…) are built in; add or change any here.</span>
+      </div>
+      <details style="margin-top:14px" open>
+        <summary>Recent feed posts <span id="feedCount"></span></summary>
+        <div class="list" id="feedHistory"></div>
+      </details>
+    </div>
     <details id="autoHistoryBox" style="margin-top:14px">
       <summary>Recent auto stories <span id="autoCount"></span></summary>
       <div class="list" id="autoHistory"></div>
@@ -315,7 +340,8 @@
       <strong id="edTitle">Edit template</strong>
       <span class="muted" id="edWhen" style="font-size:13px"></span>
       <span class="spacer"></span>
-      <label class="btn">Change background<input type="file" id="edBg" accept="image/*" hidden></label>
+      <label class="btn"><span id="edBgLabel">Change background</span><input type="file" id="edBg" accept="image/*" hidden></label>
+      <label class="btn photo-only">Change frame (PNG)<input type="file" id="edOverlay" accept="image/png" hidden></label>
       <button class="btn" id="edAdd">+ Text box</button>
       <button class="btn" id="edCancel">Cancel</button>
       <button class="btn primary" id="edSave">Save template</button>
@@ -358,6 +384,16 @@
             </div>
           </div>
         </div>
+        <div class="photo-only">
+          <h3>Photo</h3>
+          <p class="hint">The post uses the newest arsenal.com photo for this team; this photo is the back-up. A light wash
+            over the photo keeps your text readable; your frame (a transparent PNG, 1080 × 1350) goes on top.</p>
+          <div class="row" style="gap:8px">
+            <label class="field" style="width:90px">Wash colour<input type="color" id="pWashColor"></label>
+            <label class="field" style="width:110px">Wash (%)<input type="number" id="pWash" min="0" max="90" step="5"></label>
+            <button class="btn small" id="edOverlayClear" style="align-self:flex-end">Remove frame</button>
+          </div>
+        </div>
         <div>
           <h3>Live data fields</h3>
           <p class="hint">Click a field to add it to the selected box. The values are examples. Change them to test long names or headlines.</p>
@@ -387,8 +423,9 @@
   };
   const MEN_TYPES = ["preview", "halftime", "fulltime", "comeback", "streak", "bigwin", "cleansheet", "table"];
   const WOMEN_TYPES = MEN_TYPES.map(t => `${t}-women`);
-  const AUTO_TYPES = [...MEN_TYPES, "headline", ...WOMEN_TYPES];
-  const AUTO_TABS = { men: MEN_TYPES, women: WOMEN_TYPES, news: ["headline"] };
+  const FEED_TYPES = ["feed-men", "feed-women"];
+  const AUTO_TYPES = [...MEN_TYPES, "headline", ...WOMEN_TYPES, ...FEED_TYPES];
+  const AUTO_TABS = { men: MEN_TYPES, women: WOMEN_TYPES, news: ["headline"], feed: FEED_TYPES };
 
   // ---------------- settings ----------------
   function loadSettings() {
@@ -715,9 +752,10 @@
     try {
       if (!s.branch) { const info = await gh(repo()); s.branch = info.default_branch; saveSettings(); }
       const sha = await headSha();
-      const [csv, st, auto, ins, sets, listing] = await Promise.all([readText("schedule.csv", sha), readText("status.json", sha),
+      const [csv, st, auto, ins, sets, listing, feed] = await Promise.all([readText("schedule.csv", sha), readText("status.json", sha),
         readText("auto_state.json", sha), readText("insights.json", sha), readText("settings.json", sha),
-        gh(repo(`/contents/templates?ref=${enc(sha)}`)).catch(() => [])]);
+        gh(repo(`/contents/templates?ref=${enc(sha)}`)).catch(() => []), readText("feed_state.json", sha)]);
+      try { state.feed = JSON.parse(feed || "{}"); } catch (e) { state.feed = {}; }
       const parsed = csvToObjects(csv);
       state.header = parsed.header; state.rows = parsed.rows; state.headSha = sha;
       try { state.status = JSON.parse(st || "{}"); } catch (e) { state.status = {}; }
@@ -848,6 +886,8 @@
   };
   for (const t of MEN_TYPES) TYPE_INFO[`${t}-women`] = { name: `Women: ${TYPE_INFO[t].name}`,
     when: t === "table" ? "After Women's Super League matches" : TYPE_INFO[t].when };
+  TYPE_INFO["feed-men"] = { name: "Fixtures this week: men's slide", when: "Mondays 9:00 AM UK, first slide of the carousel" };
+  TYPE_INFO["feed-women"] = { name: "Fixtures this week: women's slide", when: "Mondays 9:00 AM UK, second slide" };
   const baseType = k => k.replace(/-b$/, "");
   const MATCH_SAMPLE = {
     competition: "Premier League", matchday: "Matchday 17", home_team: "Arsenal FC", away_team: "Chelsea FC",
@@ -888,11 +928,18 @@
    ["5", "Man Utd", "12", "+2", "22", ""], ["6", "Spurs", "12", "+3", "18", ""]].forEach((r, i) =>
     ["pos", "team", "played", "gd", "pts", "us"].forEach((f, j) => { SAMPLE["table-women"][`row${i + 1}_${f}`] = r[j]; }));
   Object.assign(SAMPLE["table-women"], { row1_won: "8", row1_draw: "2", row1_lost: "2" });
+  const FEED_SAMPLE = { week: "14–20 DEC", week_start: "14 Dec", week_end: "20 Dec", fixture_3: "", fixture_4: "" };
+  SAMPLE["feed-men"] = { ...FEED_SAMPLE, team: "Arsenal", fixture_1: "DEC 16: CRYSTAL PALACE (H)", fixture_2: "DEC 20: MAN UNITED (H)",
+    fixture_count: "2", fixture_lines: "DEC 16: CRYSTAL PALACE (H)\nDEC 20: MAN UNITED (H)" };
+  SAMPLE["feed-women"] = { ...FEED_SAMPLE, team: "Arsenal Women", fixture_1: "DEC 16: INTER WOMEN (A)", fixture_2: "",
+    fixture_count: "1", fixture_lines: "DEC 16: INTER WOMEN (A)" };
   // [file, variable weight?] — must match FONTS in scripts/render.py
   const FONTS = { "Anton": ["Anton-Regular.ttf", false], "Bebas Neue": ["BebasNeue-Regular.ttf", false],
     "Archivo Black": ["ArchivoBlack-Regular.ttf", false], "Oswald": ["Oswald-Variable.ttf", true],
     "Montserrat": ["Montserrat-Variable.ttf", true], "Inter": ["Inter-Variable.ttf", true] };
-  const LINE_HEIGHT = 1.08, MIN_SIZE = 14, CW = 1080, CH = 1920;
+  const LINE_HEIGHT = 1.08, MIN_SIZE = 14;
+  let CW = 1080, CH = 1920;  // the editor's canvas; set from each template when it opens
+  const tplW = t => t.width || 1080, tplH = t => t.height || 1920;
 
   function assetUrl(path) {
     if (location.hostname.endsWith(".github.io")) return path;  // served by GitHub Pages next to this page
@@ -970,17 +1017,27 @@
       ctx.fillText(ln, lx, base);
     });
   }
+  const repoFileUrl = path => path && state.headSha
+    ? `https://raw.githubusercontent.com/${enc(state.settings.owner)}/${enc(state.settings.repo)}/${state.headSha}/${encPath(path)}` : null;
   async function drawTemplate(canvas, tpl, data) {
     await loadFonts();
+    const W = tplW(tpl), H = tplH(tpl);
     const url = bgUrl(tpl), bg = url ? await getImage(url) : null;
-    const ctx = canvas.getContext("2d"), k = canvas.width / CW;
+    const ovUrl = tpl._ovObjectUrl || (tpl._ovCleared ? null : repoFileUrl(tpl.overlay));
+    const ov = ovUrl ? await getImage(ovUrl) : null;
+    const ctx = canvas.getContext("2d"), k = canvas.width / W;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = "#141414"; ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(k, 0, 0, k, 0, 0);
     if (bg) {
-      const s = Math.max(CW / bg.naturalWidth, CH / bg.naturalHeight);
-      ctx.drawImage(bg, (CW - bg.naturalWidth * s) / 2, (CH - bg.naturalHeight * s) / 2, bg.naturalWidth * s, bg.naturalHeight * s);
+      const s = Math.max(W / bg.naturalWidth, H / bg.naturalHeight);
+      ctx.drawImage(bg, (W - bg.naturalWidth * s) / 2, (H - bg.naturalHeight * s) / 2, bg.naturalWidth * s, bg.naturalHeight * s);
     }
+    if (tpl.photo && tpl.wash && tpl.wash.opacity > 0) {  // wash over the (example) photo
+      ctx.globalAlpha = Math.min(1, tpl.wash.opacity); ctx.fillStyle = tpl.wash.color || "#FFFFFF";
+      ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+    }
+    if (ov) ctx.drawImage(ov, 0, 0, W, H);
     for (const box of tpl.boxes || []) {
       const cond = (box.when || "").replace(/[{}]/g, "").trim();
       if (cond && !String(data[cond] ?? "").trim()) continue;
@@ -1004,9 +1061,58 @@
       n.textContent = on ? `· ${on} on` : "";
     }
   }
+  function renderFeedExtras() {
+    const on = (state.autoTab || "men") === "feed";
+    $("#feedHint").classList.toggle("hidden", !on);
+    $("#feedExtras").classList.toggle("hidden", !on);
+    if (!on) return;
+    const sets = state.appSettings || {};
+    const ta = $("#feedCaption"), tn = $("#feedNames");
+    // don't overwrite what the user is typing
+    if (document.activeElement !== ta && !ta.dataset.dirty) ta.value = sets.feed_caption || FEED_CAPTION;
+    if (document.activeElement !== tn && !tn.dataset.dirty)
+      tn.value = Object.entries(sets.feed_names || {}).map(([k, v]) => `${k} = ${v}`).join("\n");
+    const posts = ((state.feed || {}).posts || []).slice().reverse();
+    const list = $("#feedHistory"); list.replaceChildren();
+    $("#feedCount").textContent = posts.length ? `(${posts.length})` : "";
+    if (!posts.length) list.append(h("div", { class: "empty" }, "No feed posts yet."));
+    for (const p of posts) {
+      const [label, kind] = STATE_INFO[p.state] || [p.state, "muted"];
+      list.append(h("div", { class: "list-row" },
+        h("span", { class: `pill ${kind}` }, label),
+        h("span", { class: "grow" }, p.label || "", p.error ? h("div", { class: "err-text" }, p.error) : null),
+        h("span", { class: "muted" }, p.at ? fmt.format(new Date(p.at)) : ""),
+        ...(p.image_urls || []).map((u, i) => h("a", { href: u, target: "_blank", rel: "noopener" }, `Slide ${i + 1}`))));
+    }
+  }
+  const FEED_CAPTION = "Fixtures this week 🔴⚪\n\n{fixture_text}\n\n#Arsenal #COYG #ArsenalWomen";
+  async function saveFeedSettings() {
+    if (state.busy) return;
+    const caption = $("#feedCaption").value.trim();
+    const names = {};
+    for (const line of $("#feedNames").value.split("\n")) {
+      const i = line.indexOf("=");
+      if (i < 0) { if (line.trim()) { toast(`Use "Official name = Short name" on each line: ${line.trim()}`, "error"); return; } continue; }
+      const k = line.slice(0, i).trim(), v = line.slice(i + 1).trim();
+      if (k && v) names[k] = v;
+    }
+    setBusy(true);
+    try {
+      await commitFiles("Update feed post caption and names", async sha => {
+        const live = JSON.parse(await readText("settings.json", sha) || "{}");
+        live.feed_caption = caption || FEED_CAPTION; live.feed_names = names;
+        return [{ path: "settings.json", content: JSON.stringify(live, null, 2) + "\n" }];
+      });
+      delete $("#feedCaption").dataset.dirty; delete $("#feedNames").dataset.dirty;
+      toast("Caption and names saved ✓");
+      await refresh();
+    } catch (e) { toast(explain(e), "error"); }
+    finally { setBusy(false); }
+  }
   function renderAuto() {
     const tab = state.autoTab || "men";
     renderAutoTabs();
+    renderFeedExtras();
     const key = tab + JSON.stringify(AUTO_TABS[tab].map(t => [state.templates[t], state.templates[`${t}-b`]]));
     const cards = $("#autoCards");
     if (key !== state.autoKey) {
@@ -1021,10 +1127,12 @@
           continue;
         }
         const b = state.templates[`${type}-b`];
-        const canvas = h("canvas", { class: "tpl", width: 360, height: 640 });
+        const cw = 360, chh = Math.round(360 * tplH(tpl) / tplW(tpl));
+        const canvas = h("canvas", { class: "tpl", width: cw, height: chh });
         drawTemplate(canvas, tpl, SAMPLE[type]);
         const on = !!tpl.enabled;
-        const frame = h("div", { class: "frame" }, canvas);
+        const frame = h("div", { class: "frame", style: `aspect-ratio:${tplW(tpl)} / ${tplH(tpl)}` }, canvas);
+        const isFeed = FEED_TYPES.includes(type);
         if (b) {
           const cb = h("canvas", { class: "tpl", width: 360, height: 640 });
           drawTemplate(cb, b, SAMPLE[type]);
@@ -1056,7 +1164,7 @@
             h("div", { class: "muted" }, info.when),
             h("div", { class: "actions" },
               h("button", { class: "btn small", onclick: () => openEditor(type) }, "Edit template"),
-              h("button", { class: "btn small", title: "Make a second design and let the bot alternate between them",
+              isFeed ? null : h("button", { class: "btn small", title: "Make a second design and let the bot alternate between them",
                 onclick: () => startAB(type) }, "A/B test"),
               h("button", { class: `btn small ${on ? "" : "primary"}`, onclick: () => toggleTemplate(type, !on) }, on ? "Turn off" : "Turn on")))));
       }
@@ -1139,7 +1247,17 @@
   function openEditor(key) {
     const base = state.templates[key], type = baseType(key);
     if (!base) return;
-    ed.type = key; ed.tpl = clone(base); ed.sel = -1; ed.bgBlob = null;
+    ed.type = key; ed.tpl = clone(base); ed.sel = -1; ed.bgBlob = null; ed.ovBlob = null;
+    CW = tplW(ed.tpl); CH = tplH(ed.tpl);
+    $("#edCanvas").width = CW; $("#edCanvas").height = CH;
+    $("#edStage").style.aspectRatio = `${CW} / ${CH}`;
+    const photo = !!ed.tpl.photo;
+    $("#editor").classList.toggle("photo", photo);
+    $("#edBgLabel").textContent = photo ? "Change back-up photo" : "Change background";
+    if (photo) {
+      ed.tpl.wash = { color: "#FFFFFF", opacity: 0, ...(ed.tpl.wash || {}) };
+      $("#pWashColor").value = ed.tpl.wash.color; $("#pWash").value = Math.round(ed.tpl.wash.opacity * 100);
+    }
     ed.data = { ...SAMPLE[type] };
     $("#edTitle").textContent = TYPE_INFO[type].name + (key.endsWith("-b") ? " · version B" : "");
     $("#edWhen").textContent = "· " + TYPE_INFO[type].when;
@@ -1153,6 +1271,7 @@
   function closeEditor() {
     $("#editor").classList.add("hidden"); document.body.style.overflow = "";
     if (ed.tpl && ed.tpl._bgObjectUrl) URL.revokeObjectURL(ed.tpl._bgObjectUrl);
+    if (ed.tpl && ed.tpl._ovObjectUrl) URL.revokeObjectURL(ed.tpl._ovObjectUrl);
     ed.tpl = null;
   }
   function redraw() {
@@ -1271,10 +1390,34 @@
       ed.bgBlob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.92));
       if (ed.tpl._bgObjectUrl) URL.revokeObjectURL(ed.tpl._bgObjectUrl);
       ed.tpl._bgObjectUrl = URL.createObjectURL(ed.bgBlob);
-      if (Math.abs(img.naturalWidth / img.naturalHeight - 9 / 16) > 0.02) toast("Background isn't 9:16, so it was cropped to fit");
+      if (Math.abs(img.naturalWidth / img.naturalHeight - CW / CH) > 0.02)
+        toast(`Image isn't ${CW === 1080 && CH === 1350 ? "4:5" : "9:16"} (${CW} × ${CH}), so it was cropped to fit`);
       redraw();
     } catch (err) { toast(err.message, "error"); }
   });
+  $("#edOverlay").addEventListener("change", async e => {
+    const file = e.target.files[0]; e.target.value = "";
+    if (!file) return;
+    try {
+      const url = URL.createObjectURL(file);
+      const img = await loadImage(url); URL.revokeObjectURL(url);
+      const c = document.createElement("canvas"); c.width = CW; c.height = CH;
+      c.getContext("2d").drawImage(img, 0, 0, CW, CH);  // a frame is stretched to the canvas, not cropped
+      ed.ovBlob = await new Promise(r => c.toBlob(r, "image/png"));
+      if (ed.tpl._ovObjectUrl) URL.revokeObjectURL(ed.tpl._ovObjectUrl);
+      ed.tpl._ovObjectUrl = URL.createObjectURL(ed.ovBlob); delete ed.tpl._ovCleared;
+      if (Math.abs(img.naturalWidth / img.naturalHeight - CW / CH) > 0.02)
+        toast(`The frame isn't ${CW} × ${CH}, so it was stretched to fit. Export it at that size for a sharp result.`);
+      redraw();
+    } catch (err) { toast(err.message, "error"); }
+  });
+  $("#edOverlayClear").addEventListener("click", () => {
+    if (ed.tpl._ovObjectUrl) URL.revokeObjectURL(ed.tpl._ovObjectUrl);
+    delete ed.tpl._ovObjectUrl; ed.ovBlob = null; ed.tpl._ovCleared = true; redraw();
+  });
+  $("#pWash").addEventListener("input", e => {
+    ed.tpl.wash.opacity = Math.max(0, Math.min(0.9, (parseFloat(e.target.value) || 0) / 100)); redraw(); });
+  $("#pWashColor").addEventListener("input", e => { ed.tpl.wash.color = e.target.value; redraw(); });
   $("#edCancel").addEventListener("click", closeEditor);
   document.addEventListener("keydown", e => {
     if ($("#editor").classList.contains("hidden")) return;
@@ -1288,8 +1431,13 @@
     setBusy(true); $("#edSave").disabled = true;
     try {
       const type = ed.type, tpl = clone(ed.tpl);
-      delete tpl._bgObjectUrl;
-      let bgSha = null;
+      delete tpl._bgObjectUrl; delete tpl._ovObjectUrl;
+      if (tpl._ovCleared) { delete tpl.overlay; delete tpl._ovCleared; }
+      let bgSha = null, ovSha = null;
+      if (ed.ovBlob) {
+        tpl.overlay = `templates/${type}-frame-${Date.now()}.png`;
+        ovSha = (await gh(repo("/git/blobs"), { method: "POST", body: { content: await blobToBase64(ed.ovBlob), encoding: "base64" } })).sha;
+      }
       if (ed.bgBlob) {
         tpl.background = `templates/${type}-${Date.now()}.jpg`;  // new name each time: A and B never overwrite each other
         bgSha = (await gh(repo("/git/blobs"), { method: "POST", body: { content: await blobToBase64(ed.bgBlob), encoding: "base64" } })).sha;
@@ -1300,6 +1448,7 @@
         tpl.updated = new Date().toISOString();
         const files = [{ path: `templates/${type}.json`, content: JSON.stringify(tpl, null, 2) + "\n" }];
         if (bgSha) files.push({ path: tpl.background, sha: bgSha });
+        if (ovSha) files.push({ path: tpl.overlay, sha: ovSha });
         return files;
       });
       toast("Template saved ✓");
@@ -1515,6 +1664,8 @@
   });
   try { state.autoTab = localStorage.getItem("autoTab") || "men"; } catch (e) { state.autoTab = "men"; }
   if (!AUTO_TABS[state.autoTab]) state.autoTab = "men";
+  $("#feedSave").addEventListener("click", saveFeedSettings);
+  for (const id of ["#feedCaption", "#feedNames"]) $(id).addEventListener("input", e => { e.target.dataset.dirty = "1"; });
   for (const b of document.querySelectorAll("#autoTabs .seg-btn")) b.addEventListener("click", () => {
     state.autoTab = b.dataset.tab;
     try { localStorage.setItem("autoTab", state.autoTab); } catch (e) { /* private mode: not remembered */ }
