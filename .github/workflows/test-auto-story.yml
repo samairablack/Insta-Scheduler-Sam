@@ -1,0 +1,38 @@
+name: Test an auto story
+
+on:
+  workflow_dispatch:
+    inputs:
+      type:
+        description: "Which template to test"
+        type: choice
+        options: [fulltime, halftime, preview, headline, comeback, streak, bigwin, cleansheet, table]
+        default: fulltime
+      post:
+        description: "Actually post it to Instagram? (unticked = only make the image and print its link)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Make the story
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TEAM_ID: ${{ vars.TEAM_ID }}
+          NEWS_FEEDS: ${{ vars.NEWS_FEEDS }}
+          NEWS_KEYWORD: ${{ vars.NEWS_KEYWORD }}
+          TIMEZONE: ${{ vars.TIMEZONE }}
+        run: python scripts/auto_stories.py --test "${{ inputs.type }}" ${{ inputs.post && '--post' || '' }}

@@ -1,2 +1,419 @@
-# Insta-Scheduler-Sam
+# Instagram Story Scheduler
 
+Schedule Instagram stories from a web dashboard. GitHub Actions posts them for you,
+for free, even when your computer is off.
+
+```
+ You (phone or laptop)            GitHub (free)                          Instagram
+┌──────────────────────┐  upload  ┌──────────────────────────────┐  API  ┌──────────┐
+│ Dashboard            │────────▶ │ repo: media/ + schedule.csv  │─────▶ │  Story   │
+│ (GitHub Pages site)  │          │ Action runs every 5 minutes  │       │  posted  │
+└──────────────────────┘ ◀────────│ writes results to status.json│       └──────────┘
+                          status  └──────────────────────────────┘
+```
+
+* **Dashboard** (`index.html`): drop in images/videos, pick times (or "every 3 hours
+  starting Monday 9am"), see what's scheduled, posted or failed. Images are converted to
+  1080×1920 JPEGs automatically, with an optional blurred fill for photos that aren't 9:16.
+* **Poster** (`scripts/post_stories.py` + `.github/workflows/post-stories.yml`): every
+  5 minutes it publishes whatever is due using Instagram's official Content Publishing
+  API. It never double-posts, retries failures up to 3 times, and skips stories that are
+  more than 12 hours late.
+* **Auto stories for Arsenal** (`scripts/auto_stories.py`): your own templates, filled
+  with live data and posted automatically: a matchday preview 3 hours before kick-off,
+  the half-time score, the full-time result, and every new Arsenal headline. See
+  [Auto stories](#auto-stories-arsenal). It also tells the match story: a milestone
+  (comeback, winning or unbeaten run, big win, clean sheet) and the updated league table.
+* **Insights & experiments** (`scripts/insights.py`): saves every story's numbers before
+  Instagram deletes them, runs A/B tests on designs and preview timing, and writes a
+  weekly summary with Claude. Recommendations appear in the dashboard with an **Apply**
+  button; nothing changes until you click it. See [Insights](#insights-and-experiments).
+* **Token keeper** (`refresh-token.yml`): refreshes your Instagram token weekly so it
+  doesn't expire after 60 days.
+
+Setup takes about 20 minutes, once.
+
+---
+
+## Before you start
+
+* **Your Instagram account must be a Business account.** Instagram only allows
+  stories to be published through its API from Business accounts. Creator accounts
+  can post feed photos and reels through the API, but not stories. To switch (free,
+  reversible), open the Instagram app and go to **Settings → Account type and tools →
+  Switch to business account**.
+* A free **GitHub** account.
+* A free **Meta for Developers** account: log in at
+  [developers.facebook.com](https://developers.facebook.com) with your Facebook account.
+
+---
+
+## Setup
+
+### 1. Put these files in a new GitHub repository
+
+1. On GitHub, click **New repository**. Name it, e.g. `story-scheduler`, and make it
+   **Public**. (On the free plan, GitHub Pages needs a public repo, and Instagram has to
+   be able to download your media from a public link. See [Privacy](#privacy).)
+2. Upload **all** the files from this folder, including the hidden `.github` folder and
+   `.nojekyll`. The easiest ways:
+   * **GitHub Desktop**: clone the empty repo, copy the files in, then commit and push.
+   * **Command line**, from inside this folder:
+     ```bash
+     git init -b main
+     git add -A
+     git commit -m "Story scheduler"
+     git remote add origin https://github.com/YOUR-USERNAME/story-scheduler.git
+     git push -u origin main
+     ```
+   * Uploading through the website works too, but Finder and Explorer hide dot-folders.
+     Afterwards, check that `.github/workflows/` appears in the repo.
+
+### 2. Turn on GitHub Pages
+
+Go to **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**,
+branch **main**, folder **/ (root)**, then **Save**. After a minute your dashboard is at:
+
+```
+https://YOUR-USERNAME.github.io/story-scheduler/
+```
+
+Instagram downloads your media from this same site.
+
+### 3. Get an Instagram access token
+
+1. Go to [developers.facebook.com/apps](https://developers.facebook.com/apps) and choose
+   **Create app**. Pick the use case for **managing messaging and content on Instagram**,
+   then finish the wizard. Any app name will do.
+2. In the app dashboard, open the Instagram product's **API setup with Instagram login**
+   page.
+3. In the **Generate access tokens** section, click **Add account** and log in with
+   your Instagram Business account. Approve the permissions; it needs
+   `instagram_business_basic`, `instagram_business_content_publish` and
+   `instagram_business_manage_insights` (the last one is for the Insights page).
+4. Click **Generate token** next to your account and copy it. Tokens generated here are
+   *long-lived*, so they last 60 days, and the weekly refresh job keeps renewing them.
+
+> You're the app's owner and you're posting to your own account, so the app can stay in
+> development mode; App Review is only for apps that other people log into. If Meta
+> says your account isn't authorized, add it under **App roles → Roles → Instagram
+> testers**, then accept the invite in Instagram under *Settings → Website permissions →
+> Apps and websites*.
+
+### 4. Add the token to GitHub
+
+In your repo, open **Settings → Secrets and variables → Actions**.
+
+**Secrets** tab → **New repository secret**:
+
+| Name | Value |
+|---|---|
+| `IG_ACCESS_TOKEN` | the token from step 3 |
+
+**Variables** tab (optional):
+
+| Name | Default | What it does |
+|---|---|---|
+| `TIMEZONE` | `America/Toronto` | Time zone for times you type into `schedule.csv` by hand without an offset. The dashboard always saves an exact offset. |
+| `LATE_LIMIT_HOURS` | `12` | Stories more than this many hours overdue are skipped instead of posted. |
+| `MEDIA_BASE_URL` | your Pages URL | Only set this if your media is hosted somewhere else. |
+
+### 5. Test it
+
+Open the **Actions** tab. If GitHub asks, click **I understand my workflows, enable
+them**. Then choose **Check setup → Run workflow**. In the log you should see:
+
+```
+✅ Connected to @yourname (id …), account type: BUSINESS
+✅ Publishing quota: …
+```
+
+### 6. Connect the dashboard
+
+1. Create a GitHub token for the dashboard: **GitHub → Settings → Developer settings →
+   Personal access tokens → Fine-grained tokens → Generate new token**.
+   * *Repository access*: **Only select repositories** → your scheduler repo
+   * *Permissions → Repository permissions*:
+     * **Contents: Read and write** (required)
+     * **Actions: Read and write** (optional; enables the **Check now** and **Run analysis now** buttons)
+2. Open your dashboard URL, click **⚙ Settings**, paste the token, and click **Save &
+   connect**. Owner and repo are filled in for you. The token is saved only in that
+   browser. Do this once on each device you use, e.g. your phone and your laptop.
+
+### 7. (Recommended) Let the token renew itself
+
+When Instagram renews a token it may issue a new one. To let the weekly job save that
+new token automatically, create a second fine-grained token limited to the same repo with
+**Secrets: Read and write**, and add it as a repository secret named **`GH_PAT`**.
+
+Without it, the job still keeps the current token alive when Instagram allows that.
+If Instagram does issue a new token, the job fails and GitHub emails you, so you can
+paste a fresh token into `IG_ACCESS_TOKEN` (step 3).
+
+**You're done.** Drop a test image into the dashboard, schedule it a few minutes from now,
+press **Check now**, and watch it appear on your story.
+
+### 8. (For auto stories) Get a free football data key
+
+1. Register at [football-data.org](https://www.football-data.org/client/register). It's
+   free, and your API key arrives by email.
+2. Add it as a repository secret named **`FOOTBALL_DATA_TOKEN`** (as in step 4).
+3. Run **Actions → Check setup** again. The second step should show Arsenal's next match
+   and the latest headline.
+
+Your auto-story templates start **turned off**. Read the next section, then turn them on
+from the dashboard.
+
+### 9. (For the weekly AI summary) Add a Claude API key
+
+1. Create an API key in the [Claude Console](https://platform.claude.com).
+2. Add it as a repository secret named **`ANTHROPIC_API_KEY`**.
+
+The analysis uses a few short requests a week. Without a key, the Insights page still
+works and the weekly summary is written from the statistics alone.
+
+> **Already set up before this version?** Generate a new Instagram token with the
+> `instagram_business_manage_insights` permission (step 3) and paste it into the
+> `IG_ACCESS_TOKEN` secret. Otherwise stories still post, but the Insights page stays empty.
+
+---
+
+## Auto stories (Arsenal)
+
+The **Auto stories** panel on the dashboard has nine templates:
+
+| Template | Posts | Notes |
+|---|---|---|
+| Matchday preview | 3 hours before kick-off | Change it, or test another time, on the Insights page |
+| Half-time score | While the match is paused at half-time | Skipped if the bot misses the break, rather than posting late into the second half |
+| Full-time result | Once the match is officially finished | Usually 5–20 minutes after the final whistle |
+| News headline | For every new Arsenal article | At most 3 per check; articles older than 6 hours are skipped |
+| Milestone: comeback | After a win from behind at half-time | |
+| Milestone: run | At 3, 5, 7 or 10 wins in a row (then every 5), or every 5 matches unbeaten | Counts Premier League and Champions League matches only (the free data) |
+| Milestone: big win | After a win by 3 or more goals | |
+| Milestone: clean sheet | When Arsenal don't concede | |
+| League table | After Premier League and Champions League league-phase matches | Shows 5 rows around Arsenal |
+
+**The match story, in order:** the full-time result first. About 5 minutes later comes
+**one** milestone, the most notable one that applies, in the order listed above. Then the
+league table follows, but only once the table includes the result, so it never shows
+the old positions. If the table isn't updated within 12 hours, it's skipped.
+
+Each story posts **once**, automatically, with no approval step. It's retried up to 3
+times if Instagram rejects it, and GitHub emails you if it still fails.
+
+**What's covered:** the free football-data.org plan covers Arsenal men's **Premier League
+and Champions League** matches. FA Cup, League Cup and women's team matches aren't in the
+free data, so they get no stories. Free scores are slightly delayed, which is why there's no
+"goal alert" story.
+
+**News:** by default headlines come from The Athletic's Arsenal feed. To use other sources,
+set a repository **variable** `NEWS_FEEDS` to one or more RSS feed links separated by
+commas. For general football feeds, also set `NEWS_KEYWORD` to `Arsenal` so only Arsenal
+articles are used. On the first run the bot only records the articles that already exist,
+so you won't get a burst of old headlines.
+
+### Making your own templates
+
+1. Design a **1080 × 1920** background in Canva, Photoshop or similar. Leave empty space
+   wherever live text should go, such as the score, team names or headline. Logos,
+   stripes, your handle and fixed words can be part of the image. Export as JPG or PNG.
+2. In the dashboard, open **Edit template** on one of the four cards, then click **Change
+   background** and pick your image.
+3. Drag the text boxes into place and resize them with the blue corner. For each box, set
+   the text, font, weight, maximum size, colour and alignment. Text automatically shrinks
+   to fit its box. Turn on **Wrap onto several lines** for headlines and goalscorer lists.
+4. Click a **{field}** on the right to insert live data, e.g. `{home_score} – {away_score}`.
+   Change the example values to test long team names or headlines.
+5. **Save template**, then press **Turn on** on its card.
+
+Two extra box options help with tables and highlights:
+
+* **Box type → Highlight bar** draws a filled rectangle (colour plus opacity), e.g.
+  behind Arsenal's row in the table.
+* **Show → when {field} has a value** only draws the box when that field isn't empty.
+  The table template uses this with `{row2_us}` and similar fields to highlight
+  Arsenal's row, wherever Arsenal sit in the table.
+
+To see a real story before you turn a template on, use **Actions → Test an auto story**.
+Pick a template, leave *post* unticked, and the log shows a link to the image, made with
+real data from the latest match or article. Tick *post* to publish it for real.
+
+Rights: the Arsenal crest and agency photos belong to others. Only put them in your
+background if your account is allowed to use them. Headlines are used as short text only.
+
+### Live data fields
+
+| Field | Example | Templates |
+|---|---|---|
+| `{home_short}` `{away_short}` | Arsenal, Chelsea | match |
+| `{home_team}` `{away_team}` | Arsenal FC, Chelsea FC | match |
+| `{home_tla}` `{away_tla}` | ARS, CHE | match |
+| `{opponent}` `{opponent_full}` | Chelsea, Chelsea FC | match |
+| `{home_away}` | HOME / AWAY (for Arsenal) | match |
+| `{competition}` `{matchday}` | Premier League, Matchday 17 | match |
+| `{date}` `{date_long}` | Sat 20 Dec, Saturday 20 December | all |
+| `{kickoff_time}` `{tz}` `{kickoff_uk}` | 10:30 AM, EST, 3:30 PM (UK time) | match |
+| `{venue}` | Emirates Stadium (when the data includes it) | match |
+| `{home_score}` `{away_score}` `{score}` | 2, 1, 2–1 | half/full-time |
+| `{arsenal_score}` `{opponent_score}` | 2, 1 | half/full-time |
+| `{result}` | WIN / DRAW / LOSS | full-time |
+| `{penalties}` | Pens 5–4 (empty if no shoot-out) | full-time |
+| `{home_scorers}` `{away_scorers}` | Saka 23' … (only if the free data includes scorers) | full-time |
+| `{headline}` `{source}` `{published}` | the article title, The Athletic, 13 Dec, 3:05 PM | headline |
+| `{milestone_title}` `{milestone_text}` | 5 WINS IN A ROW, 5 straight wins | milestones (plus all full-time fields) |
+| `{streak_count}` | 5 | run milestone |
+| `{table_title}` `{after_match}` | PREMIER LEAGUE TABLE, After Chelsea 1–3 Arsenal | table (plus all full-time fields) |
+| `{arsenal_position}` `{arsenal_points}` | 2nd, 38 | table |
+| `{row1_pos}` … `{row5_pos}`, `{rowN_team}`, `{rowN_played}`, `{rowN_won}`, `{rowN_draw}`, `{rowN_lost}`, `{rowN_gd}`, `{rowN_pts}` | 2, Arsenal, 17, 12, 2, 3, +20, 38 | table |
+| `{rowN_us}` | "1" on Arsenal's row, empty otherwise (use with **Show when**) | table |
+
+Fonts available: Anton, Bebas Neue, Archivo Black, Oswald, Montserrat and Inter. All are
+free under the SIL Open Font License; the licences are in `fonts/`.
+
+### Auto-story settings (repository variables, all optional)
+
+| Name | Default | What it does |
+|---|---|---|
+| `PREVIEW_HOURS` | `3` | Only used if `settings.json` is missing; set preview timing on the Insights page |
+| `AI_MODEL` | `claude-haiku-5-5` | Claude model for the weekly summary |
+| `NEWS_FEEDS` | The Athletic Arsenal feed | Comma-separated RSS feed links |
+| `NEWS_KEYWORD` | (none) | Only use articles containing this word |
+| `MAX_NEWS_PER_RUN` | `3` | Most headline stories per 5-minute check |
+| `TEAM_ID` | `57` | football-data.org team (57 = Arsenal) |
+
+---
+
+## Insights and experiments
+
+The **Insights** panel on the dashboard shows how your stories perform.
+
+**How the numbers are collected.** Instagram only keeps story numbers for 24 hours. So
+every 5-minute run saves snapshots about **1, 6 and 23 hours** after each story is posted,
+for scheduled and automatic stories alike. The 23-hour snapshot is the final one. Saved:
+reach (unique accounts), views, replies, shares, and taps forward, back and exit.
+**Exit rate** is exits divided by reach; lower means people kept watching.
+
+**What you see:**
+* Summary tiles: stories, average reach, average exit rate.
+* A reach chart for the last 28 days. Hover for details, or open *Show as table*.
+* Averages per story type, and your experiments.
+
+**Experiments:**
+* **A/B test a design:** press **A/B test** on any auto-story card. That makes a copy
+  called version B and opens it in the editor, where you change the design. The bot
+  then alternates between A and B. **Show B** flips the card preview, and **Stop test**
+  ends it.
+* **Test preview timing:** on the Insights panel, pick another lead time (e.g. 1 hour)
+  and press **Start timing test**. Matches alternate between the two times.
+
+**Weekly summary (every Monday, or Run analysis now):**
+1. The statistics come first. Two versions are compared with a permutation test. A
+   winner is only named once each side has at least 5 stories and the result is at least
+   90% certain. Otherwise it says "no winner yet".
+2. The statistics produce a short list of safe actions, e.g. "make version B the main
+   design", "keep A and end the test" or "post previews 1 hour before kick-off".
+3. Claude reads the numbers and writes a plain-English summary with up to 3
+   recommendations. It can only point to actions on that list; anything else is thrown
+   away, and it's told never to invent numbers.
+4. You press **Apply** if you agree. Nothing changes on its own.
+
+Good to know:
+* Instagram withholds numbers for stories with very few viewers ("not enough viewers").
+  Those stories are counted but not measured.
+* Instagram notes its numbers can be delayed by up to 48 hours, so the newest stories
+  may change slightly.
+* Reach depends on more than design: big wins draw more viewers than draws. Results get
+  more trustworthy as experiments run across more matches.
+* The weekly summary sends Claude only aggregated numbers and story labels, such as
+  headlines and match names. It never sends your tokens or images.
+
+---
+
+## Using it
+
+* **Add stories:** drag files in (or tap to pick them on your phone). Set a time on
+  each one, or set *First story at* plus *Then every* and click **Apply times to all**.
+  Notes are only for you; they aren't posted.
+* **Timing:** GitHub runs the job every 5 minutes, and sometimes several minutes late at
+  busy times. Expect stories to go live within about 5–20 minutes of the time you set.
+  Use **Check now** to post something that's due right away.
+* **Status:** *Scheduled → Posting soon → Posted*. Problems show the reason on the card.
+  GitHub also emails you when a story fails for good.
+* **Change or delete** anything that hasn't posted yet from the *Upcoming* list.
+  Deleting also removes the file from the repo.
+
+### What the API can't do
+
+The API publishes the image or video itself. Stickers, polls, music, mentions and link
+stickers can't be added, so put text and graphics into the image before you upload it.
+
+### Editing the schedule by hand (optional)
+
+`schedule.csv` is a plain spreadsheet you can edit on GitHub or in Excel:
+
+```csv
+id,post_at,media,note
+promo1,2027-01-10T09:00:00-05:00,media/promo1.jpg,January promo
+promo2,2027-01-10 18:30,media/promo2.mp4,uses the TIMEZONE variable
+```
+
+* `media` is a file in the repo's `media/` folder: **.jpg/.jpeg** images (Instagram's API
+  accepts only JPEG) or **.mp4/.mov** videos.
+* `id` is any unique name. If you leave it blank, the time plus the file name is used.
+* Don't edit `status.json`; the bot writes it.
+
+### Limits
+
+* Instagram allows a limited number of API posts per account per rolling 24 hours (Meta's
+  docs say 50–100), which is far more than most story schedules need.
+* Videos: keep them under 60 seconds and 100 MB (GitHub's file limit). 9:16 MP4 (H.264)
+  works best.
+
+---
+
+## Privacy
+
+* Your **Instagram and GitHub tokens are never public**. They live in encrypted GitHub
+  secrets or only in your own browser.
+* Because the repo is public, **anyone who finds it can see upcoming media and the
+  schedule before it's posted**. If that matters, either keep surprise content out until
+  close to posting time, or upgrade to GitHub Pro (Pages from a private repo) and keep the
+  repo private.
+
+## Troubleshooting
+
+| What you see | Fix |
+|---|---|
+| *Waiting for upload* | GitHub Pages hasn't published the file yet, usually for 1–2 minutes after upload. Check **Settings → Pages** is on. It retries automatically. |
+| `account type: MEDIA_CREATOR` in *Check setup* | Switch the Instagram account to Business (see *Before you start*). |
+| `Invalid OAuth access token` / `code 190` | The token expired or was revoked. Generate a new one (step 3) and update `IG_ACCESS_TOKEN`. |
+| Error mentioning the media/format | Images must be JPEG (the dashboard converts them). Videos should be MP4/MOV under 60 s. |
+| Insights page stays empty | Your Instagram token needs the `instagram_business_manage_insights` permission: generate a new token (step 3) and update `IG_ACCESS_TOKEN`. Numbers appear about an hour after a story posts. |
+| "Too few viewers" on stories | Instagram hides numbers for stories with very few viewers. Nothing to fix; they're skipped in averages. |
+| Weekly summary says "statistics" instead of Claude | `ANTHROPIC_API_KEY` is missing or the API call failed. Check the *Weekly insights* run log. |
+| No match stories | Check the `FOOTBALL_DATA_TOKEN` secret, that the template is turned on, and that the match is a men's Premier League or Champions League game. *Check setup* shows the next match it can see. |
+| Auto story image looks wrong | Open the template in the editor. The preview uses the same layout as the bot. Or run *Test an auto story* without posting. |
+| *Missed* | The job couldn't post within `LATE_LIMIT_HOURS` of the scheduled time. Reschedule by adding it again. |
+| Nothing happens at all | Actions tab: make sure workflows are enabled. GitHub pauses scheduled jobs in repos with no activity for 60 days; posting and uploading count as activity, and you can re-enable the job from the Actions tab. |
+| Dashboard says *permission* errors | The dashboard token needs **Contents: Read and write** on this repo (and **Actions** for *Check now*). |
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `index.html` | The dashboard (served by GitHub Pages) |
+| `schedule.csv` | What to post and when |
+| `status.json` | What happened (written by the bot) |
+| `media/` | Your images and videos |
+| `scripts/post_stories.py` | Publishes due stories (`--check` tests your setup) |
+| `scripts/refresh_token.py` | Renews the Instagram token |
+| `scripts/auto_stories.py` | Auto stories: watches matches and news, posts template stories |
+| `scripts/render.py` | Draws templates (same layout rules as the dashboard preview) |
+| `templates/` | The four auto-story templates (JSON + background image) |
+| `fonts/` | Fonts for templates, with their licences |
+| `auto_state.json` | What the auto-story bot has posted (written by the bot) |
+| `scripts/insights.py` | Collects story numbers, runs the statistics, writes the weekly summary |
+| `insights.json` | Story numbers and the latest weekly analysis (written by the bot) |
+| `settings.json` | Preview timing, timing test and applied recommendations (written by the dashboard) |
+| `.github/workflows/*.yml` | The scheduled jobs (posting every 5 minutes, *Weekly insights* on Mondays, token refresh), plus *Check setup* and *Test an auto story* |

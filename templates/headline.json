@@ -1,0 +1,67 @@
+{
+  "name": "New Arsenal headline",
+  "enabled": false,
+  "boxes": [
+    {
+      "text": "LATEST",
+      "x": 90,
+      "y": 250,
+      "w": 900,
+      "h": 180,
+      "font": "Anton",
+      "weight": 400,
+      "size": 160,
+      "color": "#FFFFFF",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": false
+    },
+    {
+      "text": "ARSENAL NEWS",
+      "x": 90,
+      "y": 440,
+      "w": 900,
+      "h": 80,
+      "font": "Oswald",
+      "weight": 600,
+      "size": 54,
+      "color": "#FFD3D3",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": false
+    },
+    {
+      "text": "{headline}",
+      "x": 90,
+      "y": 620,
+      "w": 900,
+      "h": 800,
+      "font": "Montserrat",
+      "weight": 800,
+      "size": 104,
+      "color": "#FFFFFF",
+      "align": "center",
+      "valign": "middle",
+      "wrap": true,
+      "upper": false
+    },
+    {
+      "text": "{source}  \u00b7  {published}",
+      "x": 90,
+      "y": 1500,
+      "w": 900,
+      "h": 70,
+      "font": "Inter",
+      "weight": 500,
+      "size": 40,
+      "color": "#FFD3D3",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": false
+    }
+  ],
+  "background": "templates/headline.jpg"
+}

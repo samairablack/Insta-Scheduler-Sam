@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Story Scheduler</title>
+<style>
+  :root {
+    --bg: #f6f5f3; --panel: #ffffff; --ink: #1c1b1a; --muted: #6f6b66; --line: #e6e3de;
+    --accent: #d6336c; --accent-2: #f08c00; --accent-ink: #ffffff;
+    --ok: #2b8a3e; --warn: #b26a00; --bad: #c92a2a; --info: #1c6dd0;
+    --radius: 14px; --shadow: 0 1px 2px rgba(0,0,0,.05), 0 4px 16px rgba(0,0,0,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141312; --panel: #1e1d1b; --ink: #f1efec; --muted: #a29d96; --line: #2f2d2a;
+      --shadow: 0 1px 2px rgba(0,0,0,.4); }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  button, input, select { font: inherit; color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 80px; }
+  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .logo { width: 36px; height: 36px; border-radius: 10px; flex: none;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent) 60%, #7048e8); }
+  h1 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .spacer { flex: 1; }
+  .btn { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 8px 14px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .btn:hover { border-color: var(--muted); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .btn.primary:hover { filter: brightness(1.07); }
+  .btn.small { padding: 4px 10px; font-size: 13px; border-radius: 8px; }
+  .btn.danger { color: var(--bad); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  section.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 18px; margin-bottom: 18px; }
+  section h2 { font-size: 16px; margin: 0 0 4px; }
+  section .hint { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  label.field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+  input[type=text], input[type=password], input[type=number], input[type=datetime-local], select {
+    border: 1px solid var(--line); background: var(--bg); border-radius: 9px; padding: 8px 10px; min-width: 0; }
+  input:focus, select:focus { outline: 2px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 1px; }
+  .grid-settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .drop { border: 2px dashed var(--line); border-radius: var(--radius); padding: 28px 16px; text-align: center;
+    color: var(--muted); cursor: pointer; transition: .15s; }
+  .drop.over, .drop:hover { border-color: var(--accent); color: var(--ink); background: color-mix(in srgb, var(--accent) 5%, transparent); }
+  .drop strong { color: var(--ink); }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin: 14px 0; padding: 12px;
+    background: var(--bg); border-radius: 12px; }
+  .toolbar .field { flex: 0 1 auto; }
+  .check { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+  @media (max-width: 520px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    section.panel { padding: 14px; }
+    header .spacer { display: none; }
+  }
+  .card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel);
+    display: flex; flex-direction: column; }
+  .frame { position: relative; aspect-ratio: 9 / 16; background: #000; overflow: hidden; }
+  .frame .bg { position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px);
+    object-fit: cover; filter: blur(18px) brightness(.75); }
+  .frame .fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .frame.cover .fg { object-fit: cover; }
+  .frame .x { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%;
+    border: 0; background: rgba(0,0,0,.55); color: #fff; cursor: pointer; font-size: 16px; line-height: 1; }
+  .badge { position: absolute; left: 6px; top: 6px; font-size: 11px; font-weight: 600; padding: 2px 7px;
+    border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; }
+  .card .body { padding: 10px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+  .card .body input { width: 100%; font-size: 13px; padding: 6px 8px; }
+  .when { font-weight: 600; font-size: 14px; }
+  .muted { color: var(--muted); }
+  .warn-text { color: var(--warn); font-size: 12px; }
+  .err-text { color: var(--bad); font-size: 12px; word-break: break-word; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px;
+    background: color-mix(in srgb, currentColor 13%, transparent); }
+  .pill.ok { color: var(--ok); } .pill.warn { color: var(--warn); } .pill.bad { color: var(--bad); }
+  .pill.info { color: var(--info); } .pill.muted { color: var(--muted); }
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .empty { color: var(--muted); padding: 18px 4px; text-align: center; }
+  .footer-bar { position: sticky; bottom: 12px; display: flex; justify-content: flex-end; margin-top: 14px; }
+  .conn { font-size: 13px; display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .dot.ok { background: var(--ok); } .dot.bad { background: var(--bad); }
+  #toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px);
+    opacity: 0; visibility: hidden; transition: transform .25s, opacity .25s, visibility .25s;
+    background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; max-width: 92vw;
+    z-index: 10; font-size: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
+  #toast.error { background: var(--bad); color: #fff; }
+  .progress { font-size: 13px; color: var(--muted); margin-right: auto; align-self: center; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  .hidden { display: none !important; }
+  a { color: var(--accent); }
+
+  /* ---- auto stories ---- */
+  .frame canvas.tpl { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .list-row { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line);
+    border-radius: 10px; font-size: 13px; flex-wrap: wrap; }
+  .list-row .grow { flex: 1; min-width: 160px; }
+  .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+
+  /* ---- insights ---- */
+  .viz-root { --series-1: #257de0; --series-2: #f47230; --grid: #e6e3de; }
+  @media (prefers-color-scheme: dark) { .viz-root { --series-1: #338ced; --series-2: #e76624; --grid: #34312d; } }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+  .kpi { background: var(--bg); border-radius: 12px; padding: 12px 14px; }
+  .kpi .v { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+  .kpi .l { font-size: 12px; color: var(--muted); }
+  .ins-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ins-grid .wide { grid-column: 1 / -1; }
+  @media (max-width: 760px) { .ins-grid { grid-template-columns: 1fr; } }
+  .ins-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+  .ins-card h3 { font-size: 14px; margin: 0 0 10px; }
+  .summary { font-size: 14px; line-height: 1.55; }
+  .rec { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .rec .grow { flex: 1; min-width: 200px; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart .tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line);
+    box-shadow: var(--shadow); border-radius: 8px; padding: 8px 10px; font-size: 12px; white-space: nowrap; z-index: 2;
+    transform: translate(-50%, calc(-100% - 10px)); }
+  .chart .tip b { font-size: 14px; }
+  table.data { border-collapse: collapse; width: 100%; font-size: 13px; }
+  table.data th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  table.data td { padding: 6px 8px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  table.data td.num, table.data th.num { text-align: right; }
+  .exp { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .ab { display: grid; grid-template-columns: 34px 1fr; gap: 6px 8px; align-items: center; margin: 8px 0 4px; font-size: 13px; }
+  .ab .track { display: flex; align-items: center; gap: 4px 8px; min-width: 0; flex-wrap: wrap; }
+  .ab .bar { height: 14px; border-radius: 0 4px 4px 0; flex: none; max-width: 100%; }
+  .ab .val { font-variant-numeric: tabular-nums; font-size: 12px; min-width: 0; }
+
+  /* ---- template editor ---- */
+  .modal { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.55); display: flex; align-items: stretch; justify-content: center; }
+  .modal-inner { background: var(--panel); width: min(1200px, 100%); margin: 2vh auto; border-radius: var(--radius);
+    display: flex; flex-direction: column; overflow: hidden; max-height: 96vh; }
+  .ed-top { display: flex; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .ed-body { display: flex; gap: 16px; padding: 14px; overflow: auto; flex: 1; min-height: 0; }
+  .ed-stage-wrap { flex: none; display: flex; justify-content: center; }
+  .ed-stage { position: relative; height: min(80vh, 1000px); aspect-ratio: 9 / 16; background: #111; border-radius: 8px;
+    overflow: hidden; touch-action: none; user-select: none; }
+  .ed-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .edbox { position: absolute; border: 1px dashed rgba(255,255,255,.45); cursor: move; }
+  .edbox.sel { border: 2px solid #4dabf7; background: rgba(77,171,247,.08); }
+  .edbox .h { position: absolute; right: -7px; bottom: -7px; width: 14px; height: 14px; border-radius: 3px;
+    background: #4dabf7; cursor: nwse-resize; display: none; }
+  .edbox.sel .h { display: block; }
+  .ed-side { flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 16px; overflow: auto; }
+  .ed-side h3 { font-size: 14px; margin: 0 0 6px; }
+  .props { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .props .full { grid-column: 1 / -1; }
+  .props.is-rect .text-only, .props:not(.is-rect) .rect-only { display: none !important; }
+  .props textarea { border: 1px solid var(--line); background: var(--bg); border-radius: 9px; padding: 8px 10px;
+    font: inherit; color: inherit; min-height: 64px; resize: vertical; }
+  .props input[type=color] { width: 100%; height: 38px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); padding: 3px; }
+  .fields { display: grid; grid-template-columns: auto 1fr; gap: 6px 8px; align-items: center; }
+  .chip { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; border: 1px solid var(--line); background: var(--bg);
+    border-radius: 6px; padding: 3px 7px; cursor: pointer; white-space: nowrap; }
+  .chip:hover { border-color: var(--accent); }
+  .fields input { font-size: 12px; padding: 4px 8px; }
+  @media (max-width: 800px) {
+    .ed-body { flex-direction: column; }
+    .ed-stage { height: 70vh; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true"></div>
+    <div>
+      <h1>Story Scheduler</h1>
+      <div class="sub">Instagram stories, posted automatically by GitHub Actions</div>
+    </div>
+    <div class="spacer"></div>
+    <span class="conn" id="conn"><span class="dot"></span><span>Not connected</span></span>
+    <button class="btn" id="btnRefresh" title="Reload schedule">↻ Refresh</button>
+    <button class="btn" id="btnRunNow" title="Run the posting job now instead of waiting for the next check">▶ Check now</button>
+    <button class="btn" id="btnSettings">⚙ Settings</button>
+  </header>
+
+  <!-- Settings -->
+  <section class="panel hidden" id="settingsPanel">
+    <h2>Connect to your GitHub repo</h2>
+    <p class="hint">Your token is stored only in this browser. Use a fine-grained token limited to this one repository
+      with <b>Contents: Read and write</b> (and optionally <b>Actions: Read and write</b> for the “Check now” button).</p>
+    <div class="grid-settings">
+      <label class="field">GitHub owner<input type="text" id="sOwner" placeholder="your-username" autocomplete="off"></label>
+      <label class="field">Repository<input type="text" id="sRepo" placeholder="insta-story-scheduler" autocomplete="off"></label>
+      <label class="field">Branch<input type="text" id="sBranch" placeholder="main" autocomplete="off"></label>
+      <label class="field">GitHub token<input type="password" id="sToken" placeholder="github_pat_…" autocomplete="off"></label>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn primary" id="btnSaveSettings">Save &amp; connect</button>
+      <button class="btn" id="btnForget">Forget token</button>
+      <span class="muted" id="settingsMsg"></span>
+    </div>
+  </section>
+
+  <!-- New stories -->
+  <section class="panel" id="newPanel">
+    <h2>Add stories</h2>
+    <p class="hint">Images are converted to 1080×1920 JPEGs before upload. Videos: MP4 or MOV, ideally 9:16 and under 60 seconds.</p>
+    <div class="drop" id="drop" tabindex="0" role="button">
+      <strong>Drop images or videos here</strong><br>or click to choose files
+      <input type="file" id="fileInput" accept="image/*,video/mp4,video/quicktime,.mov,.mp4" multiple hidden>
+    </div>
+
+    <div id="draftArea" class="hidden">
+      <div class="toolbar">
+        <label class="field">First story at<input type="datetime-local" id="bulkStart"></label>
+        <label class="field">Then every
+          <span class="row" style="gap:6px">
+            <input type="number" id="bulkEvery" min="1" value="1" style="width:70px">
+            <select id="bulkUnit"><option value="60">minutes</option><option value="3600">hours</option><option value="86400" selected>days</option></select>
+          </span>
+        </label>
+        <button class="btn" id="btnApplyBulk">Apply times to all</button>
+        <span class="spacer"></span>
+        <label class="check"><input type="checkbox" id="fitToggle" checked> Fit images to 9:16 (blurred fill)</label>
+      </div>
+      <div class="cards" id="drafts"></div>
+      <div class="footer-bar">
+        <span class="progress" id="progress"></span>
+        <button class="btn primary" id="btnSchedule">Schedule</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auto stories -->
+  <section class="panel" id="autoPanel">
+    <h2>Auto stories: Arsenal</h2>
+    <p class="hint">Your templates, filled with live data and posted automatically. Matches: men's Premier League and
+      Champions League (free data). Turn a template on when you're happy with it.</p>
+    <div class="cards" id="autoCards"></div>
+    <details id="autoHistoryBox" style="margin-top:14px">
+      <summary>Recent auto stories <span id="autoCount"></span></summary>
+      <div class="list" id="autoHistory"></div>
+    </details>
+  </section>
+
+  <!-- Insights -->
+  <section class="panel viz-root" id="insightsPanel">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div>
+        <h2>Insights</h2>
+        <p class="hint" id="insWhen" style="margin-bottom:0"></p>
+      </div>
+      <button class="btn" id="btnAnalyze" title="Run the weekly analysis now (takes about a minute)">Run analysis now</button>
+    </div>
+    <div class="kpis" id="insKpis"></div>
+    <div class="ins-grid">
+      <div class="ins-card wide">
+        <h3>Weekly summary</h3>
+        <div id="insSummary" class="summary"></div>
+        <div id="insRecs" class="list"></div>
+      </div>
+      <div class="ins-card wide">
+        <h3>Reach per story · last 28 days</h3>
+        <div id="insChart" class="chart"></div>
+        <details style="margin-top:8px"><summary>Show as table</summary><div id="insStoryTable" style="margin-top:8px;overflow:auto"></div></details>
+      </div>
+      <div class="ins-card">
+        <h3>By story type</h3>
+        <div id="insTypes" style="overflow:auto"></div>
+      </div>
+      <div class="ins-card">
+        <h3>Experiments</h3>
+        <div id="insExps" class="list" style="margin-top:0"></div>
+        <div id="timingCtl" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming -->
+  <section class="panel">
+    <h2>Upcoming</h2>
+    <p class="hint">GitHub checks every 5 minutes, so stories usually go live within 5–20 minutes of the time you pick.</p>
+    <div class="cards" id="upcoming"></div>
+  </section>
+
+  <!-- History -->
+  <section class="panel">
+    <details id="historyBox">
+      <summary>History <span id="historyCount"></span></summary>
+      <div class="cards" id="history" style="margin-top:14px"></div>
+    </details>
+  </section>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Template editor -->
+<div class="modal hidden" id="editor" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+  <div class="modal-inner">
+    <div class="ed-top">
+      <strong id="edTitle">Edit template</strong>
+      <span class="muted" id="edWhen" style="font-size:13px"></span>
+      <span class="spacer"></span>
+      <label class="btn">Change background<input type="file" id="edBg" accept="image/*" hidden></label>
+      <button class="btn" id="edAdd">+ Text box</button>
+      <button class="btn" id="edCancel">Cancel</button>
+      <button class="btn primary" id="edSave">Save template</button>
+    </div>
+    <div class="ed-body">
+      <div class="ed-stage-wrap">
+        <div class="ed-stage" id="edStage">
+          <canvas id="edCanvas" width="1080" height="1920"></canvas>
+          <div id="edBoxes"></div>
+        </div>
+      </div>
+      <div class="ed-side">
+        <div>
+          <h3>Selected text box</h3>
+          <p class="hint" id="edNoSel">Click a box on the template to edit it, or add a new one. Drag to move; drag the blue corner to resize.</p>
+          <div class="props hidden" id="edProps">
+            <label class="field">Box type<select id="pKind"><option value="text">Text</option><option value="rect">Highlight bar (filled shape)</option></select></label>
+            <label class="field">Show<select id="pWhen"></select></label>
+            <label class="field full text-only">Text (use {fields} for live data)<textarea id="pText"></textarea></label>
+            <label class="field text-only">Font<select id="pFont"></select></label>
+            <label class="field text-only">Weight<select id="pWeight">
+              <option value="400">Regular</option><option value="500">Medium</option><option value="600">Semibold</option>
+              <option value="700">Bold</option><option value="800">Extra bold</option><option value="900">Black</option></select></label>
+            <label class="field text-only">Max size (px)<input type="number" id="pSize" min="14" max="600"></label>
+            <label class="field">Colour<input type="color" id="pColor"></label>
+            <label class="field rect-only">Opacity (%)<input type="number" id="pOpacity" min="0" max="100" step="5"></label>
+            <label class="field text-only">Align<select id="pAlign"><option value="left">Left</option><option value="center">Centre</option><option value="right">Right</option></select></label>
+            <label class="field text-only">Vertical<select id="pValign"><option value="top">Top</option><option value="middle">Middle</option><option value="bottom">Bottom</option></select></label>
+            <label class="check text-only"><input type="checkbox" id="pWrap"> Wrap onto several lines</label>
+            <label class="check text-only"><input type="checkbox" id="pUpper"> CAPITALS</label>
+            <div class="row full" style="gap:8px">
+              <label class="field" style="width:70px">X<input type="number" id="pX"></label>
+              <label class="field" style="width:70px">Y<input type="number" id="pY"></label>
+              <label class="field" style="width:70px">Width<input type="number" id="pW"></label>
+              <label class="field" style="width:70px">Height<input type="number" id="pH"></label>
+            </div>
+            <div class="actions full">
+              <button class="btn small" id="pDup">Duplicate</button>
+              <button class="btn small danger" id="pDel">Delete box</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Live data fields</h3>
+          <p class="hint">Click a field to add it to the selected box. The values are examples. Change them to test long names or headlines.</p>
+          <div class="fields" id="edFields"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const COLS = ["id", "post_at", "media", "note"];
+  const LS_KEY = "storyScheduler.settings.v1";
+  const FINAL = new Set(["posted", "failed", "missed", "invalid"]);
+  const STATE_INFO = {
+    pending: ["Scheduled", "info"], waiting: ["Waiting for upload", "warn"], processing: ["Processing", "info"],
+    retrying: ["Retrying", "warn"], posted: ["Posted", "ok"], failed: ["Failed", "bad"],
+    missed: ["Missed", "muted"], invalid: ["Problem", "bad"], due: ["Posting soon", "info"],
+  };
+  const $ = (s, el = document) => el.querySelector(s);
+  const state = {
+    settings: loadSettings(), header: COLS.slice(), rows: [], status: {}, headSha: null,
+    drafts: [], previews: new Map(), busy: false, connected: false,
+    templates: {}, auto: {}, autoKey: "", insights: {}, appSettings: {}, tplCache: new Map(),
+  };
+  const AUTO_TYPES = ["preview", "halftime", "fulltime", "headline", "comeback", "streak", "bigwin", "cleansheet", "table"];
+
+  // ---------------- settings ----------------
+  function loadSettings() {
+    let s = {};
+    try { s = JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch (e) {}
+    if (!s.owner && location.hostname.endsWith(".github.io")) {
+      s.owner = location.hostname.split(".")[0];
+      const first = location.pathname.split("/").filter(Boolean)[0];
+      s.repo = first && first !== "index.html" ? first : `${s.owner}.github.io`;
+    }
+    return s;
+  }
+  function saveSettings() { try { localStorage.setItem(LS_KEY, JSON.stringify(state.settings)); } catch (e) {} }
+  function fillSettingsForm() {
+    const s = state.settings;
+    $("#sOwner").value = s.owner || ""; $("#sRepo").value = s.repo || "";
+    $("#sBranch").value = s.branch || ""; $("#sToken").value = s.token || "";
+  }
+  function showSettings(show) { $("#settingsPanel").classList.toggle("hidden", !show); if (show) fillSettingsForm(); }
+
+  // ---------------- GitHub API ----------------
+  async function gh(path, { method = "GET", body } = {}) {
+    const headers = { "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
+      "Authorization": "Bearer " + state.settings.token };
+    if (body) headers["Content-Type"] = "application/json";
+    const r = await fetch("https://api.github.com" + path, { method, headers, cache: "no-store",
+      body: body ? JSON.stringify(body) : undefined });
+    if (r.status === 204) return null;
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(data.message || `GitHub error ${r.status}`); e.status = r.status; throw e; }
+    return data;
+  }
+  const enc = encodeURIComponent;
+  const repo = (p = "") => `/repos/${enc(state.settings.owner)}/${enc(state.settings.repo)}${p}`;
+  const encPath = (p) => p.split("/").map(enc).join("/");
+
+  async function readText(path, ref) {
+    try {
+      const d = await gh(repo(`/contents/${encPath(path)}?ref=${enc(ref)}`));
+      const bin = atob((d.content || "").replace(/\s/g, ""));
+      return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+    } catch (e) { if (e.status === 404) return null; throw e; }
+  }
+  async function exists(path, ref) {
+    try { await gh(repo(`/contents/${encPath(path)}?ref=${enc(ref)}`)); return true; }
+    catch (e) { if (e.status === 404) return false; throw e; }
+  }
+  async function headSha() {
+    const ref = await gh(repo(`/git/ref/heads/${encPath(state.settings.branch)}`));
+    return ref.object.sha;
+  }
+
+  // Write several files as one commit, retrying if the branch moved meanwhile.
+  // build(sha) returns entries: {path, content} (text), {path, sha} (uploaded blob) or {path, sha: null} (delete).
+  async function commitFiles(message, build) {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const sha = await headSha();
+      const commit = await gh(repo(`/git/commits/${sha}`));
+      const entries = await build(sha);
+      const tree = [];
+      for (const e of entries) {
+        let blobSha = e.sha;
+        if (e.content !== undefined) {
+          blobSha = (await gh(repo("/git/blobs"), { method: "POST", body: { content: e.content, encoding: "utf-8" } })).sha;
+        }
+        tree.push({ path: e.path, mode: "100644", type: "blob", sha: blobSha });
+      }
+      const t = await gh(repo("/git/trees"), { method: "POST", body: { base_tree: commit.tree.sha, tree } });
+      const c = await gh(repo("/git/commits"), { method: "POST", body: { message, tree: t.sha, parents: [sha] } });
+      try {
+        await gh(repo(`/git/refs/heads/${encPath(state.settings.branch)}`), { method: "PATCH", body: { sha: c.sha, force: false } });
+        return;
+      } catch (e) {
+        if (e.status === 422 && attempt < 3) { await sleep(800 * (attempt + 1)); continue; }
+        throw e;
+      }
+    }
+  }
+
+  // Apply a change to schedule.csv (+ optional media files) as one commit.
+  async function commitChanges(message, mutate) {
+    return commitFiles(message, async sha => {
+      const { header, rows } = csvToObjects(await readText("schedule.csv", sha));
+      const { rows: newRows, files = [] } = await mutate(rows, sha);
+      return [{ path: "schedule.csv", content: objectsToCSV(header, newRows) }, ...files];
+    });
+  }
+
+  // ---------------- CSV ----------------
+  function parseCSV(text) {
+    const out = []; let row = [], f = "", q = false;
+    text = (text || "").replace(/^﻿/, "");
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(f); out.push(row); row = []; f = "";
+      } else f += c;
+    }
+    if (f !== "" || row.length) { row.push(f); out.push(row); }
+    return out.filter(r => r.some(x => x.trim() !== ""));
+  }
+  function csvToObjects(text) {
+    const rows = parseCSV(text);
+    if (!rows.length) return { header: COLS.slice(), rows: [] };
+    const header = rows[0].map(h => h.trim().toLowerCase());
+    COLS.forEach(c => { if (!header.includes(c)) header.push(c); });
+    return { header, rows: rows.slice(1).map(r => Object.fromEntries(header.map((h, i) => [h, (r[i] ?? "").trim()])))
+      .filter(r => r.media) };
+  }
+  function objectsToCSV(header, rows) {
+    const esc = v => { v = String(v ?? ""); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    return [header.map(esc).join(","), ...rows.map(r => header.map(h => esc(r[h])).join(","))].join("\n") + "\n";
+  }
+  const rowKey = r => (r.id || "").trim() || `${(r.post_at || "").trim()}|${(r.media || "").trim()}`;
+
+  // ---------------- time helpers ----------------
+  const pad = n => String(n).padStart(2, "0");
+  function toLocalInput(d) {
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+  function isoWithOffset(d) {
+    const off = -d.getTimezoneOffset(), sign = off >= 0 ? "+" : "-", a = Math.abs(off);
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00${sign}${pad(Math.floor(a / 60))}:${pad(a % 60)}`;
+  }
+  function parseWhen(s) {
+    if (!s) return null;
+    const d = new Date(s.trim().replace(" ", "T"));
+    return isNaN(d) ? null : d;
+  }
+  const fmt = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  function relative(d) {
+    const diff = d - Date.now(), a = Math.abs(diff), m = Math.round(a / 60000);
+    const txt = m < 60 ? `${m}m` : m < 2880 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`;
+    return diff >= 0 ? `in ${txt}` : `${txt} ago`;
+  }
+  function defaultStart() {
+    const d = new Date(Date.now() + 30 * 60000);
+    d.setMinutes(0, 0, 0); d.setHours(d.getHours() + 1);
+    return d;
+  }
+  const intervalMs = () => Math.max(1, +$("#bulkEvery").value || 1) * (+$("#bulkUnit").value) * 1000;
+
+  // ---------------- UI helpers ----------------
+  let toastTimer;
+  function toast(msg, kind = "") {
+    const t = $("#toast"); t.textContent = msg; t.className = "show " + kind;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = kind, kind === "error" ? 7000 : 3500);
+  }
+  function h(tag, attrs = {}, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else if (k in el && typeof v !== "string") el[k] = v;
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
+    return el;
+  }
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  function setConn(ok, text) {
+    state.connected = ok;
+    const c = $("#conn"); c.querySelector(".dot").className = "dot " + (ok ? "ok" : ok === false ? "bad" : "");
+    c.querySelector("span:last-child").textContent = text;
+  }
+  function setBusy(b, msg = "") {
+    state.busy = b; $("#progress").textContent = msg;
+    ["#btnSchedule", "#btnRefresh", "#btnRunNow"].forEach(s => $(s).disabled = b);
+  }
+  function mediaFrame(src, isVideo, fit = true) {
+    const frame = h("div", { class: "frame" + (fit ? "" : " cover") });
+    if (isVideo) {
+      frame.append(h("video", { class: "fg", src, muted: true, playsInline: true, preload: "metadata",
+        onmouseenter: e => e.target.play().catch(() => {}), onmouseleave: e => e.target.pause() }));
+      frame.append(h("span", { class: "badge" }, "VIDEO"));
+    } else {
+      if (fit) frame.append(h("img", { class: "bg", src, alt: "" }));
+      frame.append(h("img", { class: "fg", src, alt: "", loading: "lazy" }));
+    }
+    return frame;
+  }
+  const mediaUrl = p => state.previews.get(p) ||
+    `https://raw.githubusercontent.com/${enc(state.settings.owner)}/${enc(state.settings.repo)}/${state.headSha}/${encPath(p)}`;
+  const isVideoPath = p => /\.(mp4|mov)$/i.test(p);
+
+  // ---------------- drafts ----------------
+  function addFiles(files) {
+    let next = state.drafts.length ? new Date(state.drafts.at(-1).when.getTime() + intervalMs())
+      : (parseWhen($("#bulkStart").value) || defaultStart());
+    for (const file of files) {
+      const isVideo = file.type.startsWith("video/") || /\.(mp4|mov)$/i.test(file.name);
+      const isImage = file.type.startsWith("image/") || /\.(jpe?g|png|webp|heic|heif|gif|avif)$/i.test(file.name);
+      if (!isVideo && !isImage) { toast(`${file.name} isn't an image or video`, "error"); continue; }
+      if (isVideo && file.size > 100 * 1024 * 1024) { toast(`${file.name} is over 100 MB; GitHub can't store it`, "error"); continue; }
+      const d = { uid: Math.random().toString(36).slice(2), file, isVideo, url: URL.createObjectURL(file),
+        when: next, note: "", warn: "" };
+      if (isVideo) {
+        if (file.size > 50 * 1024 * 1024) d.warn = "Large file: upload may be slow.";
+        const v = document.createElement("video"); v.preload = "metadata"; v.src = d.url;
+        v.onloadedmetadata = () => {
+          if (v.duration > 60.5) { d.warn = `${Math.round(v.duration)}s long; Instagram may reject stories over 60s.`; renderDrafts(); }
+        };
+      }
+      state.drafts.push(d);
+      next = new Date(next.getTime() + intervalMs());
+    }
+    if (!$("#bulkStart").value && state.drafts.length) $("#bulkStart").value = toLocalInput(state.drafts[0].when);
+    renderDrafts();
+  }
+  function renderDrafts() {
+    const box = $("#drafts"); box.replaceChildren();
+    $("#draftArea").classList.toggle("hidden", !state.drafts.length);
+    const fit = $("#fitToggle").checked;
+    state.drafts.forEach((d, i) => {
+      const frame = mediaFrame(d.url, d.isVideo, fit || d.isVideo);
+      frame.append(h("button", { class: "x", title: "Remove", onclick: () => {
+        URL.revokeObjectURL(d.url); state.drafts.splice(i, 1); renderDrafts(); } }, "×"));
+      const past = d.when < new Date();
+      box.append(h("div", { class: "card" }, frame, h("div", { class: "body" },
+        h("input", { type: "datetime-local", value: toLocalInput(d.when), "aria-label": "Post time",
+          onchange: e => { const w = parseWhen(e.target.value); if (w) { d.when = w; renderDrafts(); } } }),
+        past ? h("div", { class: "warn-text" }, "Time has passed: will post at the next check.") : null,
+        h("input", { type: "text", placeholder: "Note (only for you)", value: d.note, oninput: e => d.note = e.target.value }),
+        d.warn ? h("div", { class: "warn-text" }, d.warn) : null,
+      )));
+    });
+    const n = state.drafts.length;
+    $("#btnSchedule").textContent = `Schedule ${n} stor${n === 1 ? "y" : "ies"}`;
+  }
+
+  // ---------------- media processing ----------------
+  function loadImage(url) {
+    return new Promise((res, rej) => { const img = new Image(); img.onload = () => res(img);
+      img.onerror = () => rej(new Error("This browser can't read that image format")); img.src = url; });
+  }
+  async function toStoryJpeg(d, fit) {
+    const img = await loadImage(d.url);
+    const w = img.naturalWidth, hgt = img.naturalHeight, W = 1080, H = 1920;
+    const c = document.createElement("canvas"), ctx = c.getContext("2d");
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    if (fit) {
+      c.width = W; c.height = H;
+      if (Math.abs(w / hgt - W / H) > 0.01) {
+        // Blurred backdrop: native canvas blur where supported, otherwise
+        // shrink to a tiny canvas and scale back up in small smooth steps.
+        const kc = Math.max(W / w, H / hgt) * 1.15;
+        if (typeof ctx.filter === "string") {
+          ctx.filter = "blur(48px)";
+          ctx.drawImage(img, (W - w * kc) / 2, (H - hgt * kc) / 2, w * kc, hgt * kc);
+          ctx.filter = "none";
+        } else {
+          let cw = 18, ch = 32, src = document.createElement("canvas");
+          src.width = cw; src.height = ch;
+          const k0 = Math.max(cw / w, ch / hgt);
+          src.getContext("2d").drawImage(img, (cw - w * k0) / 2, (ch - hgt * k0) / 2, w * k0, hgt * k0);
+          while (cw < W) {
+            cw = Math.min(W, cw * 2); ch = Math.min(H, ch * 2);
+            const nxt = document.createElement("canvas"); nxt.width = cw; nxt.height = ch;
+            const nc = nxt.getContext("2d"); nc.imageSmoothingQuality = "high";
+            nc.drawImage(src, 0, 0, cw, ch); src = nxt;
+          }
+          ctx.drawImage(src, 0, 0, W, H);
+        }
+        ctx.fillStyle = "rgba(0,0,0,0.22)"; ctx.fillRect(0, 0, W, H);
+        const k = Math.min(W / w, H / hgt);
+        ctx.drawImage(img, (W - w * k) / 2, (H - hgt * k) / 2, w * k, hgt * k);
+      } else ctx.drawImage(img, 0, 0, W, H);
+    } else {
+      const k = Math.min(1, 1920 / Math.max(w, hgt));
+      c.width = Math.round(w * k); c.height = Math.round(hgt * k);
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+    }
+    return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("Image conversion failed")), "image/jpeg", 0.9));
+  }
+  function blobToBase64(blob) {
+    return new Promise((res, rej) => { const r = new FileReader();
+      r.onload = () => res(String(r.result).split(",")[1]); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
+  }
+  function newId(when) {
+    return `s${when.getFullYear()}${pad(when.getMonth() + 1)}${pad(when.getDate())}-${pad(when.getHours())}${pad(when.getMinutes())}-${Math.random().toString(36).slice(2, 6)}`;
+  }
+
+  async function scheduleDrafts() {
+    if (!state.connected) { showSettings(true); toast("Connect your GitHub repo first", "error"); return; }
+    if (!state.drafts.length || state.busy) return;
+    const fit = $("#fitToggle").checked, drafts = state.drafts.slice(), prepared = [];
+    try {
+      for (let i = 0; i < drafts.length; i++) {
+        const d = drafts[i];
+        setBusy(true, `Uploading ${i + 1} of ${drafts.length}…`);
+        const blob = d.isVideo ? d.file : await toStoryJpeg(d, fit);
+        const ext = d.isVideo ? (/\.mov$/i.test(d.file.name) || d.file.type === "video/quicktime" ? "mov" : "mp4") : "jpg";
+        const id = newId(d.when), path = `media/${id}.${ext}`;
+        const b = await gh(repo("/git/blobs"), { method: "POST", body: { content: await blobToBase64(blob), encoding: "base64" } });
+        prepared.push({ id, path, sha: b.sha, post_at: isoWithOffset(d.when), note: d.note.trim(),
+          preview: d.isVideo ? d.url : URL.createObjectURL(blob) });
+      }
+      setBusy(true, "Saving schedule…");
+      const n = prepared.length;
+      await commitChanges(`Schedule ${n} stor${n === 1 ? "y" : "ies"}`, rows => ({
+        rows: [...rows, ...prepared.map(p => ({ id: p.id, post_at: p.post_at, media: p.path, note: p.note }))],
+        files: prepared.map(p => ({ path: p.path, sha: p.sha })),
+      }));
+      prepared.forEach(p => state.previews.set(p.path, p.preview));
+      state.drafts = []; $("#bulkStart").value = ""; renderDrafts();
+      toast(`Scheduled ${n} stor${n === 1 ? "y" : "ies"} ✓`);
+      await refresh();
+    } catch (e) {
+      toast(explain(e), "error");
+    } finally { setBusy(false); }
+  }
+
+  // ---------------- existing schedule ----------------
+  async function refresh(quiet = false) {
+    const s = state.settings;
+    if (!s.owner || !s.repo || !s.token) { setConn(null, "Not connected"); showSettings(true); render(); return; }
+    try {
+      if (!s.branch) { const info = await gh(repo()); s.branch = info.default_branch; saveSettings(); }
+      const sha = await headSha();
+      const [csv, st, auto, ins, sets, listing] = await Promise.all([readText("schedule.csv", sha), readText("status.json", sha),
+        readText("auto_state.json", sha), readText("insights.json", sha), readText("settings.json", sha),
+        gh(repo(`/contents/templates?ref=${enc(sha)}`)).catch(() => [])]);
+      const parsed = csvToObjects(csv);
+      state.header = parsed.header; state.rows = parsed.rows; state.headSha = sha;
+      try { state.status = JSON.parse(st || "{}"); } catch (e) { state.status = {}; }
+      try { state.auto = JSON.parse(auto || "{}"); } catch (e) { state.auto = {}; }
+      try { state.insights = JSON.parse(ins || "{}"); } catch (e) { state.insights = {}; }
+      try { state.appSettings = JSON.parse(sets || "{}"); } catch (e) { state.appSettings = {}; }
+      // templates: one directory listing, then only re-download files whose content changed
+      const files = new Map((Array.isArray(listing) ? listing : []).filter(f => f.name.endsWith(".json")).map(f => [f.name, f.sha]));
+      const keys = AUTO_TYPES.flatMap(t => [t, `${t}-b`]);
+      await Promise.all(keys.map(async k => {
+        const blobSha = files.get(`${k}.json`);
+        if (!blobSha) { state.templates[k] = null; return; }
+        if (!state.tplCache.has(blobSha)) {
+          const b = await gh(repo(`/git/blobs/${blobSha}`));
+          const bin = atob((b.content || "").replace(/\s/g, ""));
+          state.tplCache.set(blobSha, new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+        }
+        try { state.templates[k] = JSON.parse(state.tplCache.get(blobSha)); } catch (e) { state.templates[k] = null; }
+      }));
+      setConn(true, `${s.owner}/${s.repo}`);
+      render();
+    } catch (e) {
+      setConn(false, "Connection problem");
+      if (!quiet) toast(explain(e), "error");
+    }
+  }
+  function rowState(r) {
+    const st = state.status[rowKey(r)] || {};
+    let s = st.state || "pending";
+    const when = parseWhen(r.post_at);
+    if (s === "pending" && when && when < new Date()) s = "due";
+    return { s, st, when };
+  }
+  function render() {
+    const up = $("#upcoming"), hist = $("#history");
+    up.replaceChildren(); hist.replaceChildren();
+    const items = state.rows.map(r => ({ r, ...rowState(r) }))
+      .sort((a, b) => (a.when || 0) - (b.when || 0));
+    const upcoming = items.filter(i => !FINAL.has(i.s));
+    const history = items.filter(i => FINAL.has(i.s)).reverse();
+    for (const it of upcoming) up.append(rowCard(it, true));
+    for (const it of history) hist.append(rowCard(it, false));
+    if (!upcoming.length) up.append(h("div", { class: "empty", style: "grid-column:1/-1" },
+      state.connected ? "Nothing scheduled yet. Add some stories above." : "Connect your repo in Settings to see your schedule."));
+    if (!history.length) hist.append(h("div", { class: "empty", style: "grid-column:1/-1" }, "No posted stories yet."));
+    $("#historyCount").textContent = history.length ? `(${history.length})` : "";
+    renderAuto();
+    renderInsights();
+  }
+  function rowCard({ r, s, st, when }, editable) {
+    const [label, kind] = STATE_INFO[s] || [s, "muted"];
+    const key = rowKey(r);
+    const body = h("div", { class: "body" },
+      h("div", { class: "row", style: "justify-content:space-between;gap:6px" },
+        h("span", { class: `pill ${kind}` }, label),
+        when ? h("span", { class: "muted" }, relative(s === "posted" && st.posted_at ? new Date(st.posted_at) : when)) : null),
+      h("div", { class: "when" }, when ? fmt.format(when) : `Invalid time: ${r.post_at}`),
+      r.note ? h("div", { class: "muted" }, r.note) : null,
+      st.error && s !== "posted" ? h("div", { class: s === "waiting" || s === "retrying" ? "warn-text" : "err-text" }, st.error) : null,
+    );
+    if (editable) {
+      const input = h("input", { type: "datetime-local", class: "hidden", value: when ? toLocalInput(when) : "" });
+      const save = h("button", { class: "btn small primary hidden", onclick: () => reschedule(key, input.value) }, "Save");
+      const edit = h("button", { class: "btn small", onclick: () => {
+        input.classList.remove("hidden"); save.classList.remove("hidden"); edit.classList.add("hidden"); input.focus(); } }, "Change time");
+      body.append(input, h("div", { class: "actions" }, edit, save,
+        h("button", { class: "btn small danger", onclick: () => removeRow(key, "Delete this scheduled story?") }, "Delete")));
+    } else {
+      body.append(h("div", { class: "actions" },
+        h("button", { class: "btn small", onclick: () => removeRow(key, "Remove from history and delete the file?") }, "Remove")));
+    }
+    return h("div", { class: "card" }, mediaFrame(mediaUrl(r.media), isVideoPath(r.media), true), body);
+  }
+  async function reschedule(key, value) {
+    const d = parseWhen(value);
+    if (!d) return toast("Pick a valid date and time", "error");
+    if (state.busy) return;
+    setBusy(true);
+    try {
+      await commitChanges("Reschedule story", rows => ({ rows: rows.map(r => rowKey(r) === key ? { ...r, post_at: isoWithOffset(d) } : r) }));
+      toast("Rescheduled ✓"); await refresh();
+    } catch (e) { toast(explain(e), "error"); } finally { setBusy(false); }
+  }
+  async function removeRow(key, question) {
+    if (state.busy || !window.confirm(question)) return;
+    setBusy(true);
+    try {
+      await commitChanges("Remove story", async (rows, sha) => {
+        const target = rows.find(r => rowKey(r) === key);
+        const rest = rows.filter(r => rowKey(r) !== key);
+        const files = [];
+        if (target && !rest.some(r => r.media === target.media) && await exists(target.media, sha))
+          files.push({ path: target.media, sha: null });
+        return { rows: rest, files };
+      });
+      toast("Removed ✓"); await refresh();
+    } catch (e) { toast(explain(e), "error"); } finally { setBusy(false); }
+  }
+  async function runNow() {
+    if (!state.connected) return showSettings(true);
+    try {
+      await gh(repo("/actions/workflows/post-stories.yml/dispatches"), { method: "POST", body: { ref: state.settings.branch } });
+      toast("Posting job started; refresh in a couple of minutes to see results.");
+    } catch (e) {
+      toast(e.status === 403 || e.status === 404
+        ? "Your token needs “Actions: Read and write” permission for this button."
+        : explain(e), "error");
+    }
+  }
+  function explain(e) {
+    if (e.status === 401) return "GitHub rejected the token. Check it in Settings.";
+    if (e.status === 403) return "The token doesn't have permission. It needs Contents: Read and write on this repo.";
+    if (e.status === 404) return "Repo or branch not found. Check owner/repo/branch in Settings (and the token's repo access).";
+    return e.message || String(e);
+  }
+
+  // ================= Auto stories & templates =================
+  const TYPE_INFO = {
+    preview: { name: "Matchday preview", when: "3 hours before kick-off" },
+    halftime: { name: "Half-time score", when: "When the match pauses at half-time" },
+    fulltime: { name: "Full-time result", when: "When the match finishes" },
+    headline: { name: "News headline", when: "For every new Arsenal article" },
+    comeback: { name: "Milestone: comeback", when: "After a win from behind at half-time" },
+    streak: { name: "Milestone: run", when: "At 3, 5, 7, 10… wins in a row, or every 5 unbeaten" },
+    bigwin: { name: "Milestone: big win", when: "After a win by 3 or more goals" },
+    cleansheet: { name: "Milestone: clean sheet", when: "When Arsenal don't concede" },
+    table: { name: "League table", when: "After league matches (PL, UCL league phase)" },
+  };
+  const baseType = k => k.replace(/-b$/, "");
+  const MATCH_SAMPLE = {
+    competition: "Premier League", matchday: "Matchday 17", home_team: "Arsenal FC", away_team: "Chelsea FC",
+    home_short: "Arsenal", away_short: "Chelsea", home_tla: "ARS", away_tla: "CHE", opponent: "Chelsea",
+    opponent_full: "Chelsea FC", home_away: "HOME", date: "Sat 20 Dec", date_long: "Saturday 20 December",
+    kickoff_time: "10:30 AM", tz: "EST", kickoff_uk: "3:30 PM", venue: "Emirates Stadium",
+  };
+  const SAMPLE = {
+    preview: { ...MATCH_SAMPLE },
+    halftime: { ...MATCH_SAMPLE, home_score: "1", away_score: "0", score: "1–0", arsenal_score: "1", opponent_score: "0" },
+    fulltime: { ...MATCH_SAMPLE, home_score: "2", away_score: "1", score: "2–1", arsenal_score: "2", opponent_score: "1",
+      result: "WIN", penalties: "", home_scorers: "Saka 23'\nGyökeres 67'", away_scorers: "Palmer 51'" },
+    headline: { headline: "Arteta confirms Saliba will return for the north London derby after injury scare",
+      source: "The Athletic", published: "13 Dec, 3:05 PM", date: "Sat 13 Dec", time: "3:05 PM" },
+  };
+  const FT_SAMPLE = { ...SAMPLE.fulltime, home_short: "Chelsea", away_short: "Arsenal", home_score: "1", away_score: "3",
+    score: "1–3", arsenal_score: "3", opponent_score: "1", opponent: "Chelsea", home_away: "AWAY" };
+  SAMPLE.comeback = { ...FT_SAMPLE, milestone_title: "COMEBACK WIN", milestone_text: "From 0–1 down at half-time" };
+  SAMPLE.streak = { ...FT_SAMPLE, milestone_title: "5 WINS IN A ROW", milestone_text: "5 straight wins", streak_count: "5" };
+  SAMPLE.bigwin = { ...FT_SAMPLE, milestone_title: "BIG WIN", milestone_text: "Won by 3 goals" };
+  SAMPLE.cleansheet = { ...FT_SAMPLE, home_score: "0", score: "0–3", opponent_score: "0", milestone_title: "CLEAN SHEET", milestone_text: "Chelsea kept out" };
+  SAMPLE.table = { ...FT_SAMPLE, table_title: "PREMIER LEAGUE TABLE", after_match: "After Chelsea 1–3 Arsenal",
+    arsenal_position: "2nd", arsenal_points: "38" };
+  [["1", "Liverpool", "17", "+22", "40", ""], ["2", "Arsenal", "17", "+20", "38", "1"], ["3", "Man City", "17", "+15", "35", ""],
+   ["4", "Chelsea", "17", "+9", "31", ""], ["5", "Aston Villa", "17", "+6", "29", ""]].forEach((r, i) =>
+    ["pos", "team", "played", "gd", "pts", "us"].forEach((f, j) => { SAMPLE.table[`row${i + 1}_${f}`] = r[j]; }));
+  Object.assign(SAMPLE.table, { row1_won: "13", row1_draw: "1", row1_lost: "3" });
+  // [file, variable weight?] — must match FONTS in scripts/render.py
+  const FONTS = { "Anton": ["Anton-Regular.ttf", false], "Bebas Neue": ["BebasNeue-Regular.ttf", false],
+    "Archivo Black": ["ArchivoBlack-Regular.ttf", false], "Oswald": ["Oswald-Variable.ttf", true],
+    "Montserrat": ["Montserrat-Variable.ttf", true], "Inter": ["Inter-Variable.ttf", true] };
+  const LINE_HEIGHT = 1.08, MIN_SIZE = 14, CW = 1080, CH = 1920;
+
+  function assetUrl(path) {
+    if (location.hostname.endsWith(".github.io")) return path;  // served by GitHub Pages next to this page
+    const ref = state.headSha || state.settings.branch || "main";
+    return `https://raw.githubusercontent.com/${enc(state.settings.owner)}/${enc(state.settings.repo)}/${ref}/${encPath(path)}`;
+  }
+  let fontsPromise = null;
+  function loadFonts() {
+    if (fontsPromise) return fontsPromise;
+    fontsPromise = Promise.all(Object.entries(FONTS).map(async ([name, [file, variable]]) => {
+      try {
+        const ff = new FontFace("T-" + name, `url("${assetUrl("fonts/" + file)}")`, variable ? { weight: "100 900" } : {});
+        await ff.load(); document.fonts.add(ff);
+      } catch (e) { console.warn("Font failed to load:", name); }
+    }));
+    return fontsPromise;
+  }
+  const imgCache = new Map();
+  function getImage(url) {
+    if (!imgCache.has(url)) imgCache.set(url, new Promise(res => {
+      const im = new Image();
+      im.onload = () => res(im); im.onerror = () => res(null); im.src = url;
+    }));
+    return imgCache.get(url);
+  }
+  const bgUrl = (tpl) => tpl._bgObjectUrl || (tpl.background && state.headSha
+    ? `https://raw.githubusercontent.com/${enc(state.settings.owner)}/${enc(state.settings.repo)}/${state.headSha}/${encPath(tpl.background)}`
+    : null);
+
+  // ---- layout: same rules as scripts/render.py ----
+  const fillText = (t, data) => (t || "").replace(/\{(\w+)\}/g, (_, k) => data[k] ?? "");
+  function fontStr(box, size) {
+    const name = FONTS[box.font] ? box.font : "Inter";
+    return `${FONTS[name][1] ? (box.weight || 400) : 400} ${size}px "T-${name}"`;
+  }
+  function wrapLines(ctx, text, maxW) {
+    const lines = [];
+    for (const para of text.split("\n")) {
+      const words = para.split(/\s+/).filter(Boolean);
+      if (!words.length) { lines.push(""); continue; }
+      let line = words[0];
+      for (const w of words.slice(1)) {
+        const trial = line + " " + w;
+        if (ctx.measureText(trial).width <= maxW) line = trial; else { lines.push(line); line = w; }
+      }
+      lines.push(line);
+    }
+    return lines;
+  }
+  function layoutBox(ctx, box, text) {
+    let size = Math.max(MIN_SIZE, parseInt(box.size) || 80);
+    for (;;) {
+      ctx.font = fontStr(box, size);
+      const lines = box.wrap ? wrapLines(ctx, text, box.w) : text.split("\n");
+      const widest = Math.max(0, ...lines.map(l => ctx.measureText(l).width));
+      if ((widest <= box.w && lines.length * size * LINE_HEIGHT <= box.h) || size <= MIN_SIZE) return { lines, size };
+      size = Math.max(MIN_SIZE, size - Math.max(1, Math.round(size * 0.04)));
+    }
+  }
+  function drawBox(ctx, box, data) {
+    let text = fillText(box.text, data).trim();
+    if (box.upper) text = text.toUpperCase();
+    if (!text) return;
+    const { lines, size } = layoutBox(ctx, box, text);
+    ctx.font = fontStr(box, size);
+    const m = ctx.measureText("Hg");
+    const asc = m.fontBoundingBoxAscent ?? size * 0.8, desc = m.fontBoundingBoxDescent ?? size * 0.2;
+    const lh = size * LINE_HEIGHT, blockH = lh * lines.length;
+    const top = box.valign === "top" ? box.y : box.valign === "bottom" ? box.y + box.h - blockH : box.y + (box.h - blockH) / 2;
+    ctx.fillStyle = box.color || "#FFFFFF"; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+    lines.forEach((ln, i) => {
+      const base = top + i * lh + (lh - (asc + desc)) / 2 + asc;
+      const lw = ctx.measureText(ln).width;
+      const lx = box.align === "left" ? box.x : box.align === "right" ? box.x + box.w - lw : box.x + (box.w - lw) / 2;
+      ctx.fillText(ln, lx, base);
+    });
+  }
+  async function drawTemplate(canvas, tpl, data) {
+    await loadFonts();
+    const url = bgUrl(tpl), bg = url ? await getImage(url) : null;
+    const ctx = canvas.getContext("2d"), k = canvas.width / CW;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = "#141414"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    if (bg) {
+      const s = Math.max(CW / bg.naturalWidth, CH / bg.naturalHeight);
+      ctx.drawImage(bg, (CW - bg.naturalWidth * s) / 2, (CH - bg.naturalHeight * s) / 2, bg.naturalWidth * s, bg.naturalHeight * s);
+    }
+    for (const box of tpl.boxes || []) {
+      const cond = (box.when || "").replace(/[{}]/g, "").trim();
+      if (cond && !String(data[cond] ?? "").trim()) continue;
+      if (box.kind === "rect") {
+        ctx.globalAlpha = Math.max(0, Math.min(1, box.opacity ?? 1));
+        ctx.fillStyle = box.color || "#FFFFFF"; ctx.fillRect(box.x, box.y, box.w, box.h);
+        ctx.globalAlpha = 1;
+      } else drawBox(ctx, box, data);
+    }
+  }
+
+  // ---- Auto stories panel ----
+  function renderAuto() {
+    const key = JSON.stringify(AUTO_TYPES.map(t => [state.templates[t], state.templates[`${t}-b`]]));
+    const cards = $("#autoCards");
+    if (key !== state.autoKey) {
+      state.autoKey = key;
+      cards.replaceChildren();
+      for (const type of AUTO_TYPES) {
+        const tpl = state.templates[type];
+        const info = TYPE_INFO[type];
+        if (!tpl) {
+          cards.append(h("div", { class: "card" }, h("div", { class: "body" },
+            h("div", { class: "when" }, info.name), h("div", { class: "muted" }, "Template file missing from the repo."))));
+          continue;
+        }
+        const b = state.templates[`${type}-b`];
+        const canvas = h("canvas", { class: "tpl", width: 360, height: 640 });
+        drawTemplate(canvas, tpl, SAMPLE[type]);
+        const on = !!tpl.enabled;
+        const frame = h("div", { class: "frame" }, canvas);
+        if (b) {
+          const cb = h("canvas", { class: "tpl", width: 360, height: 640 });
+          drawTemplate(cb, b, SAMPLE[type]);
+          const bFrame = h("div", { class: "frame hidden" }, cb);
+          frame.append(h("span", { class: "badge" }, "A"));
+          bFrame.append(h("span", { class: "badge" }, "B"));
+          const flip = h("button", { class: "btn small", title: "Show the other version",
+            onclick: () => { frame.classList.toggle("hidden"); bFrame.classList.toggle("hidden");
+              flip.textContent = frame.classList.contains("hidden") ? "Show A" : "Show B"; } }, "Show B");
+          cards.append(h("div", { class: "card" }, frame, bFrame, h("div", { class: "body" },
+            h("div", { class: "row", style: "justify-content:space-between;gap:6px" },
+              h("span", { class: "when" }, info.name),
+              h("span", { class: `pill ${on ? "ok" : "muted"}` }, on ? "On" : "Off")),
+            h("div", { class: "muted" }, info.when),
+            h("div", { class: "pill info", style: "align-self:flex-start" }, "A/B test running"),
+            h("div", { class: "actions" },
+              h("button", { class: "btn small", onclick: () => openEditor(type) }, "Edit A"),
+              h("button", { class: "btn small", onclick: () => openEditor(`${type}-b`) }, "Edit B"), flip,
+              h("button", { class: "btn small danger", onclick: () => stopAB(type) }, "Stop test"),
+              h("button", { class: `btn small ${on ? "" : "primary"}`, onclick: () => toggleTemplate(type, !on) }, on ? "Turn off" : "Turn on")))));
+          continue;
+        }
+        cards.append(h("div", { class: "card" },
+          frame,
+          h("div", { class: "body" },
+            h("div", { class: "row", style: "justify-content:space-between;gap:6px" },
+              h("span", { class: "when" }, info.name),
+              h("span", { class: `pill ${on ? "ok" : "muted"}` }, on ? "On" : "Off")),
+            h("div", { class: "muted" }, info.when),
+            h("div", { class: "actions" },
+              h("button", { class: "btn small", onclick: () => openEditor(type) }, "Edit template"),
+              h("button", { class: "btn small", title: "Make a second design and let the bot alternate between them",
+                onclick: () => startAB(type) }, "A/B test"),
+              h("button", { class: `btn small ${on ? "" : "primary"}`, onclick: () => toggleTemplate(type, !on) }, on ? "Turn off" : "Turn on")))));
+      }
+    }
+    const posts = (state.auto.posts || []).slice().reverse();
+    const list = $("#autoHistory"); list.replaceChildren();
+    $("#autoCount").textContent = posts.length ? `(${posts.length})` : "";
+    if (!posts.length) list.append(h("div", { class: "empty" }, "No automatic stories yet."));
+    for (const p of posts) {
+      const [label, kind] = STATE_INFO[p.state] || [p.state, "muted"];
+      list.append(h("div", { class: "list-row" },
+        h("span", { class: `pill ${kind}` }, label),
+        h("span", { class: "tag" }, ((TYPE_INFO[p.type] || {}).name || p.type) + (p.variant === "B" ? " · B" : "")),
+        h("span", { class: "grow" }, p.label || "", p.error ? h("div", { class: "err-text" }, p.error) : null),
+        h("span", { class: "muted" }, p.at ? fmt.format(new Date(p.at)) : ""),
+        p.image_url ? h("a", { href: p.image_url, target: "_blank", rel: "noopener" }, "Image") : null));
+    }
+  }
+
+  async function toggleTemplate(type, on) {
+    if (state.busy) return;
+    setBusy(true);
+    try {
+      await commitFiles(`${on ? "Turn on" : "Turn off"} ${TYPE_INFO[type].name} stories`, async sha => {
+        const tpl = JSON.parse(await readText(`templates/${type}.json`, sha) || "{}");
+        tpl.enabled = on;
+        return [{ path: `templates/${type}.json`, content: JSON.stringify(tpl, null, 2) + "\n" }];
+      });
+      toast(`${TYPE_INFO[type].name}: ${on ? "on ✓" : "off"}`);
+      await refresh();
+    } catch (e) { toast(explain(e), "error"); } finally { setBusy(false); }
+  }
+
+  async function startAB(type) {
+    if (state.busy) return;
+    setBusy(true);
+    try {
+      await commitFiles(`Start A/B test for ${TYPE_INFO[type].name}`, async sha => {
+        const a = JSON.parse(await readText(`templates/${type}.json`, sha) || "{}");
+        const b = { ...a, name: `${a.name || TYPE_INFO[type].name} (B)`, enabled: true };
+        return [{ path: `templates/${type}-b.json`, content: JSON.stringify(b, null, 2) + "\n" }];
+      });
+      toast("Version B created as a copy of A. Edit it to try a different design.");
+      await refresh();
+      openEditor(`${type}-b`);
+    } catch (e) { toast(explain(e), "error"); } finally { setBusy(false); }
+  }
+  async function stopAB(type, keep = "A", recId = null) {
+    if (state.busy) return;
+    if (!recId && !window.confirm(keep === "B" ? "Make version B the main design and end the test?" : "End the A/B test and keep version A?")) return;
+    setBusy(true);
+    try {
+      await commitFiles(keep === "B" ? `Use version B of ${TYPE_INFO[type].name}` : `End A/B test for ${TYPE_INFO[type].name}`, async sha => {
+        const files = [];
+        if (keep === "B") {
+          const a = JSON.parse(await readText(`templates/${type}.json`, sha) || "{}");
+          const b = JSON.parse(await readText(`templates/${type}-b.json`, sha) || "null");
+          if (!b) throw new Error("Version B no longer exists");
+          files.push({ path: `templates/${type}.json`, content: JSON.stringify({ ...b, name: a.name, enabled: !!a.enabled }, null, 2) + "\n" });
+        }
+        if (await exists(`templates/${type}-b.json`, sha)) files.push({ path: `templates/${type}-b.json`, sha: null });
+        if (recId) files.push(await settingsEntry(sha, s => { s.applied = [...(s.applied || []), recId]; }));
+        return files;
+      });
+      toast(keep === "B" ? "Version B is now the main design ✓" : "A/B test ended ✓");
+      await refresh();
+    } catch (e) { toast(explain(e), "error"); } finally { setBusy(false); }
+  }
+  async function settingsEntry(sha, change) {
+    const s = JSON.parse(await readText("settings.json", sha) || "{}");
+    change(s);
+    return { path: "settings.json", content: JSON.stringify(s, null, 2) + "\n" };
+  }
+
+  // ---- Template editor ----
+  const ed = { type: null, tpl: null, sel: -1, data: {}, bgBlob: null, drag: null, raf: 0 };
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const P = id => $("#" + id);
+
+  function openEditor(key) {
+    const base = state.templates[key], type = baseType(key);
+    if (!base) return;
+    ed.type = key; ed.tpl = clone(base); ed.sel = -1; ed.bgBlob = null;
+    ed.data = { ...SAMPLE[type] };
+    $("#edTitle").textContent = TYPE_INFO[type].name + (key.endsWith("-b") ? " · version B" : "");
+    $("#edWhen").textContent = "· " + TYPE_INFO[type].when;
+    P("pWhen").replaceChildren(h("option", { value: "" }, "Always"),
+      ...Object.keys(ed.data).map(k => h("option", { value: k }, `when {${k}} has a value`)));
+    const sel = P("pFont"); sel.replaceChildren(...Object.keys(FONTS).map(f => h("option", { value: f }, f)));
+    renderFields(); renderBoxes(); selectBox(-1); redraw();
+    $("#editor").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+  function closeEditor() {
+    $("#editor").classList.add("hidden"); document.body.style.overflow = "";
+    if (ed.tpl && ed.tpl._bgObjectUrl) URL.revokeObjectURL(ed.tpl._bgObjectUrl);
+    ed.tpl = null;
+  }
+  function redraw() {
+    cancelAnimationFrame(ed.raf);
+    ed.raf = requestAnimationFrame(() => { if (ed.tpl) drawTemplate($("#edCanvas"), ed.tpl, ed.data); });
+  }
+  function renderFields() {
+    const box = $("#edFields"); box.replaceChildren();
+    for (const [k, v] of Object.entries(ed.data)) {
+      box.append(
+        h("button", { class: "chip", title: "Insert into selected box", onclick: () => insertField(k) }, `{${k}}`),
+        h("input", { type: "text", value: v.replace(/\n/g, " / "), oninput: e => {
+          ed.data[k] = e.target.value.replace(/ \/ /g, "\n"); redraw(); } }));
+    }
+  }
+  function insertField(k) {
+    if (ed.sel < 0) return toast("Select a text box first (or add one)", "error");
+    const ta = P("pText"), pos = ta.selectionStart ?? ta.value.length;
+    ta.value = ta.value.slice(0, pos) + `{${k}}` + ta.value.slice(ta.selectionEnd ?? pos);
+    ed.tpl.boxes[ed.sel].text = ta.value; redraw();
+  }
+  function renderBoxes() {
+    const wrap = $("#edBoxes"); wrap.replaceChildren();
+    ed.tpl.boxes.forEach((b, i) => {
+      const el = h("div", { class: "edbox" + (i === ed.sel ? " sel" : ""), "data-i": i },
+        h("div", { class: "h", "data-handle": "1" }));
+      placeBox(el, b);
+      el.addEventListener("pointerdown", e => startDrag(e, i, !!e.target.dataset.handle));
+      wrap.append(el);
+    });
+  }
+  function placeBox(el, b) {
+    Object.assign(el.style, { left: (b.x / CW * 100) + "%", top: (b.y / CH * 100) + "%",
+      width: (b.w / CW * 100) + "%", height: (b.h / CH * 100) + "%" });
+  }
+  function startDrag(e, i, resize) {
+    e.preventDefault(); e.stopPropagation();
+    selectBox(i);
+    const b = ed.tpl.boxes[i], scale = CW / $("#edStage").clientWidth;
+    ed.drag = { i, resize, sx: e.clientX, sy: e.clientY, x: b.x, y: b.y, w: b.w, h: b.h, scale };
+  }
+  window.addEventListener("pointermove", e => {
+    const d = ed.drag; if (!d) return;
+    const b = ed.tpl.boxes[d.i], dx = (e.clientX - d.sx) * d.scale, dy = (e.clientY - d.sy) * d.scale;
+    if (d.resize) { b.w = Math.max(40, Math.round(d.w + dx)); b.h = Math.max(30, Math.round(d.h + dy)); }
+    else {
+      b.x = Math.round(Math.min(CW - 20, Math.max(20 - b.w, d.x + dx)));
+      b.y = Math.round(Math.min(CH - 20, Math.max(20 - b.h, d.y + dy)));
+    }
+    placeBox($(`#edBoxes [data-i="${d.i}"]`), b); fillProps(); redraw();
+  });
+  window.addEventListener("pointerup", () => { ed.drag = null; });
+  $("#edStage").addEventListener("pointerdown", e => { if (e.target.closest(".edbox")) return; selectBox(-1); });
+
+  function selectBox(i) {
+    ed.sel = i;
+    document.querySelectorAll("#edBoxes .edbox").forEach(el => el.classList.toggle("sel", +el.dataset.i === i));
+    P("edProps").classList.toggle("hidden", i < 0); P("edNoSel").classList.toggle("hidden", i >= 0);
+    if (i >= 0) fillProps();
+  }
+  function fillProps() {
+    const b = ed.tpl.boxes[ed.sel]; if (!b) return;
+    P("edProps").classList.toggle("is-rect", b.kind === "rect");
+    P("pKind").value = b.kind === "rect" ? "rect" : "text"; P("pWhen").value = (b.when || "").replace(/[{}]/g, "");
+    if (P("pWhen").value !== (b.when || "").replace(/[{}]/g, "")) P("pWhen").append(h("option", { value: b.when }, `when {${b.when}} has a value`)), P("pWhen").value = b.when;
+    P("pOpacity").value = Math.round((b.opacity ?? 1) * 100);
+    P("pText").value = b.text || ""; P("pFont").value = FONTS[b.font] ? b.font : "Inter";
+    P("pWeight").value = String(b.weight || 400); P("pWeight").disabled = !FONTS[P("pFont").value][1];
+    P("pSize").value = b.size || 80; P("pColor").value = (b.color || "#ffffff").slice(0, 7).toLowerCase();
+    P("pAlign").value = b.align || "center"; P("pValign").value = b.valign || "middle";
+    P("pWrap").checked = !!b.wrap; P("pUpper").checked = !!b.upper;
+    P("pX").value = b.x; P("pY").value = b.y; P("pW").value = b.w; P("pH").value = b.h;
+  }
+  const propMap = { pText: ["text", v => v], pFont: ["font", v => v], pWeight: ["weight", v => +v], pSize: ["size", v => Math.max(14, +v || 80)],
+    pColor: ["color", v => v.toUpperCase()], pAlign: ["align", v => v], pValign: ["valign", v => v],
+    pOpacity: ["opacity", v => Math.max(0, Math.min(100, +v)) / 100],
+    pX: ["x", v => +v || 0], pY: ["y", v => +v || 0], pW: ["w", v => Math.max(40, +v || 40)], pH: ["h", v => Math.max(30, +v || 30)] };
+  Object.entries(propMap).forEach(([id, [key, conv]]) => P(id).addEventListener("input", e => {
+    const b = ed.tpl.boxes[ed.sel]; if (!b) return;
+    b[key] = conv(e.target.value);
+    if (id === "pFont") P("pWeight").disabled = !FONTS[b.font][1];
+    if ("xywh".includes(key)) placeBox($(`#edBoxes [data-i="${ed.sel}"]`), b);
+    redraw();
+  }));
+  P("pKind").addEventListener("change", e => {
+    const b = ed.tpl.boxes[ed.sel]; if (!b) return;
+    if (e.target.value === "rect") { b.kind = "rect"; b.opacity = b.opacity ?? 0.2; }
+    else delete b.kind;
+    fillProps(); redraw();
+  });
+  P("pWhen").addEventListener("change", e => { const b = ed.tpl.boxes[ed.sel]; if (b) { b.when = e.target.value; redraw(); } });
+  ["pWrap", "pUpper"].forEach(id => P(id).addEventListener("change", e => {
+    const b = ed.tpl.boxes[ed.sel]; if (!b) return;
+    b[id === "pWrap" ? "wrap" : "upper"] = e.target.checked; redraw();
+  }));
+  P("pDel").addEventListener("click", () => { ed.tpl.boxes.splice(ed.sel, 1); renderBoxes(); selectBox(-1); redraw(); });
+  P("pDup").addEventListener("click", () => {
+    const b = clone(ed.tpl.boxes[ed.sel]); b.y = Math.min(CH - b.h, b.y + 40);
+    ed.tpl.boxes.push(b); renderBoxes(); selectBox(ed.tpl.boxes.length - 1); redraw();
+  });
+  $("#edAdd").addEventListener("click", () => {
+    ed.tpl.boxes.push({ text: "New text", x: 140, y: 860, w: 800, h: 200, font: "Anton", weight: 400, size: 120,
+      color: "#FFFFFF", align: "center", valign: "middle", wrap: false, upper: false });
+    renderBoxes(); selectBox(ed.tpl.boxes.length - 1); redraw();
+  });
+  $("#edBg").addEventListener("change", async e => {
+    const file = e.target.files[0]; e.target.value = "";
+    if (!file) return;
+    try {
+      const url = URL.createObjectURL(file);
+      const img = await loadImage(url); URL.revokeObjectURL(url);
+      const c = document.createElement("canvas"); c.width = CW; c.height = CH;
+      const ctx = c.getContext("2d"), s = Math.max(CW / img.naturalWidth, CH / img.naturalHeight);
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, (CW - img.naturalWidth * s) / 2, (CH - img.naturalHeight * s) / 2, img.naturalWidth * s, img.naturalHeight * s);
+      ed.bgBlob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.92));
+      if (ed.tpl._bgObjectUrl) URL.revokeObjectURL(ed.tpl._bgObjectUrl);
+      ed.tpl._bgObjectUrl = URL.createObjectURL(ed.bgBlob);
+      if (Math.abs(img.naturalWidth / img.naturalHeight - 9 / 16) > 0.02) toast("Background isn't 9:16, so it was cropped to fit");
+      redraw();
+    } catch (err) { toast(err.message, "error"); }
+  });
+  $("#edCancel").addEventListener("click", closeEditor);
+  document.addEventListener("keydown", e => {
+    if ($("#editor").classList.contains("hidden")) return;
+    if (e.key === "Escape") closeEditor();
+    if ((e.key === "Delete" || e.key === "Backspace") && ed.sel >= 0 && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+      e.preventDefault(); P("pDel").click();
+    }
+  });
+  $("#edSave").addEventListener("click", async () => {
+    if (state.busy || !ed.tpl) return;
+    setBusy(true); $("#edSave").disabled = true;
+    try {
+      const type = ed.type, tpl = clone(ed.tpl);
+      delete tpl._bgObjectUrl;
+      let bgSha = null;
+      if (ed.bgBlob) {
+        tpl.background = `templates/${type}-${Date.now()}.jpg`;  // new name each time: A and B never overwrite each other
+        bgSha = (await gh(repo("/git/blobs"), { method: "POST", body: { content: await blobToBase64(ed.bgBlob), encoding: "base64" } })).sha;
+      }
+      await commitFiles(`Update ${TYPE_INFO[baseType(type)].name}${type.endsWith("-b") ? " (B)" : ""} template`, async sha => {
+        const live = JSON.parse(await readText(`templates/${type}.json`, sha) || "{}");
+        tpl.enabled = !!live.enabled;  // the on/off switch lives on the card, keep its current value
+        tpl.updated = new Date().toISOString();
+        const files = [{ path: `templates/${type}.json`, content: JSON.stringify(tpl, null, 2) + "\n" }];
+        if (bgSha) files.push({ path: tpl.background, sha: bgSha });
+        return files;
+      });
+      toast("Template saved ✓");
+      closeEditor();
+      await refresh();
+    } catch (e) { toast(explain(e), "error"); }
+    finally { setBusy(false); $("#edSave").disabled = false; }
+  });
+
+  // ================= Insights =================
+  const typeName = t => (TYPE_INFO[t] || {}).name || (t === "scheduled" ? "Scheduled story" : t);
+  const pct = v => v == null ? "–" : `${(v * 100).toFixed(1)}%`;
+  const num = v => v == null ? "–" : Math.round(v).toLocaleString();
+  const exitRate = f => (f && f.reach) ? (f.tap_exit || 0) / f.reach : null;
+  const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+
+  function insightRows() {
+    const cutoff = Date.now() - 28 * 864e5;
+    return Object.entries(state.insights.stories || {})
+      .map(([id, s]) => ({ id, ...s, at: new Date(s.posted_at) }))
+      .filter(r => r.at >= cutoff).sort((a, b) => a.at - b.at);
+  }
+
+  function renderInsights() {
+    const rows = insightRows();
+    const measured = rows.filter(r => r.final && r.final.reach != null);
+    const an = state.insights.analysis;
+    $("#insWhen").textContent = an
+      ? `Weekly analysis from ${fmt.format(new Date(an.generated_at))} · written by ${an.source}. Charts below update live.`
+      : "The weekly analysis runs every Monday. Charts below update as story numbers come in.";
+
+    // KPI tiles
+    const tooFew = rows.filter(r => r.status === "too_few_viewers").length;
+    const k = $("#insKpis"); k.replaceChildren(
+      ...[["Stories tracked", rows.length, "last 28 days"], ["Measured", measured.length, tooFew ? `${tooFew} had too few viewers` : "with Instagram numbers"],
+        ["Avg reach", num(avg(measured.map(r => r.final.reach))), "accounts per story"],
+        ["Avg exit rate", pct(avg(measured.map(r => exitRate(r.final)).filter(v => v != null))), "lower is better"]]
+        .map(([l, v, sub]) => h("div", { class: "kpi" }, h("div", { class: "l" }, l), h("div", { class: "v" }, String(v)), h("div", { class: "l" }, sub))));
+
+    // Summary + recommendations
+    const sum = $("#insSummary"), recs = $("#insRecs");
+    recs.replaceChildren();
+    if (!an) sum.textContent = "No summary yet. Once a few stories have numbers, press Run analysis now or wait for Monday.";
+    else {
+      sum.textContent = an.summary || "";
+      const applied = new Set(state.appSettings.applied || []);
+      for (const r of an.recommendations || []) {
+        const done = applied.has(r.id);
+        recs.append(h("div", { class: "rec" },
+          h("div", { class: "grow" }, h("strong", {}, r.title), r.detail ? h("div", { class: "muted" }, r.detail) : null),
+          r.action ? (done ? h("span", { class: "pill ok" }, "Applied ✓")
+            : h("button", { class: "btn small primary", title: r.action.label, onclick: () => applyAction(r) }, "Apply")) : null));
+      }
+    }
+
+    reachChart($("#insChart"), measured);
+
+    // story table (table view of the chart)
+    $("#insStoryTable").replaceChildren(dataTable(["Posted", "Story", "Type", "Version", "Reach", "Exit rate", "Replies"],
+      measured.slice().reverse().map(r => [fmt.format(r.at), r.label || "", typeName(r.type), r.variant || "A",
+        num(r.final.reach), pct(exitRate(r.final)), num(r.final.replies)]), [4, 5, 6]));
+
+    // by type (live)
+    const byType = {};
+    for (const r of measured) (byType[r.type] = byType[r.type] || []).push(r);
+    const typeRows = Object.entries(byType).map(([t, rs]) => [typeName(t), rs.length, avg(rs.map(r => r.final.reach)),
+      avg(rs.map(r => exitRate(r.final)).filter(v => v != null)), avg(rs.map(r => r.final.replies || 0))])
+      .sort((a, b) => b[2] - a[2]).map(r => [r[0], r[1], num(r[2]), pct(r[3]), (r[4] ?? 0).toFixed(1)]);
+    $("#insTypes").replaceChildren(typeRows.length ? dataTable(["Type", "Stories", "Avg reach", "Avg exit rate", "Avg replies"], typeRows, [1, 2, 3, 4])
+      : h("div", { class: "empty" }, "No measured stories yet."));
+
+    // experiments
+    const ex = $("#insExps"); ex.replaceChildren();
+    const exps = (an && an.stats && an.stats.experiments) || [];
+    const running = AUTO_TYPES.filter(t => state.templates[`${t}-b`]);
+    for (const e of exps) ex.append(expCard(e));
+    for (const t of running.filter(t => !exps.some(e => e.kind === "variant" && e.type === t)))
+      ex.append(h("div", { class: "exp" }, h("strong", {}, typeName(t)), h("div", { class: "muted" }, "A/B test running. Results appear after the next analysis.")));
+    if (!ex.children.length) ex.append(h("div", { class: "muted" }, "No experiments yet. Start one with “A/B test” on any auto-story card, or test preview timing below."));
+    renderTimingCtl();
+  }
+
+  function dataTable(headers, rows, numCols = []) {
+    return h("table", { class: "data" },
+      h("thead", {}, h("tr", {}, ...headers.map((t, i) => h("th", { class: numCols.includes(i) ? "num" : "" }, t)))),
+      h("tbody", {}, ...rows.map(r => h("tr", {}, ...r.map((c, i) => h("td", { class: numCols.includes(i) ? "num" : "" }, String(c)))))));
+  }
+
+  function expCard(e) {
+    const reach = e.reach || {}, exit = e.exit_rate || {};
+    const max = Math.max(reach.mean_a || 0, reach.mean_b || 0) || 1;
+    const bar = (label, mean, n, color) => [h("strong", {}, label),
+      h("div", { class: "track" }, h("div", { class: "bar", style: `width:${Math.max(2, (mean || 0) / max * 55)}%;background:${color}` }),
+        h("span", { class: "val" }, `${num(mean)} avg reach · ${n} ${n === 1 ? "story" : "stories"}`))];
+    return h("div", { class: "exp" },
+      h("div", { class: "row", style: "justify-content:space-between;gap:6px" },
+        h("strong", {}, e.name), h("span", { class: `pill ${e.winner ? "ok" : "muted"}` }, e.winner ? `${e.winner} wins` : "No winner yet")),
+      h("div", { class: "ab" }, ...bar(e.a, reach.mean_a, e.n_a, "var(--series-1)"), ...bar(e.b, reach.mean_b, e.n_b, "var(--series-2)")),
+      h("div", { class: "muted", style: "font-size:12px" },
+        `${e.verdict}. Exit rate ${e.a} ${pct(exit.mean_a)} vs ${e.b} ${pct(exit.mean_b)}` +
+        (reach.confidence != null ? ` · confidence on reach ${Math.round(reach.confidence * 100)}%` : "")));
+  }
+
+  function renderTimingCtl() {
+    const box = $("#timingCtl"), s = state.appSettings;
+    const base = s.preview_hours ?? 3, test = s.preview_hours_test;
+    if (test) {
+      box.replaceChildren(h("div", { class: "row" },
+        h("span", {}, `Preview timing test: ${base}h vs ${test}h before kick-off (alternating by match).`),
+        h("button", { class: "btn small", onclick: () => setTiming(base, null, "Stop preview timing test") }, "Stop test")));
+    } else {
+      const sel = h("select", {}, ...[1, 2, 4, 6].filter(v => v !== base).map(v => h("option", { value: v }, `${v} hour${v === 1 ? "" : "s"}`)));
+      box.replaceChildren(h("div", { class: "row" },
+        h("span", {}, `Previews post ${base}h before kick-off. Test against`), sel,
+        h("button", { class: "btn small", onclick: () => setTiming(base, +sel.value, "Start preview timing test") }, "Start timing test")));
+    }
+  }
+  async function setTiming(base, test, message, recId = null) {
+    if (state.busy) return;
+    setBusy(true);
+    try {
+      await commitFiles(message, async sha => [await settingsEntry(sha, s => {
+        s.preview_hours = base; s.preview_hours_test = test;
+        if (recId) s.applied = [...(s.applied || []), recId];
+      })]);
+      toast(`${message} ✓`); await refresh();
+    } catch (e) { toast(explain(e), "error"); } finally { setBusy(false); }
+  }
+  async function applyAction(rec) {
+    const a = rec.action;
+    if (!a || !window.confirm(`${a.label}?`)) return;
+    if (a.kind === "make_variant_default") return stopAB(a.type, "B", rec.id);
+    if (a.kind === "end_test") return stopAB(a.type, "A", rec.id);
+    if (a.kind === "set_preview_hours") return setTiming(a.value, null, `Post previews ${a.value}h before kick-off`, rec.id);
+    toast("Unknown action", "error");
+  }
+  async function runAnalysis() {
+    if (!state.connected) return showSettings(true);
+    try {
+      await gh(repo("/actions/workflows/weekly-insights.yml/dispatches"), { method: "POST", body: { ref: state.settings.branch } });
+      toast("Analysis started. Refresh in a minute or two.");
+    } catch (e) {
+      toast(e.status === 403 || e.status === 404 ? "Your token needs “Actions: Read and write” permission for this button." : explain(e), "error");
+    }
+  }
+
+  // ---- reach chart: one series, columns with rounded data-ends, average reference line, hover tooltip ----
+  function reachChart(el, rows) {
+    el.replaceChildren();
+    if (!rows.length) { el.append(h("div", { class: "empty" }, "No measured stories yet. Numbers appear about an hour after a story goes live.")); return; }
+    rows = rows.slice(-60);
+    const NS = "http://www.w3.org/2000/svg", W = Math.max(320, el.clientWidth || 640), H = 230;
+    const m = { l: 44, r: 64, t: 14, b: 26 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const vals = rows.map(r => r.final.reach), raw = Math.max(...vals, 1);
+    const step = Math.pow(10, Math.floor(Math.log10(raw))), max = Math.ceil(raw / step * 1.05) * step;
+    const y = v => m.t + ph - v / max * ph, band = pw / rows.length, bw = Math.max(2, Math.min(24, band * 0.7));
+    const s = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+    const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Reach per story, ${rows.length} stories` });
+    for (const g of [0, max / 2, max]) {
+      svg.append(s("line", { x1: m.l, x2: m.l + pw, y1: y(g), y2: y(g), stroke: "var(--grid)", "stroke-width": 1 }));
+      const t = s("text", { x: m.l - 8, y: y(g) + 4, "text-anchor": "end", "font-size": 11, fill: "var(--muted)" }); t.textContent = num(g); svg.append(t);
+    }
+    const bars = rows.map((r, i) => {
+      const v = r.final.reach, x = m.l + i * band + (band - bw) / 2, top = y(v), base = y(0), rr = Math.min(4, bw / 2, base - top);
+      const d = `M${x},${base} V${top + rr} Q${x},${top} ${x + rr},${top} H${x + bw - rr} Q${x + bw},${top} ${x + bw},${top + rr} V${base} Z`;
+      const p = s("path", { d, fill: "var(--series-1)" }); svg.append(p); return p;
+    });
+    const mean = avg(vals);
+    svg.append(s("line", { x1: m.l, x2: m.l + pw, y1: y(mean), y2: y(mean), stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }));
+    const at = s("text", { x: m.l + pw + 6, y: y(mean) + 4, "font-size": 11, fill: "var(--muted)" }); at.textContent = `avg ${num(mean)}`; svg.append(at);
+    const dfmt = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
+    [[0, "start"], [rows.length - 1, "end"]].forEach(([i, anchor]) => {
+      if (rows.length === 1 && anchor === "end") return;
+      const t = s("text", { x: anchor === "start" ? m.l : m.l + pw, y: H - 6, "text-anchor": anchor, "font-size": 11, fill: "var(--muted)" });
+      t.textContent = dfmt.format(rows[i].at); svg.append(t);
+    });
+    const tip = h("div", { class: "tip hidden" });
+    rows.forEach((r, i) => {
+      const hit = s("rect", { x: m.l + i * band, y: m.t, width: band, height: ph, fill: "transparent", tabindex: 0,
+        "aria-label": `${r.label || typeName(r.type)}: reach ${r.final.reach}` });
+      const show = () => {
+        bars.forEach((b, j) => b.setAttribute("opacity", j === i ? 1 : 0.45));
+        tip.replaceChildren(h("b", {}, num(r.final.reach)), " reach", h("br"), (r.label || "").slice(0, 48), h("br"),
+          h("span", { class: "muted" }, `${typeName(r.type)}${r.variant === "B" ? " · B" : ""} · ${fmt.format(r.at)} · exit ${pct(exitRate(r.final))}`));
+        const sc = el.clientWidth / W;
+        tip.style.left = `${(m.l + i * band + band / 2) * sc}px`; tip.style.top = `${y(r.final.reach) * sc}px`;
+        tip.classList.remove("hidden");
+      };
+      const hide = () => { bars.forEach(b => b.setAttribute("opacity", 1)); tip.classList.add("hidden"); };
+      hit.addEventListener("mouseenter", show); hit.addEventListener("focus", show);
+      hit.addEventListener("mouseleave", hide); hit.addEventListener("blur", hide);
+      svg.append(hit);
+    });
+    el.append(svg, tip);
+  }
+  let resizeT;
+  window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => state.connected && renderInsights(), 200); });
+
+  // ---------------- wiring ----------------
+  const drop = $("#drop"), fileInput = $("#fileInput");
+  drop.addEventListener("click", () => fileInput.click());
+  drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } });
+  fileInput.addEventListener("change", () => { addFiles([...fileInput.files]); fileInput.value = ""; });
+  ["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => addFiles([...e.dataTransfer.files]));
+  $("#fitToggle").addEventListener("change", renderDrafts);
+  $("#btnApplyBulk").addEventListener("click", () => {
+    const start = parseWhen($("#bulkStart").value);
+    if (!start) return toast("Pick the first story's time", "error");
+    state.drafts.forEach((d, i) => d.when = new Date(start.getTime() + i * intervalMs()));
+    renderDrafts();
+  });
+  $("#btnSchedule").addEventListener("click", scheduleDrafts);
+  $("#btnRefresh").addEventListener("click", () => refresh());
+  $("#btnRunNow").addEventListener("click", runNow);
+  $("#btnAnalyze").addEventListener("click", runAnalysis);
+  $("#btnSettings").addEventListener("click", () => showSettings($("#settingsPanel").classList.contains("hidden")));
+  $("#btnSaveSettings").addEventListener("click", async () => {
+    state.settings = { owner: $("#sOwner").value.trim(), repo: $("#sRepo").value.trim(),
+      branch: $("#sBranch").value.trim(), token: $("#sToken").value.trim() };
+    saveSettings();
+    $("#settingsMsg").textContent = "Connecting…";
+    await refresh();
+    $("#settingsMsg").textContent = state.connected ? "Connected ✓" : "";
+    if (state.connected) setTimeout(() => showSettings(false), 700);
+  });
+  $("#btnForget").addEventListener("click", () => {
+    state.settings.token = ""; saveSettings(); $("#sToken").value = ""; setConn(null, "Not connected"); toast("Token removed from this browser");
+  });
+  setInterval(() => { if (!document.hidden && !state.busy && state.connected) refresh(true); }, 60000);
+
+  renderDrafts();
+  refresh(true);
+})();
+</script>
+</body>
+</html>

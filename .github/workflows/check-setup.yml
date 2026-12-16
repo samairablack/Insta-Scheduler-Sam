@@ -1,0 +1,32 @@
+name: Check setup
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Check Instagram token, account and schedule
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          TIMEZONE: ${{ vars.TIMEZONE }}
+        run: python scripts/post_stories.py --check
+      - name: Check match data and news feeds
+        if: always()
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          TEAM_ID: ${{ vars.TEAM_ID }}
+          NEWS_FEEDS: ${{ vars.NEWS_FEEDS }}
+          NEWS_KEYWORD: ${{ vars.NEWS_KEYWORD }}
+          TIMEZONE: ${{ vars.TIMEZONE }}
+        run: python scripts/auto_stories.py --check
