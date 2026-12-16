@@ -1,6 +1,6 @@
 {
   "name": "Women: League table",
-  "enabled": false,
+  "enabled": true,
   "boxes": [
     {
       "text": "THE TABLE",
