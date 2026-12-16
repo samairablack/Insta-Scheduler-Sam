@@ -231,11 +231,23 @@ and Champions League** matches. FA Cup, League Cup and women's team matches aren
 free data, so they get no stories. Free scores are slightly delayed, which is why there's no
 "goal alert" story.
 
-**News:** by default headlines come from The Athletic's Arsenal feed. To use other sources,
-set a repository **variable** `NEWS_FEEDS` to one or more RSS feed links separated by
-commas. For general football feeds, also set `NEWS_KEYWORD` to `Arsenal` so only Arsenal
-articles are used. On the first run the bot only records the articles that already exist,
-so you won't get a burst of old headlines.
+**News:** headlines come from the sources in the repository **variable** `NEWS_FEEDS`.
+It defaults to The Athletic's Arsenal feed. A source can be an **RSS feed** or an
+**ordinary news web page**. For the club's own news, use:
+
+```
+https://www.arsenal.com/news/all/1
+```
+
+For a web page, the bot collects the article links on it, then opens each new
+article to read its proper headline and publish time. Separate several sources with
+commas. For general football feeds, also set `NEWS_KEYWORD` to `Arsenal`. Whenever a
+source is new to the bot (on first use, or after you change `NEWS_FEEDS`), it only
+records the articles already there, so you won't get a burst of old headlines.
+
+If *Check setup* says the site **refused the request (HTTP 403)**, the website is blocking
+automated visits from GitHub's servers. Ask the club's digital team to allow it, or to
+provide a feed.
 
 ### Making your own templates
 
@@ -301,7 +313,7 @@ free under the SIL Open Font License; the licences are in `fonts/`.
 |---|---|---|
 | `PREVIEW_HOURS` | `3` | Only used if `settings.json` is missing; set preview timing on the Insights page |
 | `AI_MODEL` | `claude-haiku-5-5` | Claude model for the weekly summary |
-| `NEWS_FEEDS` | The Athletic Arsenal feed | Comma-separated RSS feed links |
+| `NEWS_FEEDS` | The Athletic Arsenal feed | Comma-separated RSS feeds or news web pages, e.g. `https://www.arsenal.com/news/all/1` |
 | `NEWS_KEYWORD` | (none) | Only use articles containing this word |
 | `MAX_NEWS_PER_RUN` | `3` | Most headline stories per 5-minute check |
 | `TEAM_ID` | `57` | football-data.org team (57 = Arsenal) |
@@ -435,6 +447,7 @@ promo2,2027-01-10 18:30,media/promo2.mp4,uses the TIMEZONE variable
 | `scripts/post_stories.py` | Publishes due stories (`--check` tests your setup) |
 | `scripts/refresh_token.py` | Renews the Instagram token |
 | `scripts/auto_stories.py` | Auto stories: watches matches and news, posts template stories |
+| `scripts/webpage_news.py` | Reads news from ordinary web pages such as arsenal.com |
 | `scripts/render.py` | Draws templates (same layout rules as the dashboard preview) |
 | `templates/` | The four auto-story templates (JSON + background image) |
 | `fonts/` | Fonts for templates, with their licences |

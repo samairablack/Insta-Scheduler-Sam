@@ -27,7 +27,7 @@ Environment variables:
     FOOTBALL_DATA_TOKEN   free API key from football-data.org
     GITHUB_TOKEN, GITHUB_REPOSITORY   provided by GitHub Actions
     TEAM_ID               football-data.org team id (default 57 = Arsenal FC)
-    NEWS_FEEDS            comma-separated RSS/Atom URLs
+    NEWS_FEEDS            comma-separated RSS/Atom feeds or news web pages (e.g. https://www.arsenal.com/news/all/1)
     NEWS_KEYWORD          only use articles mentioning this word (optional)
     TIMEZONE              your time zone for kick-off times (default America/Toronto)
     PREVIEW_HOURS         hours before kick-off for the preview (default 3)
@@ -53,6 +53,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import insights  # noqa: E402  (learning loop: registers posted stories)
 import post_stories as ig  # noqa: E402  (Instagram API helpers)
 import render  # noqa: E402
+import webpage_news  # noqa: E402  (news from ordinary web pages, e.g. arsenal.com)
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE_FILE = ROOT / "auto_state.json"
@@ -427,18 +428,28 @@ def clean(s: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(TAG.sub("", s or ""))).strip()
 
 
-def fetch_news() -> list[dict]:
+def fetch_news(sources: list[str] | None = None) -> list[dict]:
+    """Articles from every source in NEWS_FEEDS, oldest first. Each source can be an
+    RSS/Atom feed or an ordinary news web page; the type is detected automatically."""
     import feedparser
     items = []
-    for url in NEWS_FEEDS:
+    for url in sources or NEWS_FEEDS:
         try:
-            r = requests.get(url, timeout=30, headers={"User-Agent": "story-scheduler/1.0 (+github actions)"})
-            r.raise_for_status()
-        except requests.RequestException as e:
-            log(f"⚠️  News feed unavailable: {url} ({type(e).__name__})")
+            r = webpage_news.get(url)
+        except webpage_news.FetchError as e:
+            log(f"⚠️  News source unavailable: {url}: {e}")
+            continue
+        if webpage_news.looks_like_html(r.content, r.headers.get("content-type", "")):
+            page = webpage_news.parse_listing(r.text, url)
+            if not page:
+                log(f"⚠️  No article links found on {url}")
+            label = webpage_news.site_label(url)
+            # page order is newest first; reverse so the newest ends up last
+            for it in reversed(page):
+                items.append({**it, "source": label, "published": None, "feed": url, "from_page": True})
             continue
         feed = feedparser.parse(r.content)
-        source = clean(feed.feed.get("title", "")) or re.sub(r"^https?://(www\.)?", "", url).split("/")[0]
+        source = clean(feed.feed.get("title", "")) or webpage_news.site_label(url)
         source = re.split(r"\s+[-|–]\s+", source)[0]
         for e in feed.entries:
             title = clean(e.get("title", ""))
@@ -451,14 +462,32 @@ def fetch_news() -> list[dict]:
             pub = e.get("published_parsed") or e.get("updated_parsed")
             published = datetime(*pub[:6], tzinfo=timezone.utc) if pub else None
             items.append({"id": uid, "title": title, "link": e.get("link", ""), "source": source,
-                          "published": published})
-    # de-duplicate by id, oldest first
+                          "published": published, "feed": url})
+    # de-duplicate by id, oldest first (articles without a date keep their page order, as newest)
     seen, out = set(), []
     for it in sorted(items, key=lambda i: i["published"] or now_utc()):
         if it["id"] not in seen:
             seen.add(it["id"])
             out.append(it)
     return out
+
+
+def add_page_details(it: dict) -> None:
+    """For articles found on a web page: read the proper headline and publish time."""
+    if not it.get("from_page") or it.get("detailed"):
+        return
+    try:
+        d = webpage_news.article_details(it["link"])
+    except webpage_news.FetchError as e:
+        log(f"   couldn't open the article page ({e}); using the headline from the news page")
+        d = {}
+    it["title"] = d.get("title") or it.get("title") or ""
+    it["published"] = d.get("published") or it.get("published")
+    if d.get("site"):
+        it["source"] = d["site"]
+    if NEWS_KEYWORD and NEWS_KEYWORD not in it["title"].lower():
+        it["skip"] = True
+    it["detailed"] = True
 
 
 def news_data(it: dict) -> dict:
@@ -728,29 +757,35 @@ def run() -> int:
     if "headline" in kinds:
         news = state["news"]
         items = fetch_news()
-        if not news.get("initialized"):
-            news["seen"].extend(i["id"] for i in items)
-            news["initialized"] = True
-            log(f"News: first run, marked {len(items)} existing articles as already seen.")
-        else:
-            seen = set(news["seen"])
-            fresh = [i for i in items if i["id"] not in seen]
-            posted_now = 0
-            for it in fresh:
-                too_old = it["published"] and now - it["published"] > NEWS_MAX_AGE
-                if too_old:
-                    news["seen"].append(it["id"])
-                    continue
-                if posted_now >= MAX_NEWS_PER_RUN:
-                    break  # the rest wait for the next run
-                rec = news["pending"].setdefault(it["id"], {})
-                final = attempt(state, "headline", news_data(it), it["id"], rec, it["title"])
-                posted_now += 1
-                if rec.get("state") in ("posted", "dry-run") or final:
-                    news["seen"].append(it["id"])
-                    news["pending"].pop(it["id"], None)
-                had_final_error |= final
-                save_state(state)
+        # A source seen for the first time (first run, or a new link in NEWS_FEEDS): only
+        # record what's already there, so you don't get a burst of old headlines.
+        known = news.setdefault("sources", [])
+        for src in dict.fromkeys(i["feed"] for i in items):
+            if src not in known:
+                ids = [i["id"] for i in items if i["feed"] == src]
+                news["seen"].extend(ids)
+                known.append(src)
+                log(f"News: new source {src}; marked its {len(ids)} existing articles as already seen.")
+        news["initialized"] = True
+        seen = set(news["seen"])
+        fresh = [i for i in items if i["id"] not in seen]
+        posted_now = 0
+        for it in fresh:
+            if posted_now >= MAX_NEWS_PER_RUN:
+                break  # the rest wait for the next run
+            add_page_details(it)
+            too_old = it["published"] and now - it["published"] > NEWS_MAX_AGE
+            if too_old or it.get("skip") or not it["title"]:
+                news["seen"].append(it["id"])
+                continue
+            rec = news["pending"].setdefault(it["id"], {})
+            final = attempt(state, "headline", news_data(it), it["id"], rec, it["title"])
+            posted_now += 1
+            if rec.get("state") in ("posted", "dry-run") or final:
+                news["seen"].append(it["id"])
+                news["pending"].pop(it["id"], None)
+            had_final_error |= final
+            save_state(state)
 
     save_state(state)
     return 1 if had_final_error else 0
@@ -782,7 +817,11 @@ def check() -> int:
             ok = False
     items = fetch_news()
     if items:
+        add_page_details(items[-1])
         log(f"✅ News: {len(items)} article(s). Latest: {items[-1]['title']} ({items[-1]['source']})")
+        for src in NEWS_FEEDS:
+            n = sum(1 for i in items if i["feed"] == src)
+            log(f"   {src}: {n} article(s)" + ("  ⚠️ nothing found" if not n else ""))
     else:
         log("⚠️  No news articles found. Check the NEWS_FEEDS variable.")
         ok = False
@@ -798,6 +837,7 @@ def test(kind: str, post: bool) -> int:
         if not items:
             log("No articles found.")
             return 1
+        add_page_details(items[-1])
         data, label = news_data(items[-1]), items[-1]["title"]
     else:
         if not FD_TOKEN:
