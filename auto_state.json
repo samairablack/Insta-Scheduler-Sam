@@ -4,7 +4,14 @@
       "fulltime": {},
       "halftime": {},
       "kickoff": "2026-12-16T20:00:00Z",
-      "preview": {},
+      "preview": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/00123f7d9b5897d94c20bfdcfd1d7e99a6b271ab/preview-women-women-2026-12-16-preview-1797441333.jpg",
+        "media_id": "18032704358863078",
+        "posted_at": "2026-12-16T17:15:47Z",
+        "state": "posted",
+        "variant": "A"
+      },
       "preview_hours": 3.0
     }
   },
@@ -216,13 +223,54 @@
       "https://www.arsenal.com/news/get-to-emirates-stadium-a",
       "https://www.arsenal.com/news/gay-gooners-a",
       "https://www.arsenal.com/news/arsenal-disabled-supporters-association-acj8p2",
-      "https://www.arsenal.com/news/calendar-import-a"
+      "https://www.arsenal.com/news/calendar-import-a",
+      "https://www.arsenal.com/news/access-all-areas-of-our-big-win-at-everton-akh8k1Z70Jae",
+      "https://www.arsenal.com/feature/arsenal-analysed-five-reasons-we-beat-bournemouth-a8ELB5Y1ZosM",
+      "https://www.arsenal.com/news/womens-fa-cup-fourth-round-draw-made-aAamJ9J256mB",
+      "https://www.arsenal.com/feature/young-gun-vincent-joseph-an4sY5s66D12",
+      "https://www.arsenal.com/news/bench-cam-mikel-reacts-to-big-win-over-bournemouth-aNGBp4J03JcI",
+      "https://www.arsenal.com/news/fixture-details-confirmed-for-palace-youth-cup-tie-ahIeU3d9iY3v",
+      "https://www.arsenal.com/news/foundation-coaching-for-life-khaled-ajTKO1p3tJC5",
+      "https://www.arsenal.com/news/gallery-40-training-shots-ahead-of-inter-trip-amA7F4Y7YLJ7",
+      "https://www.arsenal.com/news/january-wsl-fixture-details-confirmed-aLp1R3J85Gth",
+      "https://www.arsenal.com/ticket-information/ticket-information-london-city-lionesses-v-arsenal-women-aTYSg2f3rZSA",
+      "https://www.arsenal.com/news/every-word-of-melissas-pre-inter-milan-press-conference-axzQo1G9UwFF",
+      "https://www.arsenal.com/news/melissa-working-in-the-uwcl-is-a-special-experience-ahtMF5m76AEK",
+      "https://www.arsenal.com/news/how-to-watch-arsenal-v-manchester-united-live-on-tv-aDWpa2F7xhkR",
+      "https://www.arsenal.com/news/preview-inter-milan-v-arsenal-women-aR7r26j0V1PR",
+      "https://www.arsenal.com/news/georgia-focusing-forward-ahead-of-inter-tie-aLtnV1m3yqiV",
+      "https://www.arsenal.com/news/all-of-jurrien-timbers-goal-contributions-so-far-aNlWL0e2lCyL",
+      "https://www.arsenal.com/news/jurrien-timber-signs-new-long-term-contract-ahgrm2Z5nQva",
+      "https://www.arsenal.com/news/dutch-masters-best-snaps-as-timber-signs-new-deal-aKkFf3O9qWqo",
+      "https://www.arsenal.com/news/watch-timbers-contract-extension-reveal-video-now-aGt298M7FMWi",
+      "https://www.arsenal.com/news/jurrien-timber-all-action-aNiVI0x37JaF",
+      "https://www.arsenal.com/long-read/jurrien-timber-were-not-at-our-top-yet-aQG6D0G7dXBF",
+      "https://www.arsenal.com/news/five-talking-points-from-timbers-national-gallery-chat-agueu3x1hgLp",
+      "https://www.arsenal.com/news/the-best-training-snaps-ahead-of-manchester-united-aP5xR1U9mH3s",
+      "https://www.arsenal.com/news/behind-the-scenes-from-timbers-contract-day-aKanM6B2tOdT"
     ],
     "sources": [
-      "https://www.arsenal.com/news/all/1"
+      "https://www.arsenal.com/news/all/1",
+      "https://www.arsenal.com/news/all/1 (club data)"
     ]
   },
-  "posts": [],
+  "posts": [
+    {
+      "at": "2026-12-16T17:15:47Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/00123f7d9b5897d94c20bfdcfd1d7e99a6b271ab/preview-women-women-2026-12-16-preview-1797441333.jpg",
+      "key": "women-2026-12-16-preview",
+      "label": "Women: Internazionale vs Arsenal (UEFA Women's Champions League)",
+      "media_id": "18032704358863078",
+      "state": "posted",
+      "type": "preview-women",
+      "variant": "A"
+    }
+  ],
   "timing_counts": {},
-  "variant_counts": {}
+  "variant_counts": {
+    "preview-women": {
+      "A": 1,
+      "B": 0
+    }
+  }
 }

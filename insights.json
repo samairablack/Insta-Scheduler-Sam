@@ -1,3 +1,17 @@
 {
- "stories": {}
+ "stories": {
+  "18032704358863078": {
+   "competition": "UEFA Women's Champions League",
+   "label": "Women: Internazionale vs Arsenal (UEFA Women's Champions League)",
+   "match_id": "women-2026-12-16",
+   "posted_at": "2026-12-16T17:15:47Z",
+   "preview_hours": 3.0,
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "women",
+   "type": "preview-women",
+   "variant": "A"
+  }
+ }
 }
