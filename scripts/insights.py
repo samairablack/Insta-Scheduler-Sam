@@ -59,6 +59,8 @@ TYPE_NAMES = {
     "bigwin": "Milestone: big win", "cleansheet": "Milestone: clean sheet", "table": "League table",
     "scheduled": "Scheduled story",
 }
+TYPE_NAMES.update({f"{k}-women": f"Women: {v}" for k, v in list(TYPE_NAMES.items())
+                   if k not in ("headline", "scheduled")})
 
 
 def log(msg: str) -> None:

@@ -1,5 +1,5 @@
 {
-  "name": "Milestone: comeback win",
+  "name": "Women: Milestone: big win",
   "enabled": false,
   "boxes": [
     {
@@ -33,7 +33,7 @@
       "upper": false
     },
     {
-      "text": "{home_short} {home_score}\u2013{away_score} {away_short}",
+      "text": "{home_short} {home_score}–{away_score} {away_short}",
       "x": 90,
       "y": 780,
       "w": 900,
@@ -63,7 +63,7 @@
       "upper": false
     },
     {
-      "text": "{competition}  \u00b7  {date}",
+      "text": "{competition}  ·  {date}",
       "x": 90,
       "y": 1010,
       "w": 900,
@@ -78,5 +78,5 @@
       "upper": false
     }
   ],
-  "background": "templates/comeback.jpg"
+  "background": "templates/bigwin-women.jpg"
 }

@@ -93,7 +93,7 @@
       "upper": true
     },
     {
-      "text": "{kickoff_time} {tz}  \u00b7  {kickoff_uk} UK",
+      "text": "{kickoff_times}",
       "x": 90,
       "y": 1415,
       "w": 900,

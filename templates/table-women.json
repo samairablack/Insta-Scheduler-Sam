@@ -1,5 +1,5 @@
 {
-  "name": "League table",
+  "name": "Women: League table",
   "enabled": false,
   "boxes": [
     {
@@ -588,7 +588,7 @@
       "upper": false
     },
     {
-      "text": "Arsenal {arsenal_position}  \u00b7  {arsenal_points} pts",
+      "text": "Arsenal {arsenal_position}  ·  {arsenal_points} pts",
       "x": 90,
       "y": 1490,
       "w": 900,
@@ -603,5 +603,5 @@
       "upper": true
     }
   ],
-  "background": "templates/table.jpg"
+  "background": "templates/table-women.jpg"
 }

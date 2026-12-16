@@ -39,6 +39,9 @@ jobs:
           TIMEZONE: ${{ vars.TIMEZONE }}
           PREVIEW_HOURS: ${{ vars.PREVIEW_HOURS }}
           MAX_NEWS_PER_RUN: ${{ vars.MAX_NEWS_PER_RUN }}
+          CLUB_MEN_TEAM_ID: ${{ vars.CLUB_MEN_TEAM_ID }}
+          CLUB_WOMEN_TEAM_ID: ${{ vars.CLUB_WOMEN_TEAM_ID }}
+          CLUB_APP_VERSION: ${{ vars.CLUB_APP_VERSION }}
         run: python scripts/auto_stories.py
 
       - name: Publish scheduled stories

@@ -6,7 +6,9 @@ on:
       type:
         description: "Which template to test"
         type: choice
-        options: [fulltime, halftime, preview, headline, comeback, streak, bigwin, cleansheet, table]
+        options: [fulltime, halftime, preview, headline, comeback, streak, bigwin, cleansheet, table,
+                  fulltime-women, halftime-women, preview-women, comeback-women, streak-women,
+                  bigwin-women, cleansheet-women, table-women]
         default: fulltime
       post:
         description: "Actually post it to Instagram? (unticked = only make the image and print its link)"
@@ -36,4 +38,7 @@ jobs:
           NEWS_FEEDS: ${{ vars.NEWS_FEEDS }}
           NEWS_KEYWORD: ${{ vars.NEWS_KEYWORD }}
           TIMEZONE: ${{ vars.TIMEZONE }}
+          CLUB_MEN_TEAM_ID: ${{ vars.CLUB_MEN_TEAM_ID }}
+          CLUB_WOMEN_TEAM_ID: ${{ vars.CLUB_WOMEN_TEAM_ID }}
+          CLUB_APP_VERSION: ${{ vars.CLUB_APP_VERSION }}
         run: python scripts/auto_stories.py --test "${{ inputs.type }}" ${{ inputs.post && '--post' || '' }}

@@ -24,6 +24,7 @@ for free, even when your computer is off.
   the half-time score, the full-time result, and every new Arsenal headline. See
   [Auto stories](#auto-stories-arsenal). It also tells the match story: a milestone
   (comeback, winning or unbeaten run, big win, clean sheet) and the updated league table.
+  The men's and women's teams each have their own set of templates.
 * **Insights & experiments** (`scripts/insights.py`): saves every story's numbers before
   Instagram deletes them, runs A/B tests on designs and preview timing, and writes a
   weekly summary with Claude. Recommendations appear in the dashboard with an **Apply**
@@ -176,13 +177,17 @@ paste a fresh token into `IG_ACCESS_TOKEN` (step 3).
 **You're done.** Drop a test image into the dashboard, schedule it a few minutes from now,
 press **Check now**, and watch it appear on your story.
 
-### 8. (For auto stories) Get a free football data key
+### 8. (Recommended for men's league matches) Get a free football data key
+
+Match stories work without this key: arsenal.com supplies every men's and women's match.
+The key adds football-data.org as the main source for men's Premier League and Champions
+League matches, and for their league tables (the men's table story needs it).
 
 1. Register at [football-data.org](https://www.football-data.org/client/register). It's
    free, and your API key arrives by email.
 2. Add it as a repository secret named **`FOOTBALL_DATA_TOKEN`** (as in step 4).
-3. Run **Actions → Check setup** again. The second step should show Arsenal's next match
-   and the latest headline.
+3. Run **Actions → Check setup** again. The second step should show Arsenal's next
+   matches (men's and women's), the women's league position and the latest headline.
 
 Your auto-story templates start **turned off**. Read the next section, then turn them on
 from the dashboard.
@@ -204,7 +209,10 @@ works and the weekly summary is written from the statistics alone.
 
 ## Auto stories (Arsenal)
 
-The **Auto stories** panel on the dashboard has nine templates:
+The **Auto stories** panel on the dashboard has three tabs: **Men's matches**,
+**Women's matches** and **News**. The men's and women's tabs have the same eight templates
+each, so the two teams can have different designs; the women's files end in `-women`
+(e.g. `templates/fulltime-women.json`). Each tab shows how many of its templates are on.
 
 | Template | Posts | Notes |
 |---|---|---|
@@ -213,10 +221,10 @@ The **Auto stories** panel on the dashboard has nine templates:
 | Full-time result | Once the match is officially finished | Usually 5–20 minutes after the final whistle |
 | News headline | For every new Arsenal article | At most 3 per check; articles older than 6 hours are skipped |
 | Milestone: comeback | After a win from behind at half-time | |
-| Milestone: run | At 3, 5, 7 or 10 wins in a row (then every 5), or every 5 matches unbeaten | Counts Premier League and Champions League matches only (the free data) |
+| Milestone: run | At 3, 5, 7 or 10 wins in a row (then every 5), or every 5 matches unbeaten | Counts every competition |
 | Milestone: big win | After a win by 3 or more goals | |
 | Milestone: clean sheet | When Arsenal don't concede | |
-| League table | After Premier League and Champions League league-phase matches | Shows 5 rows around Arsenal |
+| League table | Men: after Premier League and Champions League league-phase matches (needs the football-data.org key). Women: after Women's Super League matches | Shows 5 rows around Arsenal |
 
 **The match story, in order:** the full-time result first. About 5 minutes later comes
 **one** milestone, the most notable one that applies, in the order listed above. Then the
@@ -226,10 +234,30 @@ the old positions. If the table isn't updated within 12 hours, it's skipped.
 Each story posts **once**, automatically, with no approval step. It's retried up to 3
 times if Instagram rejects it, and GitHub emails you if it still fails.
 
-**What's covered:** the free football-data.org plan covers Arsenal men's **Premier League
-and Champions League** matches. FA Cup, League Cup and women's team matches aren't in the
-free data, so they get no stories. Free scores are slightly delayed, which is why there's no
-"goal alert" story.
+**Where the match data comes from:**
+
+| Matches | Source |
+|---|---|
+| Men's Premier League and Champions League | football-data.org (free key, step 8) |
+| Men's FA Cup, League Cup and anything else | arsenal.com |
+| All women's matches (WSL, Champions League, cups) | arsenal.com |
+| Women's league table | arsenal.com |
+
+arsenal.com also takes over the men's league matches when football-data.org is down or
+has no key. Each match is tracked once per team per day, so a story never posts twice
+even if the source changes mid-match.
+
+arsenal.com's match data isn't an official public service: it's what the website itself
+uses, and the club could change it without warning. If it stops working, the bot logs
+the reason, skips the stories that need it, and men's league stories carry on from
+football-data.org. **Check setup** shows whether it's reachable. As you're affiliated with
+the club, it's worth asking Arsenal's digital team for approved access.
+
+Two details about arsenal.com matches. A match with no kick-off time yet ("TBC") gets no
+preview until the time is announced. And half-time is detected from the match period
+when the data includes it; otherwise the story posts when the first-half score appears,
+between 45 and 70 minutes after kick-off. Scores from both sources can be slightly
+delayed, which is why there's no "goal alert" story.
 
 **News:** headlines come from the sources in the repository **variable** `NEWS_FEEDS`.
 It defaults to The Athletic's Arsenal feed. A source can be an **RSS feed** or an
@@ -254,7 +282,7 @@ provide a feed.
 1. Design a **1080 × 1920** background in Canva, Photoshop or similar. Leave empty space
    wherever live text should go, such as the score, team names or headline. Logos,
    stripes, your handle and fixed words can be part of the image. Export as JPG or PNG.
-2. In the dashboard, open **Edit template** on one of the four cards, then click **Change
+2. In the dashboard, open **Edit template** on one of the cards, then click **Change
    background** and pick your image.
 3. Drag the text boxes into place and resize them with the blue corner. For each box, set
    the text, font, weight, maximum size, colour and alignment. Text automatically shrinks
@@ -289,7 +317,10 @@ background if your account is allowed to use them. Headlines are used as short t
 | `{home_away}` | HOME / AWAY (for Arsenal) | match |
 | `{competition}` `{matchday}` | Premier League, Matchday 17 | match |
 | `{date}` `{date_long}` | Sat 20 Dec, Saturday 20 December | all |
-| `{kickoff_time}` `{tz}` `{kickoff_uk}` | 10:30 AM, EST, 3:30 PM (UK time) | match |
+| `{kickoff_times}` | 3:30 PM UTC · 10:30 AM EST (EDT in summer) | match |
+| `{kickoff_utc}` `{kickoff_est}` | 3:30 PM UTC, 10:30 AM EST | match |
+| `{kickoff_time}` `{tz}` `{kickoff_uk}` | 10:30 AM, EST, 3:30 PM (your `TIMEZONE`, and UK time) | match |
+| `{team}` | Arsenal / Arsenal Women | match |
 | `{venue}` | Emirates Stadium (when the data includes it) | match |
 | `{home_score}` `{away_score}` `{score}` | 2, 1, 2–1 | half/full-time |
 | `{arsenal_score}` `{opponent_score}` | 2, 1 | half/full-time |
@@ -317,6 +348,9 @@ free under the SIL Open Font License; the licences are in `fonts/`.
 | `NEWS_KEYWORD` | (none) | Only use articles containing this word |
 | `MAX_NEWS_PER_RUN` | `3` | Most headline stories per 5-minute check |
 | `TEAM_ID` | `57` | football-data.org team (57 = Arsenal) |
+| `CLUB_MEN_TEAM_ID` | `4dsgumo7d4zupm2ugsvm4zm4d` | arsenal.com id of the men's team |
+| `CLUB_WOMEN_TEAM_ID` | `5rurqie3qt1qav9ir5mkqinn` | arsenal.com id of the women's team |
+| `CLUB_APP_VERSION` | `2.10.1` | Website version sent to arsenal.com. Only change it if arsenal.com requests start failing after a site update. |
 
 ---
 
@@ -430,7 +464,8 @@ promo2,2027-01-10 18:30,media/promo2.mp4,uses the TIMEZONE variable
 | Insights page stays empty | Your Instagram token needs the `instagram_business_manage_insights` permission: generate a new token (step 3) and update `IG_ACCESS_TOKEN`. Numbers appear about an hour after a story posts. |
 | "Too few viewers" on stories | Instagram hides numbers for stories with very few viewers. Nothing to fix; they're skipped in averages. |
 | Weekly summary says "statistics" instead of Claude | `ANTHROPIC_API_KEY` is missing or the API call failed. Check the *Weekly insights* run log. |
-| No match stories | Check the `FOOTBALL_DATA_TOKEN` secret, that the template is turned on, and that the match is a men's Premier League or Champions League game. *Check setup* shows the next match it can see. |
+| No match stories | Check that the template is turned on, in the right tab (men's or women's). *Check setup* shows the next matches the bot can see from each source. |
+| `arsenal.com match data` errors | arsenal.com may have changed its site. Women's and cup stories pause until it's fixed; men's league stories continue if `FOOTBALL_DATA_TOKEN` is set. |
 | Auto story image looks wrong | Open the template in the editor. The preview uses the same layout as the bot. Or run *Test an auto story* without posting. |
 | *Missed* | The job couldn't post within `LATE_LIMIT_HOURS` of the scheduled time. Reschedule by adding it again. |
 | Nothing happens at all | Actions tab: make sure workflows are enabled. GitHub pauses scheduled jobs in repos with no activity for 60 days; posting and uploading count as activity, and you can re-enable the job from the Actions tab. |
@@ -448,8 +483,9 @@ promo2,2027-01-10 18:30,media/promo2.mp4,uses the TIMEZONE variable
 | `scripts/refresh_token.py` | Renews the Instagram token |
 | `scripts/auto_stories.py` | Auto stories: watches matches and news, posts template stories |
 | `scripts/webpage_news.py` | Reads news from ordinary web pages such as arsenal.com |
+| `scripts/arsenal_api.py` | Reads fixtures, live scores and the women's table from arsenal.com |
 | `scripts/render.py` | Draws templates (same layout rules as the dashboard preview) |
-| `templates/` | The four auto-story templates (JSON + background image) |
+| `templates/` | The auto-story templates (JSON + background image); women's ones end in `-women` |
 | `fonts/` | Fonts for templates, with their licences |
 | `auto_state.json` | What the auto-story bot has posted (written by the bot) |
 | `scripts/insights.py` | Collects story numbers, runs the statistics, writes the weekly summary |

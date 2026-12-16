@@ -1,5 +1,5 @@
 {
-  "name": "Half-time score",
+  "name": "Women: Half-time score",
   "enabled": false,
   "boxes": [
     {
@@ -48,7 +48,7 @@
       "upper": true
     },
     {
-      "text": "{home_score} \u2013 {away_score}",
+      "text": "{home_score} – {away_score}",
       "x": 90,
       "y": 870,
       "w": 900,
@@ -78,5 +78,5 @@
       "upper": true
     }
   ],
-  "background": "templates/halftime.jpg"
+  "background": "templates/halftime-women.jpg"
 }

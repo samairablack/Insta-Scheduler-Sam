@@ -163,6 +163,13 @@
   .chip { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; border: 1px solid var(--line); background: var(--bg);
     border-radius: 6px; padding: 3px 7px; cursor: pointer; white-space: nowrap; }
   .chip:hover { border-color: var(--accent); }
+  .seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--bg); margin: 2px 0 12px; flex-wrap: wrap; }
+  .seg-btn { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600;
+    padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  .seg-btn:hover { color: var(--ink); }
+  .seg-btn[aria-selected="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .seg-btn .n { font-weight: 500; color: var(--muted); margin-left: 4px; }
   .fields input { font-size: 12px; padding: 4px 8px; }
   @media (max-width: 800px) {
     .ed-body { flex-direction: column; }
@@ -236,8 +243,14 @@
   <!-- Auto stories -->
   <section class="panel" id="autoPanel">
     <h2>Auto stories: Arsenal</h2>
-    <p class="hint">Your templates, filled with live data and posted automatically. Matches: men's Premier League and
-      Champions League (free data). Turn a template on when you're happy with it.</p>
+    <p class="hint">Your templates, filled with live data and posted automatically. Men's Premier League and
+      Champions League come from football-data.org; men's cups and every women's match come from arsenal.com.
+      Turn a template on when you're happy with it.</p>
+    <div class="seg" id="autoTabs" role="tablist" aria-label="Which stories">
+      <button class="seg-btn" role="tab" data-tab="men">Men's matches</button>
+      <button class="seg-btn" role="tab" data-tab="women">Women's matches</button>
+      <button class="seg-btn" role="tab" data-tab="news">News</button>
+    </div>
     <div class="cards" id="autoCards"></div>
     <details id="autoHistoryBox" style="margin-top:14px">
       <summary>Recent auto stories <span id="autoCount"></span></summary>
@@ -372,7 +385,10 @@
     drafts: [], previews: new Map(), busy: false, connected: false,
     templates: {}, auto: {}, autoKey: "", insights: {}, appSettings: {}, tplCache: new Map(),
   };
-  const AUTO_TYPES = ["preview", "halftime", "fulltime", "headline", "comeback", "streak", "bigwin", "cleansheet", "table"];
+  const MEN_TYPES = ["preview", "halftime", "fulltime", "comeback", "streak", "bigwin", "cleansheet", "table"];
+  const WOMEN_TYPES = MEN_TYPES.map(t => `${t}-women`);
+  const AUTO_TYPES = [...MEN_TYPES, "headline", ...WOMEN_TYPES];
+  const AUTO_TABS = { men: MEN_TYPES, women: WOMEN_TYPES, news: ["headline"] };
 
   // ---------------- settings ----------------
   function loadSettings() {
@@ -830,12 +846,15 @@
     cleansheet: { name: "Milestone: clean sheet", when: "When Arsenal don't concede" },
     table: { name: "League table", when: "After league matches (PL, UCL league phase)" },
   };
+  for (const t of MEN_TYPES) TYPE_INFO[`${t}-women`] = { name: `Women: ${TYPE_INFO[t].name}`,
+    when: t === "table" ? "After Women's Super League matches" : TYPE_INFO[t].when };
   const baseType = k => k.replace(/-b$/, "");
   const MATCH_SAMPLE = {
     competition: "Premier League", matchday: "Matchday 17", home_team: "Arsenal FC", away_team: "Chelsea FC",
     home_short: "Arsenal", away_short: "Chelsea", home_tla: "ARS", away_tla: "CHE", opponent: "Chelsea",
     opponent_full: "Chelsea FC", home_away: "HOME", date: "Sat 20 Dec", date_long: "Saturday 20 December",
     kickoff_time: "10:30 AM", tz: "EST", kickoff_uk: "3:30 PM", venue: "Emirates Stadium",
+    kickoff_utc: "3:30 PM UTC", kickoff_est: "10:30 AM EST", kickoff_times: "3:30 PM UTC · 10:30 AM EST", team: "Arsenal",
   };
   const SAMPLE = {
     preview: { ...MATCH_SAMPLE },
@@ -857,6 +876,18 @@
    ["4", "Chelsea", "17", "+9", "31", ""], ["5", "Aston Villa", "17", "+6", "29", ""]].forEach((r, i) =>
     ["pos", "team", "played", "gd", "pts", "us"].forEach((f, j) => { SAMPLE.table[`row${i + 1}_${f}`] = r[j]; }));
   Object.assign(SAMPLE.table, { row1_won: "13", row1_draw: "1", row1_lost: "3" });
+  // women's samples: same fields, women's league names
+  const W = { competition: "Women's Super League", matchday: "", home_team: "Arsenal", away_team: "Chelsea",
+    opponent_full: "Chelsea", team: "Arsenal Women", venue: "Emirates Stadium", date: "Sun 11 Jan", date_long: "Sunday 11 January",
+    kickoff_time: "7:00 AM", kickoff_uk: "12:00 PM", kickoff_utc: "12:00 PM UTC", kickoff_est: "7:00 AM EST",
+    kickoff_times: "12:00 PM UTC · 7:00 AM EST" };
+  for (const t of MEN_TYPES) SAMPLE[`${t}-women`] = { ...SAMPLE[t], ...W,
+    ...(SAMPLE[t].home_away === "AWAY" ? { home_team: "Chelsea", away_team: "Arsenal" } : {}) };
+  Object.assign(SAMPLE["table-women"], { table_title: "WOMEN'S SUPER LEAGUE TABLE", arsenal_position: "4th", arsenal_points: "23" });
+  [["2", "Man City", "12", "+14", "26", ""], ["3", "London City", "12", "+13", "23", ""], ["4", "Arsenal", "12", "+10", "23", "1"],
+   ["5", "Man Utd", "12", "+2", "22", ""], ["6", "Spurs", "12", "+3", "18", ""]].forEach((r, i) =>
+    ["pos", "team", "played", "gd", "pts", "us"].forEach((f, j) => { SAMPLE["table-women"][`row${i + 1}_${f}`] = r[j]; }));
+  Object.assign(SAMPLE["table-women"], { row1_won: "8", row1_draw: "2", row1_lost: "2" });
   // [file, variable weight?] — must match FONTS in scripts/render.py
   const FONTS = { "Anton": ["Anton-Regular.ttf", false], "Bebas Neue": ["BebasNeue-Regular.ttf", false],
     "Archivo Black": ["ArchivoBlack-Regular.ttf", false], "Oswald": ["Oswald-Variable.ttf", true],
@@ -962,13 +993,26 @@
   }
 
   // ---- Auto stories panel ----
+  function renderAutoTabs() {
+    const tab = state.autoTab || "men";
+    for (const b of document.querySelectorAll("#autoTabs .seg-btn")) {
+      const types = AUTO_TABS[b.dataset.tab];
+      const on = types.filter(t => state.templates[t] && state.templates[t].enabled).length;
+      b.setAttribute("aria-selected", String(b.dataset.tab === tab));
+      let n = b.querySelector(".n");
+      if (!n) { n = h("span", { class: "n" }); b.append(n); }
+      n.textContent = on ? `· ${on} on` : "";
+    }
+  }
   function renderAuto() {
-    const key = JSON.stringify(AUTO_TYPES.map(t => [state.templates[t], state.templates[`${t}-b`]]));
+    const tab = state.autoTab || "men";
+    renderAutoTabs();
+    const key = tab + JSON.stringify(AUTO_TABS[tab].map(t => [state.templates[t], state.templates[`${t}-b`]]));
     const cards = $("#autoCards");
     if (key !== state.autoKey) {
       state.autoKey = key;
       cards.replaceChildren();
-      for (const type of AUTO_TYPES) {
+      for (const type of AUTO_TABS[tab]) {
         const tpl = state.templates[type];
         const info = TYPE_INFO[type];
         if (!tpl) {
@@ -1468,6 +1512,13 @@
     if (!start) return toast("Pick the first story's time", "error");
     state.drafts.forEach((d, i) => d.when = new Date(start.getTime() + i * intervalMs()));
     renderDrafts();
+  });
+  try { state.autoTab = localStorage.getItem("autoTab") || "men"; } catch (e) { state.autoTab = "men"; }
+  if (!AUTO_TABS[state.autoTab]) state.autoTab = "men";
+  for (const b of document.querySelectorAll("#autoTabs .seg-btn")) b.addEventListener("click", () => {
+    state.autoTab = b.dataset.tab;
+    try { localStorage.setItem("autoTab", state.autoTab); } catch (e) { /* private mode: not remembered */ }
+    renderAuto();
   });
   $("#btnSchedule").addEventListener("click", scheduleDrafts);
   $("#btnRefresh").addEventListener("click", () => refresh());

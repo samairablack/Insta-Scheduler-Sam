@@ -30,4 +30,7 @@ jobs:
           NEWS_FEEDS: ${{ vars.NEWS_FEEDS }}
           NEWS_KEYWORD: ${{ vars.NEWS_KEYWORD }}
           TIMEZONE: ${{ vars.TIMEZONE }}
+          CLUB_MEN_TEAM_ID: ${{ vars.CLUB_MEN_TEAM_ID }}
+          CLUB_WOMEN_TEAM_ID: ${{ vars.CLUB_WOMEN_TEAM_ID }}
+          CLUB_APP_VERSION: ${{ vars.CLUB_APP_VERSION }}
         run: python scripts/auto_stories.py --check

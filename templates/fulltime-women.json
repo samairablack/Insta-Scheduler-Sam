@@ -1,5 +1,5 @@
 {
-  "name": "Full-time result",
+  "name": "Women: Full-time result",
   "enabled": false,
   "boxes": [
     {
@@ -48,7 +48,7 @@
       "upper": true
     },
     {
-      "text": "{home_score} \u2013 {away_score}",
+      "text": "{home_score} – {away_score}",
       "x": 90,
       "y": 870,
       "w": 900,
@@ -123,5 +123,5 @@
       "upper": false
     }
   ],
-  "background": "templates/fulltime.jpg"
+  "background": "templates/fulltime-women.jpg"
 }
