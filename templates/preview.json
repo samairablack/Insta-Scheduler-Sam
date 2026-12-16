@@ -3,30 +3,15 @@
   "enabled": false,
   "boxes": [
     {
-      "text": "MATCHDAY",
-      "x": 90,
-      "y": 250,
-      "w": 900,
-      "h": 200,
-      "font": "Anton",
-      "weight": 400,
-      "size": 170,
-      "color": "#FFFFFF",
-      "align": "center",
-      "valign": "middle",
-      "wrap": false,
-      "upper": false
-    },
-    {
       "text": "{competition}",
-      "x": 90,
-      "y": 470,
+      "x": 80,
+      "y": 554,
       "w": 900,
       "h": 80,
       "font": "Oswald",
       "weight": 600,
       "size": 54,
-      "color": "#FFD3D3",
+      "color": "#000000",
       "align": "center",
       "valign": "middle",
       "wrap": false,
@@ -34,8 +19,8 @@
     },
     {
       "text": "{home_short}",
-      "x": 90,
-      "y": 740,
+      "x": 92,
+      "y": 764,
       "w": 900,
       "h": 160,
       "font": "Anton",
@@ -48,24 +33,9 @@
       "upper": true
     },
     {
-      "text": "VS",
-      "x": 90,
-      "y": 905,
-      "w": 900,
-      "h": 110,
-      "font": "Bebas Neue",
-      "weight": 400,
-      "size": 96,
-      "color": "#FFB4B4",
-      "align": "center",
-      "valign": "middle",
-      "wrap": false,
-      "upper": false
-    },
-    {
       "text": "{away_short}",
-      "x": 90,
-      "y": 1020,
+      "x": 85,
+      "y": 1111,
       "w": 900,
       "h": 160,
       "font": "Anton",
@@ -79,8 +49,8 @@
     },
     {
       "text": "{date}",
-      "x": 90,
-      "y": 1320,
+      "x": 85,
+      "y": 1414,
       "w": 900,
       "h": 90,
       "font": "Oswald",
@@ -94,8 +64,8 @@
     },
     {
       "text": "{kickoff_times}",
-      "x": 90,
-      "y": 1415,
+      "x": 89,
+      "y": 1523,
       "w": 900,
       "h": 80,
       "font": "Oswald",
@@ -109,19 +79,20 @@
     },
     {
       "text": "{venue}",
-      "x": 90,
-      "y": 1510,
+      "x": 92,
+      "y": 1620,
       "w": 900,
       "h": 70,
       "font": "Inter",
       "weight": 500,
       "size": 40,
-      "color": "#FFD3D3",
+      "color": "#000000",
       "align": "center",
       "valign": "middle",
       "wrap": false,
       "upper": false
     }
   ],
-  "background": "templates/preview.jpg"
+  "background": "templates/preview-1797427460697.jpg",
+  "updated": "2026-12-16T13:24:22.824Z"
 }
