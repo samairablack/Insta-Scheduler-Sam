@@ -1,6 +1,6 @@
 {
   "name": "League table",
-  "enabled": false,
+  "enabled": true,
   "boxes": [
     {
       "text": "THE TABLE",
@@ -588,7 +588,7 @@
       "upper": false
     },
     {
-      "text": "Arsenal {arsenal_position}  \u00b7  {arsenal_points} pts",
+      "text": "Arsenal {arsenal_position}  ·  {arsenal_points} pts",
       "x": 90,
       "y": 1490,
       "w": 900,
