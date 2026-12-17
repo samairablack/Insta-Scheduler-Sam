@@ -1,6 +1,6 @@
 {
   "name": "Women: Goal",
-  "enabled": false,
+  "enabled": true,
   "background": "templates/goal-women.jpg",
   "boxes": [
     {
