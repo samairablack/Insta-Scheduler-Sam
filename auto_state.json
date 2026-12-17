@@ -25,7 +25,29 @@
   },
   "news": {
     "initialized": true,
-    "pending": {},
+    "pending": {
+      "https://www.arsenal.com/news/everything-you-need-to-know-before-uwcl-play-off-draw-aFf4N1F9wch1": {
+        "attempts": 1,
+        "error": "Instagram API error, HTTP 400: API access blocked. (code 200)",
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/e992b444e4fb73cb7ab149d403c2f910aa7047b2/headline-https-www-arsenal-com-news-everything-you-need-to-know-befor-1797518176.jpg",
+        "state": "retrying",
+        "variant": "A"
+      },
+      "https://www.arsenal.com/news/how-to-watch-charlton-athletic-v-arsenal-women-live-on-tv-aOJIV1h5dyll": {
+        "attempts": 1,
+        "error": "Instagram API error, HTTP 400: API access blocked. (code 200)",
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/dcd12410bf6e7effe4d8e5491ed626d64dfeb34e/headline-https-www-arsenal-com-news-how-to-watch-charlton-athletic-v--1797518165.jpg",
+        "state": "retrying",
+        "variant": "A"
+      },
+      "https://www.arsenal.com/news/match-of-the-week-henry-downs-red-devils-aD1Q78Z4vfJH": {
+        "attempts": 1,
+        "error": "Instagram API error, HTTP 400: API access blocked. (code 200)",
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/8de2256ad88a08d6249fce2f07a770736e9757a1/headline-https-www-arsenal-com-news-match-of-the-week-henry-downs-red-1797518171.jpg",
+        "state": "retrying",
+        "variant": "A"
+      }
+    },
     "seen": [
       "https://www.nytimes.com/athletic/7730454/2026/10/27/arsenal-drone-fleetwood-league-cup-game-stopped/",
       "https://www.nytimes.com/athletic/7730617/2026/10/27/arsenal-shock-defeat-fleetwood-league-cup/",
@@ -262,7 +284,9 @@
       "https://www.arsenal.com/news/gallery-29-snaps-from-our-thumping-win-over-inter-akeeQ8r1BLrb",
       "https://www.arsenal.com/news/melissa-supporters-were-absolutely-brilliant-a1OM04E1sFrJ",
       "https://www.arsenal.com/news/highlights-inter-milan-1-6-arsenal-women-aXcOo3w1pzVj",
-      "https://www.arsenal.com/news/stream-u21s-against-manchester-city-on-friday-night-aW0K27y3dzXH"
+      "https://www.arsenal.com/news/stream-u21s-against-manchester-city-on-friday-night-aW0K27y3dzXH",
+      "https://www.arsenal.com/ticket-information/ticket-information-bradford-city-v-arsenal-a34x30R74EMh",
+      "https://www.arsenal.com/news/disabled-supporters-ticket-info-bradford-city-a-aSERo7B5pBNO"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
