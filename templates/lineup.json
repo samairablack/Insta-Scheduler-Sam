@@ -1,6 +1,6 @@
 {
   "name": "Team line-up",
-  "enabled": false,
+  "enabled": true,
   "background": "templates/lineup.jpg",
   "boxes": [
     {
