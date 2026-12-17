@@ -3,7 +3,12 @@
   "17980625592177374": {
    "label": "Russo: “One of the best assists ever from Frida!”",
    "posted_at": "2026-12-17T01:25:02Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-17T07:33:17Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -14,7 +19,12 @@
    "label": "Women: Internazionale 1–6 Arsenal (UEFA Women's Champions League)",
    "match_id": "women-2026-12-16",
    "posted_at": "2026-12-17T01:24:36Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-17T07:33:17Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "team": "women",
@@ -46,7 +56,12 @@
   "18043435163895671": {
    "label": "Gallery: 29 snaps from our thumping win over Inter",
    "posted_at": "2026-12-17T01:25:14Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-17T07:33:17Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -55,6 +70,20 @@
   "18122431924803305": {
    "label": "Report: Inter Milan 1-6 Arsenal Women",
    "posted_at": "2026-12-17T01:24:50Z",
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-17T07:33:17Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    }
+   },
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
+  "18131484269296660": {
+   "label": "Stream U21s against Manchester City on Friday night",
+   "posted_at": "2026-12-17T07:33:17Z",
    "snapshots": {},
    "source": "auto",
    "status": "collecting",
@@ -67,6 +96,10 @@
    "snapshots": {
     "1h": {
      "at": "2026-12-17T01:25:14Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
+    "6h": {
+     "at": "2026-12-17T07:33:17Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },
