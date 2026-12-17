@@ -1,6 +1,6 @@
 {
   "name": "Goal",
-  "enabled": false,
+  "enabled": true,
   "background": "templates/goal.jpg",
   "boxes": [
     {
