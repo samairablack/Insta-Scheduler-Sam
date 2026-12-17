@@ -1,7 +1,15 @@
 {
   "matches": {
     "women-2026-12-16": {
-      "fulltime": {},
+      "finished_seen_at": "2026-12-17T01:24:21Z",
+      "fulltime": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/b3ef17b725c1907866035a89222f06348c59371a/fulltime-women-women-2026-12-16-fulltime-1797470663.jpg",
+        "media_id": "18020437250968442",
+        "posted_at": "2026-12-17T01:24:36Z",
+        "state": "posted",
+        "variant": "A"
+      },
       "halftime": {},
       "kickoff": "2026-12-16T20:00:00Z",
       "preview": {
@@ -248,7 +256,10 @@
       "https://www.arsenal.com/news/five-talking-points-from-timbers-national-gallery-chat-agueu3x1hgLp",
       "https://www.arsenal.com/news/the-best-training-snaps-ahead-of-manchester-united-aP5xR1U9mH3s",
       "https://www.arsenal.com/news/behind-the-scenes-from-timbers-contract-day-aKanM6B2tOdT",
-      "https://www.arsenal.com/news/team-news-maanum-makes-200th-appearance-asKOv8U7WWAf"
+      "https://www.arsenal.com/news/team-news-maanum-makes-200th-appearance-asKOv8U7WWAf",
+      "https://www.arsenal.com/news/report-inter-milan-1-6-arsenal-women-aYUFh6J3MFyC",
+      "https://www.arsenal.com/news/russo-one-of-the-best-assists-ever-from-frida-a5kMh3E5eQdd",
+      "https://www.arsenal.com/news/gallery-29-snaps-from-our-thumping-win-over-inter-akeeQ8r1BLrb"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -275,12 +286,56 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-17T01:24:36Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/b3ef17b725c1907866035a89222f06348c59371a/fulltime-women-women-2026-12-16-fulltime-1797470663.jpg",
+      "key": "women-2026-12-16-fulltime",
+      "label": "Women: Internazionale 1–6 Arsenal (UEFA Women's Champions League)",
+      "media_id": "18020437250968442",
+      "state": "posted",
+      "type": "fulltime-women",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-17T01:24:50Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/ddfa6ec699dfac3c5d16cdcb71207750fde72041/headline-https-www-arsenal-com-news-report-inter-milan-1-6-arsenal-wo-1797470677.jpg",
+      "key": "https://www.arsenal.com/news/report-inter-milan-1-6-arsenal-women-aYUFh6J3MFyC",
+      "label": "Report: Inter Milan 1-6 Arsenal Women",
+      "media_id": "18122431924803305",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-17T01:25:02Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/64e248c13e222d8879b16dd483f208f7d2ab80d7/headline-https-www-arsenal-com-news-russo-one-of-the-best-assists-eve-1797470690.jpg",
+      "key": "https://www.arsenal.com/news/russo-one-of-the-best-assists-ever-from-frida-a5kMh3E5eQdd",
+      "label": "Russo: “One of the best assists ever from Frida!”",
+      "media_id": "17980625592177374",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-17T01:25:14Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/00dfe1bf60bfe402d655a44ca678aa714e6128a3/headline-https-www-arsenal-com-news-gallery-29-snaps-from-our-thumpin-1797470702.jpg",
+      "key": "https://www.arsenal.com/news/gallery-29-snaps-from-our-thumping-win-over-inter-akeeQ8r1BLrb",
+      "label": "Gallery: 29 snaps from our thumping win over Inter",
+      "media_id": "18043435163895671",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {},
   "variant_counts": {
-    "headline": {
+    "fulltime-women": {
       "A": 1,
+      "B": 0
+    },
+    "headline": {
+      "A": 4,
       "B": 0
     },
     "preview-women": {

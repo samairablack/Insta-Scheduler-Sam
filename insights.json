@@ -1,5 +1,26 @@
 {
  "stories": {
+  "17980625592177374": {
+   "label": "Russo: “One of the best assists ever from Frida!”",
+   "posted_at": "2026-12-17T01:25:02Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
+  "18020437250968442": {
+   "competition": "UEFA Women's Champions League",
+   "label": "Women: Internazionale 1–6 Arsenal (UEFA Women's Champions League)",
+   "match_id": "women-2026-12-16",
+   "posted_at": "2026-12-17T01:24:36Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "women",
+   "type": "fulltime-women",
+   "variant": "A"
+  },
   "18032704358863078": {
    "competition": "UEFA Women's Champions League",
    "label": "Women: Internazionale vs Arsenal (UEFA Women's Champions League)",
@@ -10,6 +31,10 @@
     "1h": {
      "at": "2026-12-16T20:05:55Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
+    "6h": {
+     "at": "2026-12-17T01:25:14Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },
    "source": "auto",
@@ -18,10 +43,33 @@
    "type": "preview-women",
    "variant": "A"
   },
+  "18043435163895671": {
+   "label": "Gallery: 29 snaps from our thumping win over Inter",
+   "posted_at": "2026-12-17T01:25:14Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
+  "18122431924803305": {
+   "label": "Report: Inter Milan 1-6 Arsenal Women",
+   "posted_at": "2026-12-17T01:24:50Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
   "18197704957402053": {
    "label": "Team news: Maanum makes 200th appearance",
    "posted_at": "2026-12-16T20:05:55Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-17T01:25:14Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
