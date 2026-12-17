@@ -4,14 +4,14 @@
   "boxes": [
     {
       "text": "{competition}",
-      "x": 80,
-      "y": 554,
+      "x": 87,
+      "y": 905,
       "w": 900,
       "h": 80,
       "font": "Oswald",
       "weight": 600,
       "size": 54,
-      "color": "#000000",
+      "color": "#FF2E2E",
       "align": "center",
       "valign": "middle",
       "wrap": false,
@@ -19,8 +19,8 @@
     },
     {
       "text": "{home_short}",
-      "x": 92,
-      "y": 764,
+      "x": 97,
+      "y": 1013,
       "w": 900,
       "h": 160,
       "font": "Anton",
@@ -34,8 +34,8 @@
     },
     {
       "text": "{away_short}",
-      "x": 85,
-      "y": 1111,
+      "x": 86,
+      "y": 1382,
       "w": 900,
       "h": 160,
       "font": "Anton",
@@ -49,8 +49,8 @@
     },
     {
       "text": "{date}",
-      "x": 85,
-      "y": 1414,
+      "x": 82,
+      "y": 1585,
       "w": 900,
       "h": 90,
       "font": "Oswald",
@@ -64,8 +64,8 @@
     },
     {
       "text": "{kickoff_times}",
-      "x": 89,
-      "y": 1523,
+      "x": 88,
+      "y": 1696,
       "w": 900,
       "h": 80,
       "font": "Oswald",
@@ -79,20 +79,20 @@
     },
     {
       "text": "{venue}",
-      "x": 92,
-      "y": 1620,
+      "x": 89,
+      "y": 1793,
       "w": 900,
       "h": 70,
       "font": "Inter",
       "weight": 500,
       "size": 40,
-      "color": "#000000",
+      "color": "#FF1F1F",
       "align": "center",
       "valign": "middle",
       "wrap": false,
       "upper": false
     }
   ],
-  "background": "templates/preview-1797427460697.jpg",
-  "updated": "2026-12-16T13:24:22.824Z"
+  "background": "templates/preview-1797507987073.jpg",
+  "updated": "2026-12-17T11:46:29.702Z"
 }
