@@ -127,14 +127,25 @@ def parse_listing(html: str, listing_url: str) -> list[dict]:
     return [{"id": url, "link": url, "title": tidy_title(text)} for url, text in found.items()]
 
 
+META_TAG = re.compile(r"<meta\b[^>]*>", re.I)
+META_ATTR = re.compile(r"""([a-z:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
+
+
 def _meta(html: str, *names: str) -> str | None:
-    for name in names:
-        # content="..." may contain the other kind of quote (e.g. an apostrophe), so match its own quote
-        for pat in (rf'<meta[^>]+(?:property|name|itemprop)=["\']{re.escape(name)}["\'][^>]*?content=(["\'])(.*?)\1',
-                    rf'<meta[^>]+content=(["\'])(.*?)\1[^>]*?(?:property|name|itemprop)=["\']{re.escape(name)}["\']'):
-            m = re.search(pat, html, re.I | re.S)
-            if m and m.group(2).strip():
-                return htmllib.unescape(m.group(2)).strip()
+    """content of the first <meta> tag whose property/name/itemprop is one of names.
+    Reads tag by tag (no regex can run across the whole page), so big pages stay fast,
+    and content may contain the other kind of quote (e.g. an apostrophe)."""
+    found: dict[str, str] = {}
+    wanted = {n.lower() for n in names}
+    for tag in META_TAG.finditer(html):
+        attrs = {m.group(1).lower(): m.group(2) if m.group(2) is not None else m.group(3)
+                 for m in META_ATTR.finditer(tag.group(0))}
+        key = (attrs.get("property") or attrs.get("name") or attrs.get("itemprop") or "").lower()
+        if key in wanted and key not in found and (attrs.get("content") or "").strip():
+            found[key] = htmllib.unescape(attrs["content"]).strip()
+    for n in names:
+        if n.lower() in found:
+            return found[n.lower()]
     return None
 
 
