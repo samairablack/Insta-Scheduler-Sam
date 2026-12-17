@@ -1,6 +1,6 @@
 {
   "name": "Women: Team line-up",
-  "enabled": false,
+  "enabled": true,
   "background": "templates/lineup-women.jpg",
   "boxes": [
     {
