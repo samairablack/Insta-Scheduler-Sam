@@ -4,14 +4,14 @@
   "boxes": [
     {
       "text": "{competition}",
-      "x": 83,
-      "y": 608,
+      "x": 80,
+      "y": 921,
       "w": 900,
       "h": 80,
       "font": "Oswald",
       "weight": 600,
       "size": 54,
-      "color": "#FFD3D3",
+      "color": "#FF2929",
       "align": "center",
       "valign": "middle",
       "wrap": false,
@@ -19,8 +19,8 @@
     },
     {
       "text": "{home_short}",
-      "x": 206,
-      "y": 1409,
+      "x": 209,
+      "y": 1365,
       "w": 655,
       "h": 131,
       "font": "Anton",
@@ -34,8 +34,8 @@
     },
     {
       "text": "{away_short}",
-      "x": 238,
-      "y": 1134,
+      "x": 235,
+      "y": 1069,
       "w": 569,
       "h": 123,
       "font": "Anton",
@@ -49,8 +49,8 @@
     },
     {
       "text": "{date}",
-      "x": 88,
-      "y": 728,
+      "x": 87,
+      "y": 1529,
       "w": 900,
       "h": 90,
       "font": "Oswald",
@@ -64,8 +64,8 @@
     },
     {
       "text": "{kickoff_times}",
-      "x": 84,
-      "y": 856,
+      "x": 88,
+      "y": 1638,
       "w": 900,
       "h": 80,
       "font": "Oswald",
@@ -80,19 +80,19 @@
     {
       "text": "{venue}",
       "x": 89,
-      "y": 978,
+      "y": 1747,
       "w": 900,
       "h": 70,
       "font": "Inter",
       "weight": 500,
       "size": 40,
-      "color": "#FFD3D3",
+      "color": "#FF2424",
       "align": "center",
       "valign": "middle",
       "wrap": false,
       "upper": false
     }
   ],
-  "background": "templates/preview-women-1797425869783.jpg",
-  "updated": "2026-12-16T13:09:01.734Z"
+  "background": "templates/preview-women-1797507783124.jpg",
+  "updated": "2026-12-17T11:43:05.684Z"
 }
