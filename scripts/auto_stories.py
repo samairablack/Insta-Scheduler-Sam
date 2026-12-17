@@ -45,6 +45,7 @@ from __future__ import annotations
 
 import base64
 import html
+import io
 import json
 import os
 import re
@@ -68,9 +69,10 @@ ROOT = Path(__file__).resolve().parent.parent
 STATE_FILE = ROOT / "auto_state.json"
 MATCH_TYPES = ("preview", "halftime", "fulltime")
 MILESTONES = ("comeback", "streak", "bigwin", "cleansheet")  # priority order: at most one per match
-MEN_TYPES = MATCH_TYPES + ("headline",) + MILESTONES + ("table",)
+CLUB_TYPES = ("goal", "lineup")  # made from the club's own Instagram posts (scripts/club_posts.py)
+MEN_TYPES = MATCH_TYPES + ("headline",) + MILESTONES + ("table",) + CLUB_TYPES
 WOMEN_SUFFIX = "-women"
-WOMEN_TYPES = tuple(k + WOMEN_SUFFIX for k in MATCH_TYPES + MILESTONES + ("table",))
+WOMEN_TYPES = tuple(k + WOMEN_SUFFIX for k in MATCH_TYPES + MILESTONES + ("table",) + CLUB_TYPES)
 TYPES = MEN_TYPES + WOMEN_TYPES
 TEAMS = ("men", "women")
 TEAM_LABEL = {"men": "Arsenal", "women": "Arsenal Women"}
@@ -101,6 +103,11 @@ HALFTIME_WINDOW = timedelta(minutes=90)   # after kick-off; excludes pauses befo
 # arsenal.com data without the match period: only call it half-time in this window after kick-off
 HALFTIME_GUESS = (timedelta(minutes=45), timedelta(minutes=70))
 FULLTIME_WINDOW = timedelta(hours=8)      # after kick-off
+# Half-time and full-time normally come from the club's Instagram posts (club_posts.py).
+# Then half-time isn't made from data at all, and full-time from data is only a back-up,
+# posted if the club hasn't posted full-time within this long of the match ending.
+CLUB_POSTS_ON = (os.environ.get("CLUB_POSTS") or "on").strip().lower() not in ("off", "0", "false", "no")
+FULLTIME_BACKUP = timedelta(minutes=30)
 
 
 def log(msg: str) -> None:
@@ -444,7 +451,7 @@ def gather_matches(team: str, days_back: int = 1, days_ahead: int = 2) -> list[d
     out: list[dict] = []
     if team == "men" and FD_TOKEN:
         try:
-            out = fetch_matches(days_back, days_ahead)
+            out = list(fetch_matches(days_back, days_ahead))
         except DataError as e:
             log(f"⚠️  {e}; using arsenal.com for men's matches this run")
         for m in out:
@@ -579,6 +586,32 @@ def club_news_team(url: str) -> str | None | bool:
     return parts[1] if len(parts) > 1 and parts[1] in ("men", "women") else None
 
 
+GALLERY = re.compile(r"^(?:photo )?galler(?:y|ies)\b|\bgallery:|\bphoto galler|\bsnaps\b|\bin pictures\b|\bpics\b", re.I)
+
+
+def club_article_wanted(a: dict) -> bool:
+    """Headline stories from arsenal.com: men's and women's team articles only
+    (no academy, club or foundation articles, and no photo galleries)."""
+    if a.get("team") not in ("men", "women"):
+        return False
+    if GALLERY.search(a.get("title", "")) or any("galler" in t.lower() for t in a.get("tags", [])):
+        return False
+    return True
+
+
+def short_summary(text: str, limit: int = 150) -> str:
+    """Up to `limit` characters, cut at the end of a sentence if possible, else at a word."""
+    text = " ".join((text or "").split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit + 1]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "), cut.rfind(".\u201d "), cut.rfind(".\" "))
+    if end >= limit * 0.4:
+        return cut[:end + 1].strip()
+    space = cut.rfind(" ")
+    return cut[:space if space > 0 else limit].rstrip(" ,;:–-") + "…"
+
+
 def fetch_news(sources: list[str] | None = None) -> list[dict]:
     """Articles from every source in NEWS_FEEDS, oldest first. Each source can be an
     RSS/Atom feed or an ordinary news web page; the type is detected automatically."""
@@ -596,8 +629,13 @@ def fetch_news(sources: list[str] | None = None) -> list[dict]:
             for a in reversed(arts):  # newest first on the site; newest last here
                 if team and a["team"] != team:
                     continue
+                if not club_article_wanted(a):
+                    continue
+                r = a["renditions"]
                 items.append({"id": a["id"], "link": a["link"], "title": a["title"], "source": "Arsenal.com",
-                              "published": None, "feed": url + CLUB_FEED_SUFFIX, "from_page": True, "club": True})
+                              "published": None, "feed": url + CLUB_FEED_SUFFIX, "from_page": True, "club": True,
+                              "image": r.get("portrait_1080_1920") or a["image"],
+                              "image_wide": r.get("landscape_1920_1080") or r.get("xxl_landscape") or a["image"]})
             continue
         try:
             r = webpage_news.get(url)
@@ -626,8 +664,16 @@ def fetch_news(sources: list[str] | None = None) -> list[dict]:
             uid = e.get("id") or e.get("link") or title
             pub = e.get("published_parsed") or e.get("updated_parsed")
             published = datetime(*pub[:6], tzinfo=timezone.utc) if pub else None
+            image = ""
+            for key in ("media_content", "media_thumbnail"):
+                for media in e.get(key) or []:
+                    image = image or media.get("url", "")
+            for enc in e.get("enclosures") or []:
+                if not image and str(enc.get("type", "")).startswith("image"):
+                    image = enc.get("href", "")
             items.append({"id": uid, "title": title, "link": e.get("link", ""), "source": source,
-                          "published": published, "feed": url})
+                          "published": published, "feed": url, "summary": clean(e.get("summary", "")),
+                          "image": image})
     # de-duplicate by id, oldest first (articles without a date keep their page order, as newest)
     seen, out = set(), []
     for it in sorted(items, key=lambda i: i["published"] or now_utc()):
@@ -649,6 +695,8 @@ def add_page_details(it: dict) -> None:
     # the club's own article list has clean titles; for other pages the article's title is better
     it["title"] = (it.get("title") if it.get("club") else None) or d.get("title") or it.get("title") or ""
     it["published"] = d.get("published") or it.get("published")
+    it["summary"] = it.get("summary") or d.get("description") or ""
+    it["image"] = it.get("image") or d.get("image") or ""
     if d.get("site"):
         it["source"] = d["site"]
     if NEWS_KEYWORD and NEWS_KEYWORD not in it["title"].lower():
@@ -658,7 +706,9 @@ def add_page_details(it: dict) -> None:
 
 def news_data(it: dict) -> dict:
     pub = (it["published"] or now_utc()).astimezone(TZ)
-    return {"headline": it["title"], "source": it["source"],
+    return {"headline": it["title"], "summary": short_summary(it.get("summary", "")),
+            "photo_url": it.get("image") or "", "photo_url_wide": it.get("image_wide") or it.get("image") or "",
+            "source": it["source"],
             "published": f"{pub.day} {pub.strftime('%b')}, {fmt_time(pub)}",
             "date": fmt_date(pub), "time": fmt_time(pub)}
 
@@ -750,31 +800,64 @@ class Ctx:
     ig_id: str | None = None
 
 
+def fetch_photo(url: str | None):
+    """The article's picture for photo templates; None (template's own background) if unavailable."""
+    if not url:
+        return None
+    from PIL import Image
+    try:
+        r = requests.get(url, headers=webpage_news.HEADERS, timeout=30)
+        if r.status_code != 200:
+            raise ValueError(f"HTTP {r.status_code}")
+        im = Image.open(io.BytesIO(r.content))
+        im.load()
+        return im
+    except Exception as e:  # noqa: BLE001 - fall back to the template's background
+        log(f"   couldn't load the article photo ({e}); using the template's background")
+        return None
+
+
 def make_story(kind: str, data: dict, key: str, rec: dict, post: bool = True) -> str | None:
     """Render, host and (optionally) publish. Updates rec. Returns image URL."""
     variant = rec.get("variant", "A")
     tpl = (render.load_template(f"{kind}-b") if variant == "B" else None) or render.load_template(kind)
     if tpl is None:
         raise ig.ApiError(f"Template templates/{kind}.json is missing")
-    jpeg = render.render_jpeg(tpl, data)
+    is_video = render.has_video(tpl)
     safe = re.sub(r"[^A-Za-z0-9_-]+", "-", key)[:60]
-    name = f"{kind}-{safe}-{int(time.time())}.jpg"
+    name = f"{kind}-{safe}-{int(time.time())}.{'mp4' if is_video else 'jpg'}"
+    resuming = bool(rec.get("container_id") and rec.get("image_url"))
+    if resuming:
+        media = b""
+    elif is_video:
+        try:
+            media = render.render_video(tpl, data)
+        except RuntimeError as e:
+            raise ig.ApiError(str(e)) from None
+    else:
+        photo = None
+        if tpl.get("photo"):
+            # a wide photo area (e.g. a window at the top of the design) gets the landscape version
+            area = render.photo_area(tpl)
+            wide = bool(area) and area["w"] >= area["h"]
+            photo = fetch_photo((data.get("photo_url_wide") if wide else None) or data.get("photo_url"))
+        media = render.render_jpeg(tpl, data, photo=photo)
     if DRY_RUN:
         out = ROOT / "out"
         out.mkdir(exist_ok=True)
-        (out / name).write_bytes(jpeg)
+        (out / name).write_bytes(media)
         log(f"   DRY RUN: saved out/{name}")
         rec.update(state="dry-run")
         return None
-    url = rec.get("image_url") if rec.get("container_id") else None
-    url = url or host_image(jpeg, name)
+    url = rec.get("image_url") if resuming else None
+    url = url or host_image(media, name)
     rec["image_url"] = url
     if not post:
         return url
     if not Ctx.ig_id:
         acct = ig.get_account()
         Ctx.ig_id = acct["user_id"]
-    media_id = ig.publish_story(rec, Ctx.ig_id, url, is_video=False)
+    media_id = ig.publish_story(rec, Ctx.ig_id, url, is_video=is_video or url.endswith(".mp4"))
     rec.update(state="posted", posted_at=ig.iso(now_utc()), error=None)
     rec.pop("container_id", None)
     if media_id:
@@ -837,10 +920,20 @@ def run_team_matches(state: dict, now: datetime, team: str, match_kinds: list[st
         ms = state["matches"].setdefault(mid, {})
         ms["kickoff"] = m.get("utcDate", "")
         ko = parse_utc(m["utcDate"])
+        if m.get("status") in ("FINISHED", "AWARDED") and now < ko + FULLTIME_WINDOW:
+            ms.setdefault("finished_seen_at", ig.iso(now))
         for base in match_kinds:
             rec = ms.setdefault(base, {})
+            if rec.get("state") in ("posted", "failed", "processing") and rec.get("source"):
+                continue  # made from the club's Instagram post
             if rec.get("state") in ("posted", "failed"):
                 continue
+            if CLUB_POSTS_ON and base == "halftime":
+                continue  # comes from the club's Instagram post
+            if CLUB_POSTS_ON and base == "fulltime" and rec.get("state") != "processing":
+                seen = ms.get("finished_seen_at")
+                if not seen or now < parse_utc(seen) + FULLTIME_BACKUP:
+                    continue  # give the club's own full-time post time to arrive first
             upcoming = m.get("status") in ("SCHEDULED", "TIMED")
             hours = PREVIEW_HOURS
             if base == "preview" and upcoming:

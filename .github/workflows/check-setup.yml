@@ -34,3 +34,11 @@ jobs:
           CLUB_WOMEN_TEAM_ID: ${{ vars.CLUB_WOMEN_TEAM_ID }}
           CLUB_APP_VERSION: ${{ vars.CLUB_APP_VERSION }}
         run: python scripts/auto_stories.py --check
+      - name: Check reading @arsenal and @arsenalwfc posts
+        if: always()
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNT: ${{ vars.IG_ACCOUNT }}
+          CLUB_IG_MEN: ${{ vars.CLUB_IG_MEN }}
+          CLUB_IG_WOMEN: ${{ vars.CLUB_IG_WOMEN }}
+        run: python scripts/club_posts.py --check

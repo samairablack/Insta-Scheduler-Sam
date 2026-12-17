@@ -220,9 +220,11 @@ each, so the two teams can have different designs; the women's files end in `-wo
 | Template | Posts | Notes |
 |---|---|---|
 | Matchday preview | 3 hours before kick-off | Change it, or test another time, on the Insights page |
-| Half-time score | While the match is paused at half-time | Skipped if the bot misses the break, rather than posting late into the second half |
-| Full-time result | Once the match is officially finished | Usually 5–20 minutes after the final whistle |
-| News headline | For every new Arsenal article | At most 3 per check; articles older than 6 hours are skipped |
+| Team line-up | When @arsenal / @arsenalwfc posts the team news | See [Club posts](#club-posts-goals-half-time-full-time-line-ups) |
+| Goal | When @arsenal / @arsenalwfc posts a goal | See [Club posts](#club-posts-goals-half-time-full-time-line-ups) |
+| Half-time score | When @arsenal / @arsenalwfc posts the half-time score | See [Club posts](#club-posts-goals-half-time-full-time-line-ups) |
+| Full-time result | When @arsenal / @arsenalwfc posts full-time | If they haven't within 30 minutes of the match ending, it's made from arsenal.com's match data instead |
+| News headline | For every new men's or women's article on arsenal.com | Full-screen article photo, headline and summary. Academy, club and foundation articles and photo galleries are skipped. At most 3 per check; articles older than 6 hours are skipped |
 | Milestone: comeback | After a win from behind at half-time | |
 | Milestone: run | At 3, 5, 7 or 10 wins in a row (then every 5), or every 5 matches unbeaten | Counts every competition |
 | Milestone: big win | After a win by 3 or more goals | |
@@ -333,7 +335,8 @@ background if your account is allowed to use them. Headlines are used as short t
 | `{result}` | WIN / DRAW / LOSS | full-time |
 | `{penalties}` | Pens 5–4 (empty if no shoot-out) | full-time |
 | `{home_scorers}` `{away_scorers}` | Saka 23' … (only if the free data includes scorers) | full-time |
-| `{headline}` `{source}` `{published}` | the article title, The Athletic, 13 Dec, 3:05 PM | headline |
+| `{headline}` `{summary}` | the article title, and its short description (up to about 150 characters, cut at a sentence or word) | headline |
+| `{source}` `{published}` | Arsenal.com, 13 Dec, 3:05 PM | headline |
 | `{milestone_title}` `{milestone_text}` | 5 WINS IN A ROW, 5 straight wins | milestones (plus all full-time fields) |
 | `{streak_count}` | 5 | run milestone |
 | `{table_title}` `{after_match}` | PREMIER LEAGUE TABLE, After Chelsea 1–3 Arsenal | table (plus all full-time fields) |
@@ -359,9 +362,75 @@ free under the SIL Open Font License; the licences are in `fonts/`.
 | `FEED_WEEKDAY` | `0` | Day for the weekly feed post: 0 = Monday … 6 = Sunday |
 | `FEED_TIME` | `09:00` | UK time for the weekly feed post |
 | `FEED_PHOTOS` | `club` | `club`: feed slides use the newest arsenal.com photo for that team; `off`: always the template's photo |
+| `CLUB_POSTS` | `on` | `off`: no club-post stories; half-time and full-time come from arsenal.com's data |
+| `CLUB_IG_MEN` / `CLUB_IG_WOMEN` | `arsenal` / `arsenalwfc` | Instagram accounts watched during matches |
 | `CLUB_APP_VERSION` | `2.10.1` | Website version sent to arsenal.com. Only change it if arsenal.com requests start failing after a site update. |
 
 ---
+
+## Headline photos and video backgrounds
+
+**Headline stories** use the article's own photo as a full-screen background (for
+arsenal.com, the club's ready-made 1080 × 1920 version; for other sources, the page's
+preview image). The template has `"photo": "article"`; its background image is the back-up
+when an article has no photo. A **fade** (editor → *Photo*: colour, strength, height) darkens
+the bottom so the headline and summary stay readable.
+
+To put the photo in a **window** of your own design (e.g. the top part of a Canva
+template): export the design from Canva as a PNG with a transparent background where the
+photo should show, upload it with **Change frame (PNG)**, then tick **Fit the photo into an
+area** and set the window's position and size (X, Y, width, height, in pixels of the
+1080 × 1920 story). For a wide window the bot uses the club's landscape version of the photo.
+The editor shows a grey "ARTICLE PHOTO" placeholder there, because the real photo is only
+known when a story is made.
+
+**Video backgrounds:** any story template except the headline (which uses the article
+photo) can have an animated background. In the editor choose **Upload video background**
+and pick an MP4 or MOV, e.g. a Canva export: 1080 × 1920, up to 60 seconds, ideally under
+20 MB (the dashboard accepts up to 25 MB). The video plays behind the text while you edit.
+When a story is made, the bot lays the live text (and any fade, wash and frame) over your
+video with ffmpeg and posts it as a **video story**; any music in the video is kept. Each
+video story takes roughly 20–40 seconds longer than an image one. **Remove video** goes back
+to the image background. Feed posts stay images.
+
+## Club posts (goals, half-time, full-time, line-ups)
+
+During a match the bot watches the club's own Instagram feed: **@arsenal** for the men's
+matches and **@arsenalwfc** for the women's. When they post a goal, half-time,
+full-time or team-news update, the bot posts a story on **your** templates: their
+images are never used. It reads the details from the caption, and opponent,
+competition and venue from the fixture list.
+
+| Their post | Recognised by | Your story (men's / women's) | Fields from the caption |
+|---|---|---|---|
+| Goal | "GOAL", or ⚽ with a minute | `goal` / `goal-women` | `{scorer}`, `{scorer_surname}`, `{minute}`, `{score}`, `{score_line}` |
+| Half-time | "HALF-TIME" / "HT" and a score | `halftime` / `halftime-women` | `{home_score}`, `{away_score}`, `{score}`, `{arsenal_score}`, `{opponent_score}` |
+| Full-time | "FULL-TIME" / "FT" / "FINAL WHISTLE" and a score | `fulltime` / `fulltime-women` | as half-time, plus `{result}` |
+| Line-ups | "TEAM NEWS", "LINE-UP", "STARTING XI" | `lineup` / `lineup-women` | `{lineup}`, `{bench}`, `{player_1}`…`{player_11}`, `{lineup_or_teaser}` |
+
+* **When:** the scheduled run switches to *match live mode* from 90 minutes before
+  kick-off until 2 h 45 min after. It checks every minute, so a story follows the club's
+  post within a minute or two. In between it does the bot's usual jobs every 5 minutes
+  and saves its status, so nothing else stops during a match.
+* **Only feed posts and reels:** Instagram doesn't let any app read another account's
+  stories, so updates the club only puts in its stories aren't seen.
+* **Scores** are read in home–away order, as the club writes them. **Scorers** are
+  matched against player names from recent arsenal.com articles, so full names appear
+  even when the caption only has a surname.
+* **Line-ups:** clubs usually put the XI in the image, not the caption. When the names
+  aren't in the caption, `{lineup_or_teaser}` says "Team news is in".
+* When the bot first watches an account, it marks the posts already there as seen, so
+  nothing old is reposted. Each half-time, full-time and line-up story is posted once
+  per match.
+* **Full-time back-up:** if the club hasn't posted full-time within 30 minutes of
+  arsenal.com marking the match as finished, the full-time story is made from that data.
+* **Club posts seen** (in the Auto stories panel) lists every post the bot saw and what
+  it did with it, e.g. "posted as Goal" or "skipped: no score in the caption".
+* **Test a club post** (Actions): pick the account and paste a post's link (or leave it
+  empty for their latest post). The log shows what the bot read and a link to the story
+  image. Tick *post* to publish it.
+* Needs a Unified Login (Facebook) token, which is what step 3 sets up. Set the variable
+  `CLUB_POSTS` to `off` to go back to half-time and full-time from arsenal.com's data.
 
 ## Feed posts (Fixtures this week)
 
@@ -530,6 +599,7 @@ promo2,2027-01-10 18:30,media/promo2.mp4,uses the TIMEZONE variable
 | `scripts/refresh_token.py` | Renews the Instagram token |
 | `scripts/auto_stories.py` | Auto stories: watches matches and news, posts template stories |
 | `scripts/webpage_news.py` | Reads news from ordinary web pages such as arsenal.com |
+| `scripts/club_posts.py` | Stories from @arsenal / @arsenalwfc posts during matches (match live mode) |
 | `scripts/feed_posts.py` | The weekly "Fixtures this week" feed post |
 | `feed_state.json` | What the feed-post bot has posted (written by the bot) |
 | `scripts/arsenal_api.py` | Reads fixtures, live scores and the women's table from arsenal.com |

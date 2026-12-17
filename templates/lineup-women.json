@@ -1,0 +1,82 @@
+{
+  "name": "Women: Team line-up",
+  "enabled": false,
+  "background": "templates/lineup-women.jpg",
+  "boxes": [
+    {
+      "text": "TEAM NEWS",
+      "x": 90,
+      "y": 250,
+      "w": 900,
+      "h": 200,
+      "font": "Anton",
+      "weight": 400,
+      "size": 170,
+      "color": "#FFFFFF",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": false
+    },
+    {
+      "text": "{home_short} v {away_short}",
+      "x": 90,
+      "y": 470,
+      "w": 900,
+      "h": 100,
+      "font": "Oswald",
+      "weight": 600,
+      "size": 64,
+      "color": "#FFD3D3",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": true
+    },
+    {
+      "text": "{lineup_or_teaser}",
+      "x": 90,
+      "y": 640,
+      "w": 900,
+      "h": 760,
+      "font": "Anton",
+      "weight": 400,
+      "size": 76,
+      "color": "#FFFFFF",
+      "align": "center",
+      "valign": "top",
+      "wrap": true,
+      "upper": true
+    },
+    {
+      "text": "{bench}",
+      "x": 90,
+      "y": 1420,
+      "w": 900,
+      "h": 220,
+      "font": "Inter",
+      "weight": 500,
+      "size": 36,
+      "color": "#FFE5E5",
+      "align": "center",
+      "valign": "top",
+      "wrap": true,
+      "upper": false
+    },
+    {
+      "text": "{kickoff_times} · {competition}",
+      "x": 90,
+      "y": 1680,
+      "w": 900,
+      "h": 70,
+      "font": "Oswald",
+      "weight": 500,
+      "size": 42,
+      "color": "#FFD3D3",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": true
+    }
+  ]
+}

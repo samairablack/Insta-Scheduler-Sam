@@ -1,0 +1,82 @@
+{
+  "name": "Women: Goal",
+  "enabled": false,
+  "background": "templates/goal-women.jpg",
+  "boxes": [
+    {
+      "text": "GOAL!",
+      "x": 90,
+      "y": 330,
+      "w": 900,
+      "h": 300,
+      "font": "Anton",
+      "weight": 400,
+      "size": 260,
+      "color": "#FFFFFF",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": false
+    },
+    {
+      "text": "{scorer}",
+      "x": 90,
+      "y": 700,
+      "w": 900,
+      "h": 180,
+      "font": "Anton",
+      "weight": 400,
+      "size": 120,
+      "color": "#FFFFFF",
+      "align": "center",
+      "valign": "middle",
+      "wrap": true,
+      "upper": true
+    },
+    {
+      "text": "{minute}",
+      "x": 90,
+      "y": 890,
+      "w": 900,
+      "h": 110,
+      "font": "Oswald",
+      "weight": 600,
+      "size": 80,
+      "color": "#FFD3D3",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": false
+    },
+    {
+      "text": "{score_line}",
+      "x": 90,
+      "y": 1080,
+      "w": 900,
+      "h": 130,
+      "font": "Anton",
+      "weight": 400,
+      "size": 90,
+      "color": "#FFFFFF",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": true
+    },
+    {
+      "text": "{competition}",
+      "x": 90,
+      "y": 1230,
+      "w": 900,
+      "h": 80,
+      "font": "Oswald",
+      "weight": 600,
+      "size": 50,
+      "color": "#FFD3D3",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": true
+    }
+  ]
+}

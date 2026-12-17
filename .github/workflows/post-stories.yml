@@ -15,7 +15,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 340       # long enough for match live mode (see the last step before saving)
     steps:
       - uses: actions/checkout@v4
 
@@ -42,6 +42,7 @@ jobs:
           CLUB_MEN_TEAM_ID: ${{ vars.CLUB_MEN_TEAM_ID }}
           CLUB_WOMEN_TEAM_ID: ${{ vars.CLUB_WOMEN_TEAM_ID }}
           CLUB_APP_VERSION: ${{ vars.CLUB_APP_VERSION }}
+          CLUB_POSTS: ${{ vars.CLUB_POSTS }}
         run: python scripts/auto_stories.py
 
       - name: Weekly feed post (Fixtures this week)
@@ -75,6 +76,32 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_ACCOUNT: ${{ vars.IG_ACCOUNT }}
         run: python scripts/insights.py collect
+
+      - name: Match live mode (checks @arsenal / @arsenalwfc every minute around kick-off)
+        if: always()
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNT: ${{ vars.IG_ACCOUNT }}
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TEAM_ID: ${{ vars.TEAM_ID }}
+          NEWS_FEEDS: ${{ vars.NEWS_FEEDS }}
+          NEWS_KEYWORD: ${{ vars.NEWS_KEYWORD }}
+          TIMEZONE: ${{ vars.TIMEZONE }}
+          PREVIEW_HOURS: ${{ vars.PREVIEW_HOURS }}
+          MAX_NEWS_PER_RUN: ${{ vars.MAX_NEWS_PER_RUN }}
+          CLUB_MEN_TEAM_ID: ${{ vars.CLUB_MEN_TEAM_ID }}
+          CLUB_WOMEN_TEAM_ID: ${{ vars.CLUB_WOMEN_TEAM_ID }}
+          CLUB_APP_VERSION: ${{ vars.CLUB_APP_VERSION }}
+          CLUB_POSTS: ${{ vars.CLUB_POSTS }}
+          CLUB_IG_MEN: ${{ vars.CLUB_IG_MEN }}
+          CLUB_IG_WOMEN: ${{ vars.CLUB_IG_WOMEN }}
+          FEED_WEEKDAY: ${{ vars.FEED_WEEKDAY }}
+          FEED_TIME: ${{ vars.FEED_TIME }}
+          FEED_PHOTOS: ${{ vars.FEED_PHOTOS }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          LATE_LIMIT_HOURS: ${{ vars.LATE_LIMIT_HOURS }}
+        run: python scripts/club_posts.py --live
 
       - name: Save status
         if: always()

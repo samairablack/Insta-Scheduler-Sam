@@ -129,11 +129,12 @@ def parse_listing(html: str, listing_url: str) -> list[dict]:
 
 def _meta(html: str, *names: str) -> str | None:
     for name in names:
-        for pat in (rf'<meta[^>]+(?:property|name|itemprop)=["\']{re.escape(name)}["\'][^>]*content=["\']([^"\']+)',
-                    rf'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name|itemprop)=["\']{re.escape(name)}["\']'):
-            m = re.search(pat, html, re.I)
-            if m:
-                return htmllib.unescape(m.group(1)).strip()
+        # content="..." may contain the other kind of quote (e.g. an apostrophe), so match its own quote
+        for pat in (rf'<meta[^>]+(?:property|name|itemprop)=["\']{re.escape(name)}["\'][^>]*?content=(["\'])(.*?)\1',
+                    rf'<meta[^>]+content=(["\'])(.*?)\1[^>]*?(?:property|name|itemprop)=["\']{re.escape(name)}["\']'):
+            m = re.search(pat, html, re.I | re.S)
+            if m and m.group(2).strip():
+                return htmllib.unescape(m.group(2)).strip()
     return None
 
 
@@ -169,7 +170,10 @@ def article_details(url: str) -> dict:
         m = re.search(r"<title[^>]*>(.*?)</title>", html, re.S | re.I)
         title = m.group(1) if m else None
     site = _meta(html, "og:site_name")
-    return {"title": tidy_title(title or ""), "published": published, "site": site}
+    description = _meta(html, "og:description", "description", "twitter:description") or ""
+    image = _meta(html, "og:image", "twitter:image") or ""
+    return {"title": tidy_title(title or ""), "published": published, "site": site,
+            "description": description.strip(), "image": image.strip()}
 
 
 def site_label(url: str) -> str:

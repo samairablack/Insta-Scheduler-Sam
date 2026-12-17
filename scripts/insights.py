@@ -58,6 +58,8 @@ TYPE_NAMES = {
     "headline": "News headline", "comeback": "Milestone: comeback win", "streak": "Milestone: winning/unbeaten run",
     "bigwin": "Milestone: big win", "cleansheet": "Milestone: clean sheet", "table": "League table",
     "scheduled": "Scheduled story",
+    "goal": "Goal",
+    "lineup": "Team line-up",
 }
 TYPE_NAMES.update({f"{k}-women": f"Women: {v}" for k, v in list(TYPE_NAMES.items())
                    if k not in ("headline", "scheduled")})

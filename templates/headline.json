@@ -3,6 +3,23 @@
   "enabled": true,
   "boxes": [
     {
+      "text": "{source}  ·  {published}",
+      "x": 1,
+      "y": 105,
+      "w": 1096,
+      "h": 84,
+      "font": "Inter",
+      "weight": 500,
+      "size": 40,
+      "color": "#FF0000",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": false,
+      "kind": "rect",
+      "opacity": 0.2
+    },
+    {
       "text": "ARSENAL NEWS",
       "x": 77,
       "y": 108,
@@ -21,53 +38,39 @@
     {
       "text": "{headline}",
       "x": 90,
-      "y": 513,
+      "y": 1120,
       "w": 900,
-      "h": 800,
+      "h": 440,
       "font": "Inter",
       "weight": 400,
-      "size": 104,
+      "size": 84,
       "color": "#FFFFFF",
       "align": "center",
-      "valign": "middle",
+      "valign": "bottom",
       "wrap": true,
       "upper": false
     },
     {
-      "text": "{source}  ·  {published}",
-      "x": -11,
-      "y": 1506,
-      "w": 1096,
-      "h": 84,
       "font": "Inter",
-      "weight": 500,
-      "size": 40,
-      "color": "#FF0000",
       "align": "center",
-      "valign": "middle",
-      "wrap": false,
+      "wrap": true,
       "upper": false,
-      "kind": "rect",
-      "opacity": 0.2
-    },
-    {
-      "text": "{source}  ·  {published}",
-      "x": 1,
-      "y": 105,
-      "w": 1096,
-      "h": 84,
-      "font": "Inter",
-      "weight": 500,
-      "size": 40,
-      "color": "#FF0000",
-      "align": "center",
-      "valign": "middle",
-      "wrap": false,
-      "upper": false,
-      "kind": "rect",
-      "opacity": 0.2
+      "text": "{summary}",
+      "x": 90,
+      "y": 1590,
+      "w": 900,
+      "h": 230,
+      "weight": 400,
+      "size": 42,
+      "color": "#E6E6E6",
+      "valign": "top"
     }
   ],
   "background": "templates/headline-1797421352229.jpg",
-  "updated": "2026-12-16T11:42:34.060Z"
+  "photo": "article",
+  "fade": {
+    "color": "#000000",
+    "opacity": 0.85,
+    "height": 0.6
+  }
 }

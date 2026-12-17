@@ -1,0 +1,481 @@
+#!/usr/bin/env python3
+"""
+Stories from the club's own Instagram posts.
+
+During a match the bot watches the public feed of @arsenal (men's matches) or
+@arsenalwfc (women's matches) through Instagram's Business Discovery API. When they post
+a goal, half-time, full-time or team line-up update, it reads the caption (score, scorer,
+minute, names) and posts a story on YOUR templates:
+
+    goal / goal-women          a goal: {scorer}, {scorer_surname}, {minute}, {score}
+    halftime / halftime-women  half-time score (replaces the arsenal.com-based story)
+    fulltime / fulltime-women  full-time score (arsenal.com data is the back-up if no
+                               full-time post appears within 30 minutes of the end)
+    lineup / lineup-women      team line-up: {lineup}, {bench}, or "Team news is in"
+
+Instagram can't show another account's stories to any app, only feed posts and reels, so
+updates the club only posts to its stories aren't seen. Posts whose caption can't be
+understood are skipped and listed in the dashboard's "Club posts" list with the reason.
+
+Live mode (--live) checks every minute from 90 minutes before kick-off until 2 h 45 min
+after, and runs the bot's normal 5-minute jobs (auto stories, scheduled stories, feed
+post, insights) in between, saving the status files as it goes.
+
+Usage:
+    python scripts/club_posts.py --live
+    python scripts/club_posts.py --test arsenal [LINK] [--post]   # LINK: a post's address; default: latest post
+    python scripts/club_posts.py --check
+
+Environment variables: the Instagram/GitHub ones the other scripts use, plus
+    CLUB_POSTS        "on" (default) or "off" (back to arsenal.com data for half/full-time)
+    CLUB_IG_MEN       account for the men's team (default arsenal)
+    CLUB_IG_WOMEN     account for the women's team (default arsenalwfc)
+"""
+from __future__ import annotations
+
+import os
+import re
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import arsenal_api  # noqa: E402
+import auto_stories as auto  # noqa: E402
+import post_stories as ig  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+ENABLED = (os.environ.get("CLUB_POSTS") or "on").strip().lower() not in ("off", "0", "false", "no")
+ACCOUNTS = {"men": (os.environ.get("CLUB_IG_MEN") or "arsenal").strip().lstrip("@").lower(),
+            "women": (os.environ.get("CLUB_IG_WOMEN") or "arsenalwfc").strip().lstrip("@").lower()}
+WINDOW = (timedelta(minutes=90), timedelta(minutes=165))  # before / after kick-off
+POST_MIN_AGE = timedelta(minutes=120)                     # ignore posts from before KO - 2h
+CHECK_EVERY = 60          # seconds between Instagram checks in live mode
+FULL_PASS_EVERY = 300     # seconds between the bot's normal jobs in live mode
+MAX_LIVE = timedelta(hours=5, minutes=20)                 # stay inside the job's time limit
+STATUS_FILES = ["status.json", "auto_state.json", "insights.json", "feed_state.json"]
+LOG_KEEP = 80
+
+log = auto.log
+KIND_NAMES = {"goal": "Goal", "halftime": "Half-time score", "fulltime": "Full-time result", "lineup": "Team line-up"}
+
+
+# --------------------------------------------------------------------------- #
+# Reading the club's posts
+# --------------------------------------------------------------------------- #
+_account: dict | None = None
+
+
+def club_media(username: str, limit: int = 10) -> list[dict]:
+    """Newest-first public posts of another business account (Business Discovery)."""
+    if ig.LOGIN_TYPE != "Unified Login":
+        raise ig.ApiError("Reading other accounts' posts needs a Unified Login (Facebook) token, "
+                          "not an Instagram Login token")
+    global _account
+    if _account is None:
+        _account = ig.get_account()
+    acct = _account
+    fields = (f"business_discovery.username({username})"
+              f"{{media.limit({limit}){{id,caption,media_type,permalink,timestamp}}}}")
+    data = ig.api("GET", acct["user_id"], {"fields": fields})
+    return ((data.get("business_discovery") or {}).get("media") or {}).get("data") or []
+
+
+# --------------------------------------------------------------------------- #
+# Understanding a caption
+# --------------------------------------------------------------------------- #
+RX = {
+    "fulltime": re.compile(r"FULL[\s-]?TIME|\bFT\b|FINAL WHISTLE", re.I),
+    "halftime": re.compile(r"HALF[\s-]?TIME|\bHT\b", re.I),
+    "lineup": re.compile(r"TEAM NEWS|LINE[\s-]?UPS?\b|STARTING (?:XI|ELEVEN|LINE)|HOW WE LINE UP|\bOUR XI\b", re.I),
+    "goal": re.compile(r"\bGO+A+L+S?\b|⚽", re.I),
+}
+SCORE = re.compile(r"(?<![\d+:])(\d{1,2})\s?[-–—]\s?(\d{1,2})(?![\d'’′:-])")
+MINUTE = re.compile(r"(?<![\d-])(\d{1,3})(?:\s?\+\s?(\d{1,2}))?\s?['’′]")
+NAME = re.compile(r"[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ'’.-]+(?:[ -](?:van|de|da|dos|der|den|di|le|la|[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ'’.-]+)){0,3}")
+STOP = {"Goal", "Goals", "Arsenal", "Gunners", "Gooners", "Half", "Time", "Full", "Team", "News", "Here", "What",
+        "We", "Our", "The", "It", "Its", "Get", "Come", "On", "Let", "Lets", "Yes", "Wow", "Into", "Over", "Back",
+        "Subs", "Substitutes", "Bench", "Starting", "Line", "Up", "Lineup", "Coyg", "Women", "Men", "Champions",
+        "League", "Premier", "Cup", "Super", "And", "For", "With", "Is", "Are", "That", "This", "From", "Kick",
+        "Off", "Two", "One", "Three", "Him", "Her", "She", "He", "Game", "Match", "Today", "Tonight", "Final"}
+
+
+def known_names() -> list[str]:
+    """Player names, taken from recent arsenal.com article tags (best effort)."""
+    try:
+        arts = arsenal_api.articles(50)
+    except arsenal_api.ClubError:
+        return []
+    bad = re.compile(r"league|cup|arsenal|women|article|news|main|know|hygiene|feature|press|training|gallery|"
+                     r"ticket|information|contract|behind|analysis|interview|compilation|stats|bench|united|city|"
+                     r"milan|inter|club|foundation|academy|hub|understand|young gun|shorthand|preview|report|"
+                     r"how to|fixture|update|win|draw|loss|\d", re.I)
+    out = []
+    for a in arts:
+        for t in a["tags"]:
+            words = t.split()
+            if 2 <= len(words) <= 4 and not bad.search(t) and all(w[:1].isupper() for w in words if len(w) > 3):
+                out.append(t)
+    return list(dict.fromkeys(out))
+
+
+def find_scorer(caption: str, names: list[str]) -> str:
+    up = caption.upper()
+    for n in names:  # full name, then surname
+        if n.upper() in up:
+            return n
+    for n in names:
+        last = n.split()[-1]
+        if len(last) > 2 and re.search(rf"\b{re.escape(last.upper())}\b", up):
+            return n
+    text = caption if any(c.islower() for c in caption) else caption.title()
+    after = re.split(RX["goal"].pattern, text, maxsplit=1, flags=re.I)
+    for chunk in ([after[1]] if len(after) > 1 else []) + [text]:
+        for m in NAME.finditer(chunk):
+            words = [w for w in re.split(r"[ -]", m.group(0)) if w]
+            if words and words[0].strip("'’.") not in STOP:
+                return m.group(0).strip("'’.-")
+    return ""
+
+
+def find_lineup(caption: str, names: list[str]) -> tuple[list[str], list[str]]:
+    parts = re.split(r"\b(?:SUBS|SUBSTITUTES|BENCH)\b\s*[:\-–]?", caption, maxsplit=1, flags=re.I)
+
+    def people(text: str) -> list[str]:
+        out = []
+        for chunk in re.split(r"[,;\n•|/]+", text):
+            chunk = re.sub(r"\((?:c|C|GK|gk|vc|VC)\)", "", chunk)             # captain / keeper marks
+            chunk = re.sub(r"^[^A-Za-zÀ-ÿ]+|[^A-Za-zÀ-ÿ.'’]+$", "", chunk).strip()  # numbers, emoji, punctuation
+            if not chunk or len(chunk) > 30 or len(chunk.split()) > 3 or RX["lineup"].search(chunk):
+                continue
+            if not re.fullmatch(r"[A-Za-zÀ-ÿ'’. -]+", chunk):
+                continue
+            words = chunk.split()
+            if words[0] in STOP or not chunk[:1].isupper():
+                continue
+            out.append(chunk.title() if chunk.isupper() else chunk)
+        return out
+
+    xi = people(parts[0])
+    bench = people(parts[1]) if len(parts) > 1 else []
+    return (xi, bench) if len(xi) >= 8 else ([], [])
+
+
+def classify(caption: str) -> tuple[str | None, dict, str]:
+    """(kind, fields, reason). kind is goal/halftime/fulltime/lineup or None."""
+    cap = (caption or "").strip()
+    if not cap:
+        return None, {}, "no caption"
+    score = SCORE.search(cap)
+    minute = MINUTE.search(cap)
+    fields: dict = {}
+    if score:
+        fields["home_goals"], fields["away_goals"] = int(score.group(1)), int(score.group(2))
+    if minute:
+        fields["minute"] = f"{minute.group(1)}+{minute.group(2)}'" if minute.group(2) else f"{minute.group(1)}'"
+    for kind in ("fulltime", "halftime"):
+        if RX[kind].search(cap):
+            if not score:
+                return None, fields, f"looks like {'full' if kind == 'fulltime' else 'half'}-time, but no score in the caption"
+            return kind, fields, ""
+    if RX["lineup"].search(cap):
+        return "lineup", fields, ""
+    if RX["goal"].search(cap):
+        if "⚽" in cap and not re.search(r"\bGO+A+L", cap, re.I) and not minute:
+            return None, fields, "a ⚽ without 'GOAL' or a minute"
+        return "goal", fields, ""
+    return None, fields, "not a goal, half-time, full-time or line-up post"
+
+
+# --------------------------------------------------------------------------- #
+# Turning a post into a story
+# --------------------------------------------------------------------------- #
+def story_data(m: dict, kind: str, fields: dict, caption: str, names: list[str]) -> dict:
+    d = auto.match_data(m, "fulltime" if kind in ("goal", "lineup") else kind)
+    # the score always comes from the club's caption, never from (possibly stale) match data
+    for k in ("result", "score", "arsenal_score", "opponent_score"):
+        d.pop(k, None)
+    d.update(home_score="", away_score="", penalties="")
+    if "home_goals" in fields:
+        h, a = fields["home_goals"], fields["away_goals"]
+        arsenal_home = (m.get("homeTeam") or {}).get("id") == auto.TEAM_ID
+        ours, theirs = (h, a) if arsenal_home else (a, h)
+        d.update(home_score=str(h), away_score=str(a), score=f"{h}–{a}",
+                 arsenal_score=str(ours), opponent_score=str(theirs))
+        if kind == "fulltime":
+            d["result"] = "WIN" if ours > theirs else ("LOSS" if ours < theirs else "DRAW")
+    d["minute"] = fields.get("minute", "")
+    if kind == "goal":
+        scorer = find_scorer(caption, names)
+        d.update(scorer=scorer, scorer_surname=scorer.split()[-1] if scorer else "")
+        d["score_line"] = f"{d['home_short']} {d['score']} {d['away_short']}" if d.get("score") else ""
+    if kind == "lineup":
+        xi, bench = find_lineup(caption, names)
+        d.update(lineup=", ".join(xi), bench=", ".join(bench), lineup_count=str(len(xi)),
+                 lineup_or_teaser=", ".join(xi) if xi else "Team news is in")
+        for i in range(1, 12):
+            d[f"player_{i}"] = xi[i - 1] if i <= len(xi) else ""
+    return d
+
+
+def live_matches(now: datetime, include_upcoming: timedelta = WINDOW[0]) -> list[dict]:
+    """Matches (both teams) whose live window contains now."""
+    out = []
+    for team in auto.TEAMS:
+        try:
+            ms = auto.gather_matches(team, 1, 1)
+        except Exception as e:  # noqa: BLE001 - a data problem shouldn't stop the bot
+            log(f"⚠️  {team}'s matches: {e}")
+            continue
+        for m in ms:
+            if m.get("status") in ("POSTPONED", "CANCELLED", "TBC"):
+                continue
+            ko = auto.parse_utc(m["utcDate"])
+            if ko - include_upcoming <= now <= ko + WINDOW[1]:
+                out.append(m)
+    return out
+
+
+def add_log(state: dict, entry: dict) -> None:
+    cp = state.setdefault("club_posts", {})
+    entry["at"] = ig.iso(auto.now_utc())
+    cp.setdefault("log", []).append(entry)
+    cp["log"] = cp["log"][-LOG_KEEP:]
+
+
+def check_club_posts(state: dict, matches: list[dict], names: list[str] | None = None) -> bool:
+    """One look at the club accounts for the live matches. Returns True if a final error happened."""
+    cp = state.setdefault("club_posts", {})
+    seen = cp.setdefault("seen", {})
+    had_final_error = False
+    for m in matches:
+        team = auto.team_of(m)
+        account = ACCOUNTS[team]
+        kinds = {k: auto.kind_for(k, team) for k in ("goal", "halftime", "fulltime", "lineup")}
+        on = auto.enabled_types()
+        if not any(v in on for v in kinds.values()):
+            continue
+        try:
+            media = club_media(account)
+        except (ig.ApiError, ig.StillProcessing) as e:
+            log(f"⚠️  Couldn't read @{account}'s posts: {e}")
+            cp["last_error"] = f"@{account}: {e}"
+            continue
+        cp["last_ok"] = ig.iso(auto.now_utc())
+        cp.pop("last_error", None)
+        ids = [x["id"] for x in media]
+        if account not in seen:  # first look at this account: don't repost what's already there
+            seen[account] = ids
+            add_log(state, {"account": account, "result": f"started watching @{account}", "state": "info"})
+            continue
+        ko = auto.parse_utc(m["utcDate"])
+        mid = auto.match_key(m)
+        ms = state["matches"].setdefault(mid, {})
+        ms["kickoff"] = m.get("utcDate", "")
+        for post in reversed(media):  # oldest first
+            if post["id"] in seen[account]:
+                continue
+            seen[account].append(post["id"])
+            seen[account] = seen[account][-200:]
+            entry = {"account": account, "link": post.get("permalink", ""), "posted": post.get("timestamp", ""),
+                     "caption": (post.get("caption") or "")[:140]}
+            try:
+                when = auto.parse_utc(post.get("timestamp", "").replace("+0000", "+00:00"))
+            except ValueError:
+                when = auto.now_utc()
+            if when < ko - POST_MIN_AGE:
+                continue
+            kind, fields, reason = classify(post.get("caption") or "")
+            if not kind:
+                add_log(state, {**entry, "state": "skipped", "result": f"skipped: {reason}"})
+                continue
+            story = kinds[kind]
+            if story not in on:
+                add_log(state, {**entry, "state": "skipped", "result": f"{kind}: template is off"})
+                continue
+            if names is None:
+                names = known_names()
+            data = story_data(m, kind, fields, post.get("caption") or "", names)
+            if kind in ("halftime", "fulltime", "lineup"):
+                rec = ms.setdefault(kind, {})
+                if rec.get("state") in ("posted", "processing"):
+                    add_log(state, {**entry, "state": "skipped", "result": f"{kind}: already posted for this match"})
+                    continue
+                rec.clear()
+            else:
+                rec = ms.setdefault("goals", {}).setdefault(post["id"], {})
+            rec["source"] = f"@{account}"
+            label = auto.match_label(m, data, "fulltime" if kind in ("halftime", "fulltime") else "preview")
+            if kind == "goal":
+                label = f"Goal{': ' + data['scorer'] if data.get('scorer') else ''}{' ' + data['minute'] if data.get('minute') else ''}, {label}"
+            elif kind == "lineup":
+                label = f"Team line-up: {label}"
+            meta = {"match_id": mid, "competition": data["competition"], "team": team, "source": "instagram"}
+            had_final_error |= auto.attempt(state, story, data, f"{mid}-{kind}-{post['id']}", rec, label, meta)
+            cp.setdefault("pending", {})
+            if rec.get("state") in ("retrying", "processing"):
+                cp["pending"][post["id"]] = {"story": story, "kind": kind, "mid": mid, "data": data, "label": label,
+                                             "meta": meta}
+            add_log(state, {**entry, "state": rec.get("state", ""), "kind": story,
+                            "result": f"{'posted' if rec.get('state') == 'posted' else rec.get('state', '')} as "
+                                      f"{KIND_NAMES[kind]}{' (women)' if team == 'women' else ''}"
+                                      + (f": {rec.get('error')}" if rec.get("error") else "")})
+            auto.save_state(state)
+    # retry stories that failed for a temporary reason
+    for pid, p in list(cp.get("pending", {}).items()):
+        ms = state["matches"].get(p["mid"], {})
+        rec = ms.get(p["kind"], {}) if p["kind"] != "goal" else ms.get("goals", {}).get(pid, {})
+        if rec.get("state") in ("posted", "failed") or not rec:
+            cp["pending"].pop(pid, None)
+            continue
+        had_final_error |= auto.attempt(state, p["story"], p["data"], f"{p['mid']}-{p['kind']}-{pid}", rec,
+                                        p["label"], p["meta"])
+        if rec.get("state") in ("posted", "failed"):
+            cp["pending"].pop(pid, None)
+        auto.save_state(state)
+    return had_final_error
+
+
+# --------------------------------------------------------------------------- #
+# Live mode
+# --------------------------------------------------------------------------- #
+def git(*args: str) -> bool:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).returncode == 0
+
+
+def save_and_sync() -> None:
+    """Commit the status files and pick up dashboard changes (templates turned on, etc.)."""
+    files = [f for f in STATUS_FILES if (ROOT / f).exists()]
+    if not git("diff", "--quiet", "--", *files):
+        git("add", *files)
+        git("commit", "-q", "-m", "Update story status (match live)")
+    for i in range(4):
+        if git("pull", "--rebase", "-q") and git("push", "-q"):
+            return
+        time.sleep(3 * (i + 1))
+    log("⚠️  Couldn't sync with GitHub this time; will try again in 5 minutes")
+
+
+def full_pass() -> None:
+    """The bot's normal 5-minute jobs."""
+    import feed_posts
+    import insights
+    for name, fn in (("auto stories", auto.run), ("feed post", feed_posts.run), ("scheduled stories", ig.run),
+                     ("insights", insights.collect)):
+        try:
+            fn()
+        except Exception as e:  # noqa: BLE001 - keep the match loop alive
+            log(f"⚠️  {name}: {e}")
+
+
+def live() -> int:
+    if not ENABLED:
+        return 0
+    start = auto.now_utc()
+    matches = live_matches(start)
+    if not matches:
+        return 0
+    log("⚽ Match live mode: " + ", ".join(f"{'Women: ' if auto.team_of(m) == 'women' else ''}"
+                                         f"{auto.match_label(m, auto.match_data(m, 'preview'), 'preview', False)}"
+                                         for m in matches))
+    git("config", "user.name", "story-scheduler[bot]")
+    git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+    names = known_names()
+    last_full = time.monotonic()
+    while True:
+        now = auto.now_utc()
+        state = auto.load_state()
+        check_club_posts(state, matches, names)
+        auto.save_state(state)
+        if time.monotonic() - last_full >= FULL_PASS_EVERY:
+            save_and_sync()
+            full_pass()
+            save_and_sync()
+            last_full = time.monotonic()
+            matches = live_matches(now) or matches
+        matches = [m for m in matches if now <= auto.parse_utc(m["utcDate"]) + WINDOW[1]]
+        if not matches or now - start > MAX_LIVE:
+            break
+        time.sleep(CHECK_EVERY)
+    log("⚽ Match live mode finished")
+    return 0
+
+
+# --------------------------------------------------------------------------- #
+# Test and check
+# --------------------------------------------------------------------------- #
+def test(account: str, link: str, post: bool) -> int:
+    account = account.strip().lstrip("@").lower()
+    team = next((t for t, a in ACCOUNTS.items() if a == account), "men")
+    try:
+        media = club_media(account, 50 if link else 1)
+    except (ig.ApiError, ig.StillProcessing) as e:
+        log(f"❌ Couldn't read @{account}'s posts: {e}")
+        return 1
+    code = re.search(r"/(?:p|reel|tv)/([^/?#]+)", link or "")
+    pick = next((x for x in media if code and code.group(1) in (x.get("permalink") or "")), None) if link else \
+        (media[0] if media else None)
+    if not pick:
+        log("❌ Post not found among their latest 50 posts" if link else "❌ No posts found")
+        return 1
+    caption = pick.get("caption") or ""
+    log(f"Post: {pick.get('permalink')}  ({pick.get('timestamp')})\nCaption: {caption[:400]}\n")
+    kind, fields, reason = classify(caption)
+    if not kind:
+        log(f"The bot would skip this post: {reason}")
+        return 0
+    when = auto.parse_utc(pick["timestamp"].replace("+0000", "+00:00"))
+    try:
+        ms = arsenal_api.fetch_fixtures(team, (when - timedelta(days=2)).date(), (when + timedelta(days=2)).date(),
+                                        auto.TEAM_ID)
+    except arsenal_api.ClubError as e:
+        log(f"❌ {e}")
+        return 1
+    if not ms:
+        log("❌ No match found around the time of this post, so there's nothing to fill the template with")
+        return 1
+    m = min(ms, key=lambda x: abs(auto.parse_utc(x["utcDate"]) - when))
+    data = story_data(m, kind, fields, caption, known_names())
+    story = auto.kind_for(kind, team)
+    log(f"Read as: {kind}  →  story type {story}")
+    for k in ("score", "minute", "scorer", "lineup_or_teaser", "bench", "result"):
+        if data.get(k):
+            log(f"   {{{k}}} = {data[k]}")
+    rec: dict = {}
+    try:
+        url = auto.make_story(story, data, f"test-club-{kind}", rec, post=post)
+    except (ig.ApiError, ig.StillProcessing, auto.DataError) as e:
+        log(f"❌ {e}")
+        return 1
+    if url:
+        log(f"🖼  Image: {url}")
+    if post and rec.get("state") == "posted":
+        log("✅ Posted to Instagram")
+    return 0
+
+
+def check() -> int:
+    ok = True
+    for team, account in ACCOUNTS.items():
+        try:
+            media = club_media(account, 1)
+            latest = media[0] if media else {}
+            log(f"✅ Instagram @{account} ({team}): latest post {latest.get('timestamp', 'none')}")
+        except (ig.ApiError, ig.StillProcessing) as e:
+            log(f"❌ Instagram @{account}: {e}")
+            ok = False
+    return 0 if ok else 2
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if "--live" in a:
+        sys.exit(live())
+    if "--check" in a:
+        sys.exit(check())
+    if "--test" in a:
+        rest = [x for x in a if not x.startswith("--")]
+        sys.exit(test(rest[0] if rest else "arsenal", rest[1] if len(rest) > 1 else "", "--post" in a))
+    print(__doc__)

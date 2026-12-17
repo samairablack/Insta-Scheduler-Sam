@@ -1,0 +1,45 @@
+name: Test a club post
+
+on:
+  workflow_dispatch:
+    inputs:
+      account:
+        description: "Which account"
+        type: choice
+        options: [arsenal, arsenalwfc]
+        default: arsenal
+      link:
+        description: "Link to the post (leave empty for their latest post)"
+        type: string
+        required: false
+      post:
+        description: "Actually post the story to Instagram? (unticked = only make the image and print its link)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Read the post and make the story
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNT: ${{ vars.IG_ACCOUNT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TIMEZONE: ${{ vars.TIMEZONE }}
+          CLUB_MEN_TEAM_ID: ${{ vars.CLUB_MEN_TEAM_ID }}
+          CLUB_WOMEN_TEAM_ID: ${{ vars.CLUB_WOMEN_TEAM_ID }}
+          CLUB_APP_VERSION: ${{ vars.CLUB_APP_VERSION }}
+          CLUB_IG_MEN: ${{ vars.CLUB_IG_MEN }}
+          CLUB_IG_WOMEN: ${{ vars.CLUB_IG_WOMEN }}
+          POST_LINK: ${{ inputs.link }}
+        run: python scripts/club_posts.py --test "${{ inputs.account }}" "$POST_LINK" ${{ inputs.post && '--post' || '' }}

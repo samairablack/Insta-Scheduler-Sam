@@ -146,6 +146,10 @@
   .ed-stage { position: relative; height: min(80vh, 1000px); aspect-ratio: 9 / 16; background: #111; border-radius: 8px;
     overflow: hidden; touch-action: none; user-select: none; }
   .ed-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ed-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+  #editor.photo .story-only, #editor.feed .story-only, #editor:not(.video) .video-only { display: none; }
+  #editor:not(.photo):not(.video) .photo-only { display: none; }
+  #editor:not(.photo) .photo-area-row { display: none; }
   .edbox { position: absolute; border: 1px dashed rgba(255,255,255,.45); cursor: move; }
   .edbox.sel { border: 2px solid #4dabf7; background: rgba(77,171,247,.08); }
   .edbox .h { position: absolute; right: -7px; bottom: -7px; width: 14px; height: 14px; border-radius: 3px;
@@ -173,7 +177,7 @@
   .feed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .feed-grid textarea { width: 100%; font: inherit; font-size: 13px; }
   @media (max-width: 720px) { .feed-grid { grid-template-columns: 1fr; } }
-  #editor:not(.photo) .photo-only { display: none; }
+
   .fields input { font-size: 12px; padding: 4px 8px; }
   @media (max-width: 800px) {
     .ed-body { flex-direction: column; }
@@ -277,6 +281,11 @@
         <div class="list" id="feedHistory"></div>
       </details>
     </div>
+    <details id="clubPostsBox" style="margin-top:14px">
+      <summary>Club posts seen <span id="clubCount"></span></summary>
+      <p class="hint" id="clubStatus" style="margin:6px 0"></p>
+      <div class="list" id="clubPosts"></div>
+    </details>
     <details id="autoHistoryBox" style="margin-top:14px">
       <summary>Recent auto stories <span id="autoCount"></span></summary>
       <div class="list" id="autoHistory"></div>
@@ -342,6 +351,8 @@
       <span class="spacer"></span>
       <label class="btn"><span id="edBgLabel">Change background</span><input type="file" id="edBg" accept="image/*" hidden></label>
       <label class="btn photo-only">Change frame (PNG)<input type="file" id="edOverlay" accept="image/png" hidden></label>
+      <label class="btn story-only" title="An animated background (MP4 or MOV from Canva, up to 60 seconds, 1080 × 1920)">Upload video background<input type="file" id="edVideo" accept="video/mp4,video/quicktime,.mp4,.mov" hidden></label>
+      <button class="btn video-only" id="edVideoClear">Remove video</button>
       <button class="btn" id="edAdd">+ Text box</button>
       <button class="btn" id="edCancel">Cancel</button>
       <button class="btn primary" id="edSave">Save template</button>
@@ -349,6 +360,7 @@
     <div class="ed-body">
       <div class="ed-stage-wrap">
         <div class="ed-stage" id="edStage">
+          <video id="edVideoEl" muted loop playsinline autoplay class="hidden"></video>
           <canvas id="edCanvas" width="1080" height="1920"></canvas>
           <div id="edBoxes"></div>
         </div>
@@ -385,9 +397,23 @@
           </div>
         </div>
         <div class="photo-only">
-          <h3>Photo</h3>
-          <p class="hint">The post uses the newest arsenal.com photo for this team; this photo is the back-up. A light wash
-            over the photo keeps your text readable; your frame (a transparent PNG, 1080 × 1350) goes on top.</p>
+          <h3 id="pTitle">Photo</h3>
+          <p class="hint" id="pHint"></p>
+          <div class="photo-area-row" style="margin-bottom:8px">
+            <label style="display:flex;gap:6px;align-items:center;font-size:13px">
+              <input type="checkbox" id="pAreaOn"> Fit the photo into an area (e.g. the window in your frame)</label>
+            <div class="row" style="gap:6px;margin-top:6px" id="pAreaBox">
+              <label class="field" style="width:70px">X<input type="number" id="pAreaX" step="1"></label>
+              <label class="field" style="width:70px">Y<input type="number" id="pAreaY" step="1"></label>
+              <label class="field" style="width:80px">Width<input type="number" id="pAreaW" step="1"></label>
+              <label class="field" style="width:80px">Height<input type="number" id="pAreaH" step="1"></label>
+            </div>
+          </div>
+          <div class="row" style="gap:8px;margin-bottom:6px">
+            <label class="field" style="width:90px">Fade colour<input type="color" id="pFadeColor"></label>
+            <label class="field" style="width:100px">Fade (%)<input type="number" id="pFade" min="0" max="100" step="5"></label>
+            <label class="field" style="width:120px">Fade height (%)<input type="number" id="pFadeH" min="5" max="100" step="5"></label>
+          </div>
           <div class="row" style="gap:8px">
             <label class="field" style="width:90px">Wash colour<input type="color" id="pWashColor"></label>
             <label class="field" style="width:110px">Wash (%)<input type="number" id="pWash" min="0" max="90" step="5"></label>
@@ -421,7 +447,7 @@
     drafts: [], previews: new Map(), busy: false, connected: false,
     templates: {}, auto: {}, autoKey: "", insights: {}, appSettings: {}, tplCache: new Map(),
   };
-  const MEN_TYPES = ["preview", "halftime", "fulltime", "comeback", "streak", "bigwin", "cleansheet", "table"];
+  const MEN_TYPES = ["preview", "lineup", "goal", "halftime", "fulltime", "comeback", "streak", "bigwin", "cleansheet", "table"];
   const WOMEN_TYPES = MEN_TYPES.map(t => `${t}-women`);
   const FEED_TYPES = ["feed-men", "feed-women"];
   const AUTO_TYPES = [...MEN_TYPES, "headline", ...WOMEN_TYPES, ...FEED_TYPES];
@@ -875,9 +901,11 @@
   // ================= Auto stories & templates =================
   const TYPE_INFO = {
     preview: { name: "Matchday preview", when: "3 hours before kick-off" },
-    halftime: { name: "Half-time score", when: "When the match pauses at half-time" },
-    fulltime: { name: "Full-time result", when: "When the match finishes" },
-    headline: { name: "News headline", when: "For every new Arsenal article" },
+    lineup: { name: "Team line-up", when: "When @arsenal posts the team news" },
+    goal: { name: "Goal", when: "When @arsenal posts a goal" },
+    halftime: { name: "Half-time score", when: "When @arsenal posts the half-time score" },
+    fulltime: { name: "Full-time result", when: "When @arsenal posts full-time (arsenal.com data if not within 30 min)" },
+    headline: { name: "News headline", when: "For every new men's or women's article on arsenal.com" },
     comeback: { name: "Milestone: comeback", when: "After a win from behind at half-time" },
     streak: { name: "Milestone: run", when: "At 3, 5, 7, 10… wins in a row, or every 5 unbeaten" },
     bigwin: { name: "Milestone: big win", when: "After a win by 3 or more goals" },
@@ -885,7 +913,7 @@
     table: { name: "League table", when: "After league matches (PL, UCL league phase)" },
   };
   for (const t of MEN_TYPES) TYPE_INFO[`${t}-women`] = { name: `Women: ${TYPE_INFO[t].name}`,
-    when: t === "table" ? "After Women's Super League matches" : TYPE_INFO[t].when };
+    when: t === "table" ? "After Women's Super League matches" : TYPE_INFO[t].when.replace("@arsenal", "@arsenalwfc") };
   TYPE_INFO["feed-men"] = { name: "Fixtures this week: men's slide", when: "Mondays 9:00 AM UK, first slide of the carousel" };
   TYPE_INFO["feed-women"] = { name: "Fixtures this week: women's slide", when: "Mondays 9:00 AM UK, second slide" };
   const baseType = k => k.replace(/-b$/, "");
@@ -902,8 +930,19 @@
     fulltime: { ...MATCH_SAMPLE, home_score: "2", away_score: "1", score: "2–1", arsenal_score: "2", opponent_score: "1",
       result: "WIN", penalties: "", home_scorers: "Saka 23'\nGyökeres 67'", away_scorers: "Palmer 51'" },
     headline: { headline: "Arteta confirms Saliba will return for the north London derby after injury scare",
+      summary: "The boss gave an update on William's fitness ahead of Sunday's game at the Emirates.", photo_url: "",
       source: "The Athletic", published: "13 Dec, 3:05 PM", date: "Sat 13 Dec", time: "3:05 PM" },
   };
+  SAMPLE.goal = { ...SAMPLE.fulltime, result: "", scorer: "Bukayo Saka", scorer_surname: "Saka", minute: "23'",
+    score: "1–0", home_score: "1", away_score: "0", arsenal_score: "1", opponent_score: "0", score_line: "Arsenal 1–0 Chelsea" };
+  SAMPLE.lineup = { ...MATCH_SAMPLE, lineup_count: "11",
+    lineup: "Raya, White, Saliba, Gabriel, Calafiori, Rice, Zubimendi, Odegaard, Saka, Gyokeres, Martinelli",
+    lineup_or_teaser: "Raya, White, Saliba, Gabriel, Calafiori, Rice, Zubimendi, Odegaard, Saka, Gyokeres, Martinelli",
+    bench: "Arrizabalaga, Timber, Lewis-Skelly, Merino, Eze, Trossard, Madueke, Havertz, Nwaneri" };
+  ["Raya", "White", "Saliba", "Gabriel", "Calafiori", "Rice", "Zubimendi", "Odegaard", "Saka", "Gyokeres", "Martinelli"]
+    .forEach((n, i) => { SAMPLE.lineup[`player_${i + 1}`] = n; });
+  SAMPLE.halftime.minute = "45'";
+  SAMPLE.fulltime.minute = "";
   const FT_SAMPLE = { ...SAMPLE.fulltime, home_short: "Chelsea", away_short: "Arsenal", home_score: "1", away_score: "3",
     score: "1–3", arsenal_score: "3", opponent_score: "1", opponent: "Chelsea", home_away: "AWAY" };
   SAMPLE.comeback = { ...FT_SAMPLE, milestone_title: "COMEBACK WIN", milestone_text: "From 0–1 down at half-time" };
@@ -1017,25 +1056,43 @@
       ctx.fillText(ln, lx, base);
     });
   }
+  const hexRgb = hex => { const m = /^#?([0-9a-f]{6})$/i.exec(hex || "") || [0, "000000"];
+    return [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)); };
   const repoFileUrl = path => path && state.headSha
     ? `https://raw.githubusercontent.com/${enc(state.settings.owner)}/${enc(state.settings.repo)}/${state.headSha}/${encPath(path)}` : null;
-  async function drawTemplate(canvas, tpl, data) {
+  async function drawTemplate(canvas, tpl, data, opts = {}) {
     await loadFonts();
     const W = tplW(tpl), H = tplH(tpl);
-    const url = bgUrl(tpl), bg = url ? await getImage(url) : null;
+    const url = opts.transparent ? null : bgUrl(tpl), bg = url ? await getImage(url) : null;
     const ovUrl = tpl._ovObjectUrl || (tpl._ovCleared ? null : repoFileUrl(tpl.overlay));
     const ov = ovUrl ? await getImage(ovUrl) : null;
     const ctx = canvas.getContext("2d"), k = canvas.width / W;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = "#141414"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (opts.transparent) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    else { ctx.fillStyle = "#141414"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
     ctx.setTransform(k, 0, 0, k, 0, 0);
     if (bg) {
       const s = Math.max(W / bg.naturalWidth, H / bg.naturalHeight);
       ctx.drawImage(bg, (W - bg.naturalWidth * s) / 2, (H - bg.naturalHeight * s) / 2, bg.naturalWidth * s, bg.naturalHeight * s);
     }
-    if (tpl.photo && tpl.wash && tpl.wash.opacity > 0) {  // wash over the (example) photo
+    const pa = tpl.photo && tpl.photo_area;
+    if (pa) {  // where the article photo will go (the real photo is only known when a story is made)
+      ctx.fillStyle = "#3a3a3a"; ctx.fillRect(pa.x, pa.y, pa.w, pa.h);
+      ctx.fillStyle = "#8a8a8a"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = `700 ${Math.max(24, Math.min(90, pa.w / 9))}px Inter, sans-serif`;
+      ctx.fillText("ARTICLE PHOTO", pa.x + pa.w / 2, pa.y + pa.h / 2);
+    }
+    if ((tpl.photo || tpl.video) && tpl.wash && tpl.wash.opacity > 0) {  // wash over the photo / video
       ctx.globalAlpha = Math.min(1, tpl.wash.opacity); ctx.fillStyle = tpl.wash.color || "#FFFFFF";
       ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+    }
+    if (tpl.fade && tpl.fade.opacity > 0) {  // dark fade at the bottom (same curve as render.py)
+      const fh = H * Math.max(0.05, Math.min(1, tpl.fade.height || 0.5));
+      const [r, g, b] = hexRgb(tpl.fade.color || "#000000"), a = Math.min(1, tpl.fade.opacity);
+      const grad = ctx.createLinearGradient(0, H - fh, 0, H);
+      grad.addColorStop(0, `rgba(${r},${g},${b},0)`); grad.addColorStop(0.6, `rgba(${r},${g},${b},${a})`);
+      grad.addColorStop(1, `rgba(${r},${g},${b},${a})`);
+      ctx.fillStyle = grad; ctx.fillRect(0, H - fh, W, fh);
     }
     if (ov) ctx.drawImage(ov, 0, 0, W, H);
     for (const box of tpl.boxes || []) {
@@ -1132,6 +1189,7 @@
         drawTemplate(canvas, tpl, SAMPLE[type]);
         const on = !!tpl.enabled;
         const frame = h("div", { class: "frame", style: `aspect-ratio:${tplW(tpl)} / ${tplH(tpl)}` }, canvas);
+        if (tpl.video && !tpl.photo) frame.append(h("span", { class: "badge", style: "left:auto;right:8px" }, "▶ Video"));
         const isFeed = FEED_TYPES.includes(type);
         if (b) {
           const cb = h("canvas", { class: "tpl", width: 360, height: 640 });
@@ -1168,6 +1226,24 @@
                 onclick: () => startAB(type) }, "A/B test"),
               h("button", { class: `btn small ${on ? "" : "primary"}`, onclick: () => toggleTemplate(type, !on) }, on ? "Turn off" : "Turn on")))));
       }
+    }
+    const cp = state.auto.club_posts || {};
+    const clog = (cp.log || []).slice().reverse();
+    const clist = $("#clubPosts"); clist.replaceChildren();
+    $("#clubCount").textContent = clog.length ? `(${clog.length})` : "";
+    $("#clubStatus").textContent = "During matches the bot checks @arsenal and @arsenalwfc every minute for goal, half-time, "
+      + "full-time and line-up posts. " + (cp.last_error ? `Last problem: ${cp.last_error}` :
+        cp.last_ok ? `Last checked ${fmt.format(new Date(cp.last_ok))}.` : "Not checked yet (it starts 90 minutes before a kick-off).");
+    if (!clog.length) clist.append(h("div", { class: "empty" }, "Nothing yet."));
+    for (const e of clog) {
+      const kind = e.state === "posted" ? "ok" : e.state === "failed" ? "bad" : e.state === "skipped" ? "muted" : e.state === "info" ? "info" : "warn";
+      clist.append(h("div", { class: "list-row" },
+        h("span", { class: `pill ${kind}` }, e.state === "info" ? "Info" : e.state === "posted" ? "Posted" :
+          e.state === "skipped" ? "Skipped" : e.state === "failed" ? "Failed" : "Retrying"),
+        h("span", { class: "tag" }, `@${e.account}`),
+        h("span", { class: "grow" }, e.result || "", e.caption ? h("div", { class: "muted", style: "font-size:12px" }, e.caption) : null),
+        h("span", { class: "muted" }, e.at ? fmt.format(new Date(e.at)) : ""),
+        e.link ? h("a", { href: e.link, target: "_blank", rel: "noopener" }, "Post") : null));
     }
     const posts = (state.auto.posts || []).slice().reverse();
     const list = $("#autoHistory"); list.replaceChildren();
@@ -1247,17 +1323,28 @@
   function openEditor(key) {
     const base = state.templates[key], type = baseType(key);
     if (!base) return;
-    ed.type = key; ed.tpl = clone(base); ed.sel = -1; ed.bgBlob = null; ed.ovBlob = null;
+    ed.type = key; ed.tpl = clone(base); ed.sel = -1; ed.bgBlob = null; ed.ovBlob = null; ed.videoBlob = null;
     CW = tplW(ed.tpl); CH = tplH(ed.tpl);
     $("#edCanvas").width = CW; $("#edCanvas").height = CH;
     $("#edStage").style.aspectRatio = `${CW} / ${CH}`;
-    const photo = !!ed.tpl.photo;
+    const photo = !!ed.tpl.photo, feed = FEED_TYPES.includes(type);
     $("#editor").classList.toggle("photo", photo);
+    $("#editor").classList.toggle("feed", feed);
     $("#edBgLabel").textContent = photo ? "Change back-up photo" : "Change background";
-    if (photo) {
-      ed.tpl.wash = { color: "#FFFFFF", opacity: 0, ...(ed.tpl.wash || {}) };
-      $("#pWashColor").value = ed.tpl.wash.color; $("#pWash").value = Math.round(ed.tpl.wash.opacity * 100);
-    }
+    ed.tpl.wash = { color: "#FFFFFF", opacity: 0, ...(ed.tpl.wash || {}) };
+    ed.tpl.fade = { color: "#000000", opacity: 0, height: 0.5, ...(ed.tpl.fade || {}) };
+    $("#pWashColor").value = ed.tpl.wash.color; $("#pWash").value = Math.round(ed.tpl.wash.opacity * 100);
+    $("#pFadeColor").value = ed.tpl.fade.color; $("#pFade").value = Math.round(ed.tpl.fade.opacity * 100);
+    $("#pFadeH").value = Math.round(ed.tpl.fade.height * 100);
+    $("#pTitle").textContent = photo ? "Photo" : "Video background";
+    syncArea();
+    $("#pHint").textContent = feed ? "The post uses the newest arsenal.com photo for this team; the back-up photo is used if none suits. "
+      + "A light wash keeps your text readable; your frame (a transparent PNG, 1080 × 1350) goes on top."
+      : photo ? "The story uses the article's own photo; the back-up photo is used if it has none. A dark fade at the bottom "
+      + "keeps the headline and summary readable."
+      : "Your video plays behind the text. The live text is added on top when the story is made, and the story is "
+      + "posted as a video. Fade, wash and frame (a transparent PNG, 1080 × 1920) go over the video.";
+    setVideo(ed.tpl.video ? repoFileUrl(ed.tpl.video) : null);
     ed.data = { ...SAMPLE[type] };
     $("#edTitle").textContent = TYPE_INFO[type].name + (key.endsWith("-b") ? " · version B" : "");
     $("#edWhen").textContent = "· " + TYPE_INFO[type].when;
@@ -1270,13 +1357,24 @@
   }
   function closeEditor() {
     $("#editor").classList.add("hidden"); document.body.style.overflow = "";
+    if (ed.tpl && ed.tpl._videoObjectUrl) URL.revokeObjectURL(ed.tpl._videoObjectUrl);
+    setVideo(null);
     if (ed.tpl && ed.tpl._bgObjectUrl) URL.revokeObjectURL(ed.tpl._bgObjectUrl);
     if (ed.tpl && ed.tpl._ovObjectUrl) URL.revokeObjectURL(ed.tpl._ovObjectUrl);
     ed.tpl = null;
   }
   function redraw() {
     cancelAnimationFrame(ed.raf);
-    ed.raf = requestAnimationFrame(() => { if (ed.tpl) drawTemplate($("#edCanvas"), ed.tpl, ed.data); });
+    ed.raf = requestAnimationFrame(() => {
+      if (ed.tpl) drawTemplate($("#edCanvas"), ed.tpl, ed.data, { transparent: !!ed.videoUrl });
+    });
+  }
+  function setVideo(url) {  // the editor's video preview behind the (then transparent) canvas
+    const v = $("#edVideoEl");
+    ed.videoUrl = url || null;
+    $("#editor").classList.toggle("video", !!url);
+    v.classList.toggle("hidden", !url);
+    if (url) { v.src = url; v.play().catch(() => {}); } else { v.removeAttribute("src"); v.load(); }
   }
   function renderFields() {
     const box = $("#edFields"); box.replaceChildren();
@@ -1415,6 +1513,53 @@
     if (ed.tpl._ovObjectUrl) URL.revokeObjectURL(ed.tpl._ovObjectUrl);
     delete ed.tpl._ovObjectUrl; ed.ovBlob = null; ed.tpl._ovCleared = true; redraw();
   });
+  function syncArea() {
+    const a = ed.tpl.photo_area;
+    $("#pAreaOn").checked = !!a;
+    $("#pAreaBox").classList.toggle("hidden", !a);
+    if (a) { $("#pAreaX").value = a.x; $("#pAreaY").value = a.y; $("#pAreaW").value = a.w; $("#pAreaH").value = a.h; }
+  }
+  $("#pAreaOn").addEventListener("change", e => {
+    if (e.target.checked) ed.tpl.photo_area = { x: 0, y: 0, w: CW, h: Math.round(CH * 0.47) };
+    else delete ed.tpl.photo_area;
+    syncArea(); redraw();
+  });
+  for (const [id, k] of [["#pAreaX", "x"], ["#pAreaY", "y"], ["#pAreaW", "w"], ["#pAreaH", "h"]])
+    $(id).addEventListener("input", e => {
+      if (!ed.tpl.photo_area) return;
+      const max = k === "x" || k === "w" ? CW : CH;
+      ed.tpl.photo_area[k] = Math.max(0, Math.min(max, Math.round(parseFloat(e.target.value) || 0))); redraw();
+    });
+  const VIDEO_MAX_MB = 25;
+  $("#edVideo").addEventListener("change", async e => {
+    const file = e.target.files[0]; e.target.value = "";
+    if (!file) return;
+    if (file.size > VIDEO_MAX_MB * 1024 * 1024) {
+      toast(`That video is ${(file.size / 1048576).toFixed(0)} MB. Please keep it under ${VIDEO_MAX_MB} MB (Canva's default export usually is).`, "error");
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    const probe = document.createElement("video"); probe.preload = "metadata"; probe.src = url;
+    try {
+      await new Promise((ok, bad) => { probe.onloadedmetadata = ok; probe.onerror = () => bad(new Error("That file can't be played as a video")); });
+    } catch (err) { URL.revokeObjectURL(url); toast(err.message, "error"); return; }
+    if (probe.duration > 60.5) toast(`The video is ${Math.round(probe.duration)} seconds long; stories use the first 60 seconds.`);
+    if (probe.videoWidth && Math.abs(probe.videoWidth / probe.videoHeight - 9 / 16) > 0.02)
+      toast("The video isn't 9:16 (1080 × 1920), so it will be cropped to fit.");
+    if (ed.tpl._videoObjectUrl) URL.revokeObjectURL(ed.tpl._videoObjectUrl);
+    ed.videoBlob = file; ed.videoExt = /\.mov$/i.test(file.name) || file.type === "video/quicktime" ? "mov" : "mp4";
+    ed.tpl._videoObjectUrl = url; delete ed.tpl._videoCleared;
+    setVideo(url); redraw();
+  });
+  $("#edVideoClear").addEventListener("click", () => {
+    if (ed.tpl._videoObjectUrl) URL.revokeObjectURL(ed.tpl._videoObjectUrl);
+    delete ed.tpl._videoObjectUrl; ed.videoBlob = null; ed.tpl._videoCleared = true;
+    setVideo(null); redraw();
+  });
+  for (const [id, key, scale] of [["#pFade", "opacity", 100], ["#pFadeH", "height", 100]])
+    $(id).addEventListener("input", e => {
+      ed.tpl.fade[key] = Math.max(0, Math.min(1, (parseFloat(e.target.value) || 0) / scale)); redraw(); });
+  $("#pFadeColor").addEventListener("input", e => { ed.tpl.fade.color = e.target.value; redraw(); });
   $("#pWash").addEventListener("input", e => {
     ed.tpl.wash.opacity = Math.max(0, Math.min(0.9, (parseFloat(e.target.value) || 0) / 100)); redraw(); });
   $("#pWashColor").addEventListener("input", e => { ed.tpl.wash.color = e.target.value; redraw(); });
@@ -1431,9 +1576,17 @@
     setBusy(true); $("#edSave").disabled = true;
     try {
       const type = ed.type, tpl = clone(ed.tpl);
-      delete tpl._bgObjectUrl; delete tpl._ovObjectUrl;
+      delete tpl._bgObjectUrl; delete tpl._ovObjectUrl; delete tpl._videoObjectUrl;
       if (tpl._ovCleared) { delete tpl.overlay; delete tpl._ovCleared; }
-      let bgSha = null, ovSha = null;
+      if (tpl._videoCleared) { delete tpl.video; delete tpl._videoCleared; }
+      if (!(tpl.wash && tpl.wash.opacity > 0)) delete tpl.wash;
+      if (!(tpl.fade && tpl.fade.opacity > 0)) delete tpl.fade;
+      let bgSha = null, ovSha = null, videoSha = null;
+      if (ed.videoBlob) {
+        toast("Uploading the video…");
+        tpl.video = `templates/${type}-video-${Date.now()}.${ed.videoExt || "mp4"}`;
+        videoSha = (await gh(repo("/git/blobs"), { method: "POST", body: { content: await blobToBase64(ed.videoBlob), encoding: "base64" } })).sha;
+      }
       if (ed.ovBlob) {
         tpl.overlay = `templates/${type}-frame-${Date.now()}.png`;
         ovSha = (await gh(repo("/git/blobs"), { method: "POST", body: { content: await blobToBase64(ed.ovBlob), encoding: "base64" } })).sha;
@@ -1449,6 +1602,7 @@
         const files = [{ path: `templates/${type}.json`, content: JSON.stringify(tpl, null, 2) + "\n" }];
         if (bgSha) files.push({ path: tpl.background, sha: bgSha });
         if (ovSha) files.push({ path: tpl.overlay, sha: ovSha });
+        if (videoSha) files.push({ path: tpl.video, sha: videoSha });
         return files;
       });
       toast("Template saved ✓");
