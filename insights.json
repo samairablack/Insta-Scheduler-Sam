@@ -56,7 +56,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "missed",
    "team": "women",
    "type": "preview-women",
    "variant": "A"
@@ -104,6 +104,10 @@
     "1h": {
      "at": "2026-12-17T14:36:20Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
+    "6h": {
+     "at": "2026-12-17T19:18:24Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },
    "source": "auto",
@@ -119,13 +123,17 @@
      "at": "2026-12-17T01:25:14Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     },
+    "23h": {
+     "at": "2026-12-17T19:18:24Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
     "6h": {
      "at": "2026-12-17T07:33:17Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "missed",
    "type": "headline",
    "variant": "A"
   }

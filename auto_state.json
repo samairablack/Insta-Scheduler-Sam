@@ -26,24 +26,17 @@
   "news": {
     "initialized": true,
     "pending": {
-      "https://www.arsenal.com/news/everything-you-need-to-know-before-uwcl-play-off-draw-aFf4N1F9wch1": {
+      "https://www.arsenal.com/news/fpl-focus-how-to-plan-for-the-festive-fixtures-aTSVD5L3bVoO": {
         "attempts": 1,
         "error": "Instagram API error, HTTP 400: API access blocked. (code 200)",
-        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/e992b444e4fb73cb7ab149d403c2f910aa7047b2/headline-https-www-arsenal-com-news-everything-you-need-to-know-befor-1797518176.jpg",
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/f051f7f5d0947aed2089450a59d6c187c0ee4428/headline-https-www-arsenal-com-news-fpl-focus-how-to-plan-for-the-fes-1797535100.jpg",
         "state": "retrying",
         "variant": "A"
       },
-      "https://www.arsenal.com/news/how-to-watch-charlton-athletic-v-arsenal-women-live-on-tv-aOJIV1h5dyll": {
+      "https://www.arsenal.com/news/returning-premier-league-trophy-to-streets-of-north-london-aUNIA7n6KHXr": {
         "attempts": 1,
         "error": "Instagram API error, HTTP 400: API access blocked. (code 200)",
-        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/dcd12410bf6e7effe4d8e5491ed626d64dfeb34e/headline-https-www-arsenal-com-news-how-to-watch-charlton-athletic-v--1797518165.jpg",
-        "state": "retrying",
-        "variant": "A"
-      },
-      "https://www.arsenal.com/news/match-of-the-week-henry-downs-red-devils-aD1Q78Z4vfJH": {
-        "attempts": 1,
-        "error": "Instagram API error, HTTP 400: API access blocked. (code 200)",
-        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/8de2256ad88a08d6249fce2f07a770736e9757a1/headline-https-www-arsenal-com-news-match-of-the-week-henry-downs-red-1797518171.jpg",
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/71f5911bc984886bff335687b7bdffa8a038c9f9/headline-https-www-arsenal-com-news-returning-premier-league-trophy-t-1797535096.jpg",
         "state": "retrying",
         "variant": "A"
       }
@@ -286,7 +279,11 @@
       "https://www.arsenal.com/news/highlights-inter-milan-1-6-arsenal-women-aXcOo3w1pzVj",
       "https://www.arsenal.com/news/stream-u21s-against-manchester-city-on-friday-night-aW0K27y3dzXH",
       "https://www.arsenal.com/ticket-information/ticket-information-bradford-city-v-arsenal-a34x30R74EMh",
-      "https://www.arsenal.com/news/disabled-supporters-ticket-info-bradford-city-a-aSERo7B5pBNO"
+      "https://www.arsenal.com/news/disabled-supporters-ticket-info-bradford-city-a-aSERo7B5pBNO",
+      "https://www.arsenal.com/news/how-to-watch-charlton-athletic-v-arsenal-women-live-on-tv-aOJIV1h5dyll",
+      "https://www.arsenal.com/news/match-of-the-week-henry-downs-red-devils-aD1Q78Z4vfJH",
+      "https://www.arsenal.com/news/everything-you-need-to-know-before-uwcl-play-off-draw-aFf4N1F9wch1",
+      "https://www.arsenal.com/news/quiz-can-you-spot-the-gunner-aJ5D60n30OFP"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
