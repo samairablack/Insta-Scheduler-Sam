@@ -25,22 +25,7 @@
   },
   "news": {
     "initialized": true,
-    "pending": {
-      "https://www.arsenal.com/news/fpl-focus-how-to-plan-for-the-festive-fixtures-aTSVD5L3bVoO": {
-        "attempts": 1,
-        "error": "Instagram API error, HTTP 400: API access blocked. (code 200)",
-        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/f051f7f5d0947aed2089450a59d6c187c0ee4428/headline-https-www-arsenal-com-news-fpl-focus-how-to-plan-for-the-fes-1797535100.jpg",
-        "state": "retrying",
-        "variant": "A"
-      },
-      "https://www.arsenal.com/news/returning-premier-league-trophy-to-streets-of-north-london-aUNIA7n6KHXr": {
-        "attempts": 1,
-        "error": "Instagram API error, HTTP 400: API access blocked. (code 200)",
-        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/71f5911bc984886bff335687b7bdffa8a038c9f9/headline-https-www-arsenal-com-news-returning-premier-league-trophy-t-1797535096.jpg",
-        "state": "retrying",
-        "variant": "A"
-      }
-    },
+    "pending": {},
     "seen": [
       "https://www.nytimes.com/athletic/7730454/2026/10/27/arsenal-drone-fleetwood-league-cup-game-stopped/",
       "https://www.nytimes.com/athletic/7730617/2026/10/27/arsenal-shock-defeat-fleetwood-league-cup/",
@@ -283,7 +268,9 @@
       "https://www.arsenal.com/news/how-to-watch-charlton-athletic-v-arsenal-women-live-on-tv-aOJIV1h5dyll",
       "https://www.arsenal.com/news/match-of-the-week-henry-downs-red-devils-aD1Q78Z4vfJH",
       "https://www.arsenal.com/news/everything-you-need-to-know-before-uwcl-play-off-draw-aFf4N1F9wch1",
-      "https://www.arsenal.com/news/quiz-can-you-spot-the-gunner-aJ5D60n30OFP"
+      "https://www.arsenal.com/news/quiz-can-you-spot-the-gunner-aJ5D60n30OFP",
+      "https://www.arsenal.com/news/returning-premier-league-trophy-to-streets-of-north-london-aUNIA7n6KHXr",
+      "https://www.arsenal.com/news/fpl-focus-how-to-plan-for-the-festive-fixtures-aTSVD5L3bVoO"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
