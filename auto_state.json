@@ -290,7 +290,11 @@
       "https://www.arsenal.com/news/every-word-of-melissas-pre-charlton-press-conference-a8NxX4s9uHS5",
       "https://www.arsenal.com/news/melissa-well-have-to-chip-away-at-them-aTfbV3I8KZqP",
       "https://www.arsenal.com/news/uwcl-play-off-opposition-confirmed-aVpb08i9LuUE",
-      "https://www.arsenal.com/news/every-word-of-mikels-pre-manchester-united-press-conference-aP4sq3h9x6Mk"
+      "https://www.arsenal.com/news/every-word-of-mikels-pre-manchester-united-press-conference-aP4sq3h9x6Mk",
+      "https://www.arsenal.com/news/mikel-reflects-on-seven-special-years-in-charge-aT8yK5z9Xg0e",
+      "https://www.arsenal.com/news/smith-named-canada-women-player-of-the-year-aGC875r3eQ1A",
+      "https://www.arsenal.com/news/arteta-expecting-stern-test-from-manchester-united-afQ2Y0B6tNeo",
+      "https://www.arsenal.com/news/nick-cushing-appointed-arsenal-women-head-coach-abCBG9C5mLjq"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -397,6 +401,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-18T21:49:05Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/ac70cd8a0af5c7c1e6ea52a04cce665e1a7146b8/headline-https-www-arsenal-com-news-nick-cushing-appointed-arsenal-wo-1797630532.jpg",
+      "key": "https://www.arsenal.com/news/nick-cushing-appointed-arsenal-women-head-coach-abCBG9C5mLjq",
+      "label": "Nick Cushing appointed Arsenal Women head coach",
+      "media_id": "18461832664130186",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {},
@@ -406,7 +420,7 @@
       "B": 0
     },
     "headline": {
-      "A": 8,
+      "A": 9,
       "B": 0
     },
     "preview-women": {
