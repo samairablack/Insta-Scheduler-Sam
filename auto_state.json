@@ -39,7 +39,22 @@
   },
   "news": {
     "initialized": true,
-    "pending": {},
+    "pending": {
+      "https://www.arsenal.com/feature/7-of-our-best-home-wins-against-manchester-united-azRnN6F5lQh6": {
+        "attempts": 1,
+        "error": "Instagram API error, HTTP 400: API access blocked. (code 200)",
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/d79d6e23525ba58faa1c7becc1442cc44f320209/headline-https-www-arsenal-com-feature-7-of-our-best-home-wins-agains-1797580176.jpg",
+        "state": "retrying",
+        "variant": "A"
+      },
+      "https://www.arsenal.com/feature/the-man-who-scored-100-for-arsenal-and-man-utd-aBi1G1w2kHTZ": {
+        "attempts": 1,
+        "error": "Instagram API error, HTTP 400: API access blocked. (code 200)",
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/9973d2605386802f90af5a7188e2fed73fde367c/headline-https-www-arsenal-com-feature-the-man-who-scored-100-for-ars-1797580171.jpg",
+        "state": "retrying",
+        "variant": "A"
+      }
+    },
     "seen": [
       "https://www.nytimes.com/athletic/7730454/2026/10/27/arsenal-drone-fleetwood-league-cup-game-stopped/",
       "https://www.nytimes.com/athletic/7730617/2026/10/27/arsenal-shock-defeat-fleetwood-league-cup/",
