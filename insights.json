@@ -14,7 +14,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "missed",
    "type": "headline",
    "variant": "A"
   },
@@ -34,7 +34,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "missed",
    "team": "women",
    "type": "fulltime-women",
    "variant": "A"
@@ -75,7 +75,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "missed",
    "type": "headline",
    "variant": "A"
   },
@@ -93,7 +93,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "missed",
    "type": "headline",
    "variant": "A"
   },

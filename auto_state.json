@@ -1,5 +1,12 @@
 {
   "matches": {
+    "men-2026-12-20": {
+      "fulltime": {},
+      "halftime": {},
+      "kickoff": "2026-12-20T16:30:00Z",
+      "preview": {},
+      "preview_hours": 3.0
+    },
     "women-2026-12-16": {
       "finished_seen_at": "2026-12-17T01:24:21Z",
       "fulltime": {
@@ -20,6 +27,13 @@
         "state": "posted",
         "variant": "A"
       },
+      "preview_hours": 3.0
+    },
+    "women-2026-12-20": {
+      "fulltime": {},
+      "halftime": {},
+      "kickoff": "2026-12-20T12:00:00Z",
+      "preview": {},
       "preview_hours": 3.0
     }
   },
