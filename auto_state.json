@@ -294,7 +294,8 @@
       "https://www.arsenal.com/news/mikel-reflects-on-seven-special-years-in-charge-aT8yK5z9Xg0e",
       "https://www.arsenal.com/news/smith-named-canada-women-player-of-the-year-aGC875r3eQ1A",
       "https://www.arsenal.com/news/arteta-expecting-stern-test-from-manchester-united-afQ2Y0B6tNeo",
-      "https://www.arsenal.com/news/nick-cushing-appointed-arsenal-women-head-coach-abCBG9C5mLjq"
+      "https://www.arsenal.com/news/nick-cushing-appointed-arsenal-women-head-coach-abCBG9C5mLjq",
+      "https://www.arsenal.com/news/full-match-inter-milan-1-6-arsenal-women-aAJxz8M5MqbN"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -411,6 +412,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-19T00:56:18Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/3e89a180f1653c1ba7b2e1a0f04bac8698c97979/headline-https-www-arsenal-com-news-full-match-inter-milan-1-6-arsena-1797641750.jpg",
+      "key": "https://www.arsenal.com/news/full-match-inter-milan-1-6-arsenal-women-aAJxz8M5MqbN",
+      "label": "Full match: Inter Milan 1-6 Arsenal Women",
+      "media_id": "18143498191727692",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {},
@@ -420,7 +431,7 @@
       "B": 0
     },
     "headline": {
-      "A": 9,
+      "A": 10,
       "B": 0
     },
     "preview-women": {

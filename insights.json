@@ -2,16 +2,16 @@
  "stories": {
   "17974441902230019": {
    "final": {
-    "navigation": 43,
-    "reach": 42,
+    "navigation": 62,
+    "reach": 60,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 3,
+    "swipe_forward": 4,
     "tap_back": 1,
-    "tap_exit": 2,
-    "tap_forward": 37,
+    "tap_exit": 4,
+    "tap_forward": 53,
     "total_interactions": 0,
-    "views": 49
+    "views": 68
    },
    "label": "Every word of Mikel's pre-Manchester United press conference",
    "posted_at": "2026-12-18T17:56:56Z",
@@ -28,6 +28,19 @@
      "tap_forward": 37,
      "total_interactions": 0,
      "views": 49
+    },
+    "6h": {
+     "at": "2026-12-19T00:56:18Z",
+     "navigation": 62,
+     "reach": 60,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 4,
+     "tap_back": 1,
+     "tap_exit": 4,
+     "tap_forward": 53,
+     "total_interactions": 0,
+     "views": 68
     }
    },
    "source": "auto",
@@ -152,16 +165,16 @@
   },
   "18136328035702150": {
    "final": {
-    "navigation": 49,
-    "reach": 49,
+    "navigation": 70,
+    "reach": 71,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 3,
+    "swipe_forward": 8,
     "tap_back": 1,
-    "tap_exit": 2,
-    "tap_forward": 43,
+    "tap_exit": 3,
+    "tap_forward": 58,
     "total_interactions": 0,
-    "views": 57
+    "views": 82
    },
    "label": "The man who scored 100 for Arsenal and Man Utd",
    "posted_at": "2026-12-18T17:56:29Z",
@@ -178,6 +191,19 @@
      "tap_forward": 43,
      "total_interactions": 0,
      "views": 57
+    },
+    "6h": {
+     "at": "2026-12-19T00:56:18Z",
+     "navigation": 70,
+     "reach": 71,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 8,
+     "tap_back": 1,
+     "tap_exit": 3,
+     "tap_forward": 58,
+     "total_interactions": 0,
+     "views": 82
     }
    },
    "source": "auto",
@@ -187,15 +213,16 @@
   },
   "18139225925510189": {
    "final": {
-    "navigation": 47,
-    "reach": 44,
+    "navigation": 69,
+    "reach": 64,
     "replies": 0,
     "shares": 0,
+    "swipe_forward": 4,
     "tap_back": 3,
-    "tap_exit": 2,
-    "tap_forward": 42,
+    "tap_exit": 3,
+    "tap_forward": 59,
     "total_interactions": 0,
-    "views": 56
+    "views": 78
    },
    "label": "UWCL play-off opposition confirmed",
    "posted_at": "2026-12-18T17:56:42Z",
@@ -211,8 +238,30 @@
      "tap_forward": 42,
      "total_interactions": 0,
      "views": 56
+    },
+    "6h": {
+     "at": "2026-12-19T00:56:18Z",
+     "navigation": 69,
+     "reach": 64,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 4,
+     "tap_back": 3,
+     "tap_exit": 3,
+     "tap_forward": 59,
+     "total_interactions": 0,
+     "views": 78
     }
    },
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
+  "18143498191727692": {
+   "label": "Full match: Inter Milan 1-6 Arsenal Women",
+   "posted_at": "2026-12-19T00:56:18Z",
+   "snapshots": {},
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -241,9 +290,35 @@
    "variant": "A"
   },
   "18461832664130186": {
+   "final": {
+    "navigation": 41,
+    "reach": 38,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 2,
+    "tap_back": 2,
+    "tap_exit": 5,
+    "tap_forward": 32,
+    "total_interactions": 0,
+    "views": 44
+   },
    "label": "Nick Cushing appointed Arsenal Women head coach",
    "posted_at": "2026-12-18T21:49:05Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-19T00:56:18Z",
+     "navigation": 41,
+     "reach": 38,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 2,
+     "tap_exit": 5,
+     "tap_forward": 32,
+     "total_interactions": 0,
+     "views": 44
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
