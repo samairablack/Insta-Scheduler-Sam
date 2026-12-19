@@ -80,9 +80,33 @@
    "variant": "A"
   },
   "18006670142994772": {
+   "final": {
+    "navigation": 25,
+    "reach": 25,
+    "replies": 0,
+    "shares": 0,
+    "tap_back": 1,
+    "tap_exit": 4,
+    "tap_forward": 20,
+    "total_interactions": 0,
+    "views": 38
+   },
    "label": "Kepa on trophies and addiction to winning",
    "posted_at": "2026-12-19T19:57:44Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-19T22:56:14Z",
+     "navigation": 25,
+     "reach": 25,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 1,
+     "tap_exit": 4,
+     "tap_forward": 20,
+     "total_interactions": 0,
+     "views": 38
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -90,15 +114,16 @@
   },
   "18018782468995688": {
    "final": {
-    "navigation": 38,
-    "reach": 37,
+    "navigation": 55,
+    "reach": 52,
     "replies": 0,
     "shares": 0,
     "swipe_forward": 1,
+    "tap_back": 1,
     "tap_exit": 3,
-    "tap_forward": 34,
+    "tap_forward": 50,
     "total_interactions": 0,
-    "views": 43
+    "views": 64
    },
    "label": "Preview: Charlton Athletic v Arsenal Women",
    "posted_at": "2026-12-19T16:35:48Z",
@@ -114,6 +139,19 @@
      "tap_forward": 34,
      "total_interactions": 0,
      "views": 43
+    },
+    "6h": {
+     "at": "2026-12-19T22:56:14Z",
+     "navigation": 55,
+     "reach": 52,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 1,
+     "tap_exit": 3,
+     "tap_forward": 50,
+     "total_interactions": 0,
+     "views": 64
     }
    },
    "source": "auto",
@@ -184,15 +222,15 @@
   },
   "18113428958572403": {
    "final": {
-    "navigation": 35,
-    "reach": 34,
+    "navigation": 50,
+    "reach": 49,
     "replies": 0,
     "shares": 0,
     "tap_back": 1,
     "tap_exit": 2,
-    "tap_forward": 32,
+    "tap_forward": 47,
     "total_interactions": 0,
-    "views": 40
+    "views": 59
    },
    "label": "Raya: “We expect a very difficult game”",
    "posted_at": "2026-12-19T16:36:27Z",
@@ -208,6 +246,18 @@
      "tap_forward": 32,
      "total_interactions": 0,
      "views": 40
+    },
+    "6h": {
+     "at": "2026-12-19T22:56:14Z",
+     "navigation": 50,
+     "reach": 49,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 1,
+     "tap_exit": 2,
+     "tap_forward": 47,
+     "total_interactions": 0,
+     "views": 59
     }
    },
    "source": "auto",
@@ -217,16 +267,16 @@
   },
   "18117375781886670": {
    "final": {
-    "navigation": 36,
-    "reach": 36,
+    "navigation": 56,
+    "reach": 51,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 2,
-    "tap_back": 1,
+    "swipe_forward": 3,
+    "tap_back": 3,
     "tap_exit": 2,
-    "tap_forward": 31,
+    "tap_forward": 48,
     "total_interactions": 0,
-    "views": 42
+    "views": 63
    },
    "label": "Inside Training: Watch us prepare for Man United",
    "posted_at": "2026-12-19T16:36:15Z",
@@ -243,6 +293,19 @@
      "tap_forward": 31,
      "total_interactions": 0,
      "views": 42
+    },
+    "6h": {
+     "at": "2026-12-19T22:56:14Z",
+     "navigation": 56,
+     "reach": 51,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 3,
+     "tap_back": 3,
+     "tap_exit": 2,
+     "tap_forward": 48,
+     "total_interactions": 0,
+     "views": 63
     }
    },
    "source": "auto",
@@ -566,7 +629,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   }
