@@ -299,7 +299,8 @@
       "https://www.arsenal.com/news/preview-arsenal-v-manchester-united-ag0cd6c4vAeK",
       "https://www.arsenal.com/news/preview-charlton-athletic-v-arsenal-women-a4fvH0D8j94K",
       "https://www.arsenal.com/news/inside-training-watch-us-prepare-for-man-united-aqq3L2G0kl7S",
-      "https://www.arsenal.com/news/raya-we-expect-a-very-difficult-game-aCOdU8k8OwiY"
+      "https://www.arsenal.com/news/raya-we-expect-a-very-difficult-game-aCOdU8k8OwiY",
+      "https://www.arsenal.com/long-read/kepa-on-trophies-and-addiction-to-winning-agHBW5G9Gp9q"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -466,6 +467,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-19T19:57:44Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/3dd93b78104d3e8eff4f4d2bfe0db2b6bde73972/headline-https-www-arsenal-com-long-read-kepa-on-trophies-and-addicti-1797710250.jpg",
+      "key": "https://www.arsenal.com/long-read/kepa-on-trophies-and-addiction-to-winning-agHBW5G9Gp9q",
+      "label": "Kepa on trophies and addiction to winning",
+      "media_id": "18006670142994772",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {},
@@ -475,7 +486,7 @@
       "B": 0
     },
     "headline": {
-      "A": 14,
+      "A": 15,
       "B": 0
     },
     "preview-women": {
