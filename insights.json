@@ -259,9 +259,35 @@
    "variant": "A"
   },
   "18143498191727692": {
+   "final": {
+    "navigation": 50,
+    "reach": 50,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 2,
+    "tap_back": 2,
+    "tap_exit": 4,
+    "tap_forward": 42,
+    "total_interactions": 0,
+    "views": 59
+   },
    "label": "Full match: Inter Milan 1-6 Arsenal Women",
    "posted_at": "2026-12-19T00:56:18Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-19T06:00:24Z",
+     "navigation": 50,
+     "reach": 50,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 2,
+     "tap_exit": 4,
+     "tap_forward": 42,
+     "total_interactions": 0,
+     "views": 59
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -291,16 +317,16 @@
   },
   "18461832664130186": {
    "final": {
-    "navigation": 41,
-    "reach": 38,
+    "navigation": 68,
+    "reach": 65,
     "replies": 0,
     "shares": 0,
     "swipe_forward": 2,
-    "tap_back": 2,
-    "tap_exit": 5,
-    "tap_forward": 32,
+    "tap_back": 4,
+    "tap_exit": 6,
+    "tap_forward": 56,
     "total_interactions": 0,
-    "views": 44
+    "views": 75
    },
    "label": "Nick Cushing appointed Arsenal Women head coach",
    "posted_at": "2026-12-18T21:49:05Z",
@@ -317,6 +343,19 @@
      "tap_forward": 32,
      "total_interactions": 0,
      "views": 44
+    },
+    "6h": {
+     "at": "2026-12-19T06:00:24Z",
+     "navigation": 68,
+     "reach": 65,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 4,
+     "tap_exit": 6,
+     "tap_forward": 56,
+     "total_interactions": 0,
+     "views": 75
     }
    },
    "source": "auto",
