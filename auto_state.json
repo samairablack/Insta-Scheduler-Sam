@@ -296,7 +296,10 @@
       "https://www.arsenal.com/news/arteta-expecting-stern-test-from-manchester-united-afQ2Y0B6tNeo",
       "https://www.arsenal.com/news/nick-cushing-appointed-arsenal-women-head-coach-abCBG9C5mLjq",
       "https://www.arsenal.com/news/full-match-inter-milan-1-6-arsenal-women-aAJxz8M5MqbN",
-      "https://www.arsenal.com/news/preview-arsenal-v-manchester-united-ag0cd6c4vAeK"
+      "https://www.arsenal.com/news/preview-arsenal-v-manchester-united-ag0cd6c4vAeK",
+      "https://www.arsenal.com/news/preview-charlton-athletic-v-arsenal-women-a4fvH0D8j94K",
+      "https://www.arsenal.com/news/inside-training-watch-us-prepare-for-man-united-aqq3L2G0kl7S",
+      "https://www.arsenal.com/news/raya-we-expect-a-very-difficult-game-aCOdU8k8OwiY"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -433,6 +436,36 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-19T16:35:48Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/b3588db802abc5bce3e0bb5cf3d2b26922bacd4a/headline-https-www-arsenal-com-news-preview-charlton-athletic-v-arsen-1797698134.jpg",
+      "key": "https://www.arsenal.com/news/preview-charlton-athletic-v-arsenal-women-a4fvH0D8j94K",
+      "label": "Preview: Charlton Athletic v Arsenal Women",
+      "media_id": "18018782468995688",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-19T16:36:15Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/c54b4eb64552341c6bdc5d5e90606fc33edbbfa2/headline-https-www-arsenal-com-news-inside-training-watch-us-prepare--1797698149.jpg",
+      "key": "https://www.arsenal.com/news/inside-training-watch-us-prepare-for-man-united-aqq3L2G0kl7S",
+      "label": "Inside Training: Watch us prepare for Man United",
+      "media_id": "18117375781886670",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-19T16:36:27Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/a91e14e44dd5cc6516d2725d549dffe0781faeaa/headline-https-www-arsenal-com-news-raya-we-expect-a-very-difficult-g-1797698176.jpg",
+      "key": "https://www.arsenal.com/news/raya-we-expect-a-very-difficult-game-aCOdU8k8OwiY",
+      "label": "Raya: “We expect a very difficult game”",
+      "media_id": "18113428958572403",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {},
@@ -442,7 +475,7 @@
       "B": 0
     },
     "headline": {
-      "A": 11,
+      "A": 14,
       "B": 0
     },
     "preview-women": {

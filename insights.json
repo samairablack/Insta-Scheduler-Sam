@@ -2,16 +2,16 @@
  "stories": {
   "17974441902230019": {
    "final": {
-    "navigation": 62,
-    "reach": 60,
+    "navigation": 111,
+    "reach": 112,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 4,
-    "tap_back": 1,
-    "tap_exit": 4,
-    "tap_forward": 53,
+    "swipe_forward": 12,
+    "tap_back": 2,
+    "tap_exit": 5,
+    "tap_forward": 92,
     "total_interactions": 0,
-    "views": 68
+    "views": 127
    },
    "label": "Every word of Mikel's pre-Manchester United press conference",
    "posted_at": "2026-12-18T17:56:56Z",
@@ -29,6 +29,19 @@
      "total_interactions": 0,
      "views": 49
     },
+    "23h": {
+     "at": "2026-12-19T16:36:28Z",
+     "navigation": 111,
+     "reach": 112,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 12,
+     "tap_back": 2,
+     "tap_exit": 5,
+     "tap_forward": 92,
+     "total_interactions": 0,
+     "views": 127
+    },
     "6h": {
      "at": "2026-12-19T00:56:18Z",
      "navigation": 62,
@@ -44,7 +57,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -63,6 +76,15 @@
    },
    "source": "auto",
    "status": "missed",
+   "type": "headline",
+   "variant": "A"
+  },
+  "18018782468995688": {
+   "label": "Preview: Charlton Athletic v Arsenal Women",
+   "posted_at": "2026-12-19T16:35:48Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
    "type": "headline",
    "variant": "A"
   },
@@ -127,6 +149,24 @@
    "type": "headline",
    "variant": "A"
   },
+  "18113428958572403": {
+   "label": "Raya: “We expect a very difficult game”",
+   "posted_at": "2026-12-19T16:36:27Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
+  "18117375781886670": {
+   "label": "Inside Training: Watch us prepare for Man United",
+   "posted_at": "2026-12-19T16:36:15Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
   "18122431924803305": {
    "label": "Report: Inter Milan 1-6 Arsenal Women",
    "posted_at": "2026-12-17T01:24:50Z",
@@ -165,16 +205,16 @@
   },
   "18136328035702150": {
    "final": {
-    "navigation": 70,
-    "reach": 71,
+    "navigation": 131,
+    "reach": 134,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 8,
-    "tap_back": 1,
-    "tap_exit": 3,
-    "tap_forward": 58,
+    "swipe_forward": 21,
+    "tap_back": 3,
+    "tap_exit": 9,
+    "tap_forward": 98,
     "total_interactions": 0,
-    "views": 82
+    "views": 152
    },
    "label": "The man who scored 100 for Arsenal and Man Utd",
    "posted_at": "2026-12-18T17:56:29Z",
@@ -192,6 +232,19 @@
      "total_interactions": 0,
      "views": 57
     },
+    "23h": {
+     "at": "2026-12-19T16:36:28Z",
+     "navigation": 131,
+     "reach": 134,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 21,
+     "tap_back": 3,
+     "tap_exit": 9,
+     "tap_forward": 98,
+     "total_interactions": 0,
+     "views": 152
+    },
     "6h": {
      "at": "2026-12-19T00:56:18Z",
      "navigation": 70,
@@ -207,22 +260,22 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
   "18139225925510189": {
    "final": {
-    "navigation": 69,
-    "reach": 64,
+    "navigation": 125,
+    "reach": 118,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 4,
-    "tap_back": 3,
-    "tap_exit": 3,
-    "tap_forward": 59,
+    "swipe_forward": 11,
+    "tap_back": 4,
+    "tap_exit": 7,
+    "tap_forward": 103,
     "total_interactions": 0,
-    "views": 78
+    "views": 139
    },
    "label": "UWCL play-off opposition confirmed",
    "posted_at": "2026-12-18T17:56:42Z",
@@ -239,6 +292,19 @@
      "total_interactions": 0,
      "views": 56
     },
+    "23h": {
+     "at": "2026-12-19T16:36:28Z",
+     "navigation": 125,
+     "reach": 118,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 11,
+     "tap_back": 4,
+     "tap_exit": 7,
+     "tap_forward": 103,
+     "total_interactions": 0,
+     "views": 139
+    },
     "6h": {
      "at": "2026-12-19T00:56:18Z",
      "navigation": 69,
@@ -254,14 +320,38 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
   "18141617413636877": {
+   "final": {
+    "navigation": 53,
+    "reach": 46,
+    "replies": 0,
+    "shares": 0,
+    "tap_back": 2,
+    "tap_exit": 1,
+    "tap_forward": 50,
+    "total_interactions": 0,
+    "views": 58
+   },
    "label": "Preview: Arsenal v Manchester United",
    "posted_at": "2026-12-19T11:53:47Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-19T16:36:28Z",
+     "navigation": 53,
+     "reach": 46,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 2,
+     "tap_exit": 1,
+     "tap_forward": 50,
+     "total_interactions": 0,
+     "views": 58
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
