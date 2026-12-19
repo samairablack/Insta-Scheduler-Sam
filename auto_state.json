@@ -295,7 +295,8 @@
       "https://www.arsenal.com/news/smith-named-canada-women-player-of-the-year-aGC875r3eQ1A",
       "https://www.arsenal.com/news/arteta-expecting-stern-test-from-manchester-united-afQ2Y0B6tNeo",
       "https://www.arsenal.com/news/nick-cushing-appointed-arsenal-women-head-coach-abCBG9C5mLjq",
-      "https://www.arsenal.com/news/full-match-inter-milan-1-6-arsenal-women-aAJxz8M5MqbN"
+      "https://www.arsenal.com/news/full-match-inter-milan-1-6-arsenal-women-aAJxz8M5MqbN",
+      "https://www.arsenal.com/news/preview-arsenal-v-manchester-united-ag0cd6c4vAeK"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -422,6 +423,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-19T11:53:47Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/034a5d3730be5dfc49627dd1890c5dd81fa378c1/headline-https-www-arsenal-com-news-preview-arsenal-v-manchester-unit-1797681215.jpg",
+      "key": "https://www.arsenal.com/news/preview-arsenal-v-manchester-united-ag0cd6c4vAeK",
+      "label": "Preview: Arsenal v Manchester United",
+      "media_id": "18141617413636877",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {},
@@ -431,7 +442,7 @@
       "B": 0
     },
     "headline": {
-      "A": 10,
+      "A": 11,
       "B": 0
     },
     "preview-women": {

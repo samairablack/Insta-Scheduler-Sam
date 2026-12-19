@@ -258,18 +258,27 @@
    "type": "headline",
    "variant": "A"
   },
+  "18141617413636877": {
+   "label": "Preview: Arsenal v Manchester United",
+   "posted_at": "2026-12-19T11:53:47Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
   "18143498191727692": {
    "final": {
-    "navigation": 50,
-    "reach": 50,
+    "navigation": 59,
+    "reach": 60,
     "replies": 0,
     "shares": 0,
     "swipe_forward": 2,
     "tap_back": 2,
-    "tap_exit": 4,
-    "tap_forward": 42,
+    "tap_exit": 5,
+    "tap_forward": 50,
     "total_interactions": 0,
-    "views": 59
+    "views": 68
    },
    "label": "Full match: Inter Milan 1-6 Arsenal Women",
    "posted_at": "2026-12-19T00:56:18Z",
@@ -286,6 +295,19 @@
      "tap_forward": 42,
      "total_interactions": 0,
      "views": 59
+    },
+    "6h": {
+     "at": "2026-12-19T11:53:48Z",
+     "navigation": 59,
+     "reach": 60,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 2,
+     "tap_exit": 5,
+     "tap_forward": 50,
+     "total_interactions": 0,
+     "views": 68
     }
    },
    "source": "auto",
