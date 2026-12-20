@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-20T17:15:23Z",
+    "last_ok": "2026-12-20T17:20:33Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -40,6 +40,15 @@
         "posted": "2026-12-20T17:03:24+0000",
         "result": "skipped: not a goal, half-time, full-time or line-up post",
         "state": "skipped"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-20T17:20:33Z",
+        "caption": "Leading the charge at the break ✊",
+        "link": "https://www.instagram.com/p/DhLbKzqj6EL/",
+        "posted": "2026-12-20T17:20:00+0000",
+        "result": "skipped: not a goal, half-time, full-time or line-up post",
+        "state": "skipped"
       }
     ],
     "seen": {
@@ -55,7 +64,8 @@
         "18142016965734323",
         "17916560931592511",
         "18063896324662795",
-        "18174212329464777"
+        "18174212329464777",
+        "18043453580903720"
       ],
       "arsenalwfc": [
         "18122987062789942",
