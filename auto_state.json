@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-20T17:41:12Z",
+    "last_ok": "2026-12-20T17:47:07Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -49,8 +49,19 @@
         "posted": "2026-12-20T17:20:00+0000",
         "result": "skipped: not a goal, half-time, full-time or line-up post",
         "state": "skipped"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-20T17:43:02Z",
+        "caption": "KAIIIII! 😍⁣\n⁣\nHavertz restores our two-goal lead by thumping home White's header across goal!⁣\n⁣\n🔴 3-1 🔵 (49)",
+        "kind": "goal",
+        "link": "https://www.instagram.com/p/DhLdoPzj8aX/",
+        "posted": "2026-12-20T17:41:25+0000",
+        "result": "posted as Goal",
+        "state": "posted"
       }
     ],
+    "pending": {},
     "seen": {
       "arsenal": [
         "18154518958570554",
@@ -65,7 +76,8 @@
         "17916560931592511",
         "18063896324662795",
         "18174212329464777",
-        "18043453580903720"
+        "18043453580903720",
+        "18081176084439512"
       ],
       "arsenalwfc": [
         "18122987062789942",
@@ -85,6 +97,17 @@
   "matches": {
     "men-2026-12-20": {
       "fulltime": {},
+      "goals": {
+        "18081176084439512": {
+          "error": null,
+          "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/cda2fce8b455bd8ff5035e00ac14a2f13f50158e/goal-men-2026-12-20-goal-18081176084439512-1797788538.mp4",
+          "media_id": "18215256952374358",
+          "posted_at": "2026-12-20T17:43:02Z",
+          "source": "@arsenal",
+          "state": "posted",
+          "variant": "A"
+        }
+      },
       "halftime": {},
       "kickoff": "2026-12-20T16:30:00Z",
       "preview": {
@@ -772,6 +795,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-20T17:43:02Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/cda2fce8b455bd8ff5035e00ac14a2f13f50158e/goal-men-2026-12-20-goal-18081176084439512-1797788538.mp4",
+      "key": "men-2026-12-20-goal-18081176084439512",
+      "label": "Goal: White's, Arsenal vs Man United (Premier League)",
+      "media_id": "18215256952374358",
+      "state": "posted",
+      "type": "goal",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -780,6 +813,10 @@
   "variant_counts": {
     "fulltime-women": {
       "A": 2,
+      "B": 0
+    },
+    "goal": {
+      "A": 1,
       "B": 0
     },
     "headline": {
