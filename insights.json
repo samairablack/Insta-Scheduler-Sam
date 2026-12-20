@@ -1,5 +1,23 @@
 {
  "stories": {
+  "17873659383661718": {
+   "label": "Team news: Two changes at The Valley",
+   "posted_at": "2026-12-20T13:22:53Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
+  "17951035995373870": {
+   "label": "Odegaard on patience, calm and 50 goals for Arsenal",
+   "posted_at": "2026-12-20T13:22:38Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
   "17974441902230019": {
    "final": {
     "navigation": 111,
@@ -525,7 +543,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -597,6 +615,19 @@
    "source": "auto",
    "status": "missed",
    "type": "headline",
+   "variant": "A"
+  },
+  "18402392860162088": {
+   "competition": "Premier League",
+   "label": "Arsenal vs Man United (Premier League)",
+   "match_id": "men-2026-12-20",
+   "posted_at": "2026-12-20T13:33:43Z",
+   "preview_hours": 3.0,
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "men",
+   "type": "preview",
    "variant": "A"
   },
   "18461832664130186": {

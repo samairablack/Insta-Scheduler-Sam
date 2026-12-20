@@ -1,10 +1,42 @@
 {
+  "club_posts": {
+    "last_ok": "2026-12-20T13:38:49Z",
+    "log": [
+      {
+        "account": "arsenalwfc",
+        "at": "2026-12-20T13:22:57Z",
+        "result": "started watching @arsenalwfc",
+        "state": "info"
+      }
+    ],
+    "seen": {
+      "arsenalwfc": [
+        "18122987062789942",
+        "18079915625616505",
+        "17993457660105236",
+        "17961747279314367",
+        "18454967773131414",
+        "18161795662518057",
+        "17971445514229070",
+        "17966788080258819",
+        "18073051874523266",
+        "18158424289530577"
+      ]
+    }
+  },
   "matches": {
     "men-2026-12-20": {
       "fulltime": {},
       "halftime": {},
       "kickoff": "2026-12-20T16:30:00Z",
-      "preview": {},
+      "preview": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/7c16c7ec308aa67144f3b3e64c31920ba2ba1d10/preview-men-2026-12-20-preview-1797773593.jpg",
+        "media_id": "18402392860162088",
+        "posted_at": "2026-12-20T13:33:43Z",
+        "state": "posted",
+        "variant": "A"
+      },
       "preview_hours": 3.0
     },
     "women-2026-12-16": {
@@ -300,7 +332,9 @@
       "https://www.arsenal.com/news/preview-charlton-athletic-v-arsenal-women-a4fvH0D8j94K",
       "https://www.arsenal.com/news/inside-training-watch-us-prepare-for-man-united-aqq3L2G0kl7S",
       "https://www.arsenal.com/news/raya-we-expect-a-very-difficult-game-aCOdU8k8OwiY",
-      "https://www.arsenal.com/long-read/kepa-on-trophies-and-addiction-to-winning-agHBW5G9Gp9q"
+      "https://www.arsenal.com/long-read/kepa-on-trophies-and-addiction-to-winning-agHBW5G9Gp9q",
+      "https://www.arsenal.com/news/odegaard-on-patience-calm-and-50-goals-for-arsenal-alRCT3p4tpHK",
+      "https://www.arsenal.com/news/team-news-two-changes-at-the-valley-aHQiG2W3abif"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -477,16 +511,52 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-20T13:22:38Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/8c411eb59cb0ce1b7feb8d54c0b1bce7fb7f94dc/headline-https-www-arsenal-com-news-odegaard-on-patience-calm-and-50--1797772945.jpg",
+      "key": "https://www.arsenal.com/news/odegaard-on-patience-calm-and-50-goals-for-arsenal-alRCT3p4tpHK",
+      "label": "Odegaard on patience, calm and 50 goals for Arsenal",
+      "media_id": "17951035995373870",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-20T13:22:53Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/631dded602cfce62661c7014bf30fcf7000f38e8/headline-https-www-arsenal-com-news-team-news-two-changes-at-the-vall-1797772958.jpg",
+      "key": "https://www.arsenal.com/news/team-news-two-changes-at-the-valley-aHQiG2W3abif",
+      "label": "Team news: Two changes at The Valley",
+      "media_id": "17873659383661718",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-20T13:33:43Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/7c16c7ec308aa67144f3b3e64c31920ba2ba1d10/preview-men-2026-12-20-preview-1797773593.jpg",
+      "key": "men-2026-12-20-preview",
+      "label": "Arsenal vs Man United (Premier League)",
+      "media_id": "18402392860162088",
+      "state": "posted",
+      "type": "preview",
+      "variant": "A"
     }
   ],
-  "timing_counts": {},
+  "timing_counts": {
+    "3": 1
+  },
   "variant_counts": {
     "fulltime-women": {
       "A": 1,
       "B": 0
     },
     "headline": {
-      "A": 15,
+      "A": 17,
+      "B": 0
+    },
+    "preview": {
+      "A": 1,
       "B": 0
     },
     "preview-women": {
