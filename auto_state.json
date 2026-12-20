@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-20T18:23:36Z",
+    "last_ok": "2026-12-20T18:28:46Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -59,6 +59,15 @@
         "posted": "2026-12-20T17:41:25+0000",
         "result": "posted as Goal",
         "state": "posted"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-20T18:25:42Z",
+        "caption": "All three points wrapped up 🎁",
+        "link": "https://www.instagram.com/p/DhLinTVDzYe/",
+        "posted": "2026-12-20T18:25:04+0000",
+        "result": "skipped: not a goal, half-time, full-time or line-up post",
+        "state": "skipped"
       }
     ],
     "pending": {},
@@ -77,7 +86,8 @@
         "18063896324662795",
         "18174212329464777",
         "18043453580903720",
-        "18081176084439512"
+        "18081176084439512",
+        "18110031428550595"
       ],
       "arsenalwfc": [
         "18122987062789942",
