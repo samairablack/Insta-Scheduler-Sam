@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-20T16:59:50Z",
+    "last_ok": "2026-12-20T17:05:03Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -31,6 +31,15 @@
         "posted": "2026-12-20T16:57:54+0000",
         "result": "skipped: not a goal, half-time, full-time or line-up post",
         "state": "skipped"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-20T17:04:01Z",
+        "caption": "IT'S TWO! ⚡️⁣\n⁣\nWhite delivers a delicious cross for Hincapie to finish with a diving header! ⁣\n⁣\n🔴 2-0 🔵 (32)",
+        "link": "https://www.instagram.com/p/DhLZRv_j2dm/",
+        "posted": "2026-12-20T17:03:24+0000",
+        "result": "skipped: not a goal, half-time, full-time or line-up post",
+        "state": "skipped"
       }
     ],
     "seen": {
@@ -45,7 +54,8 @@
         "18086618492733696",
         "18142016965734323",
         "17916560931592511",
-        "18063896324662795"
+        "18063896324662795",
+        "18174212329464777"
       ],
       "arsenalwfc": [
         "18122987062789942",
