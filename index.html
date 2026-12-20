@@ -617,6 +617,11 @@
     for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
     return el;
   }
+  // Links shown in the dashboard come from Instagram and news sites: only allow web addresses.
+  function safeUrl(u) {
+    try { const x = new URL(String(u)); return x.protocol === "https:" || x.protocol === "http:" ? x.href : null; }
+    catch (e) { return null; }
+  }
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   function setConn(ok, text) {
     state.connected = ok;
@@ -1139,7 +1144,7 @@
         h("span", { class: `pill ${kind}` }, label),
         h("span", { class: "grow" }, p.label || "", p.error ? h("div", { class: "err-text" }, p.error) : null),
         h("span", { class: "muted" }, p.at ? fmt.format(new Date(p.at)) : ""),
-        ...(p.image_urls || []).map((u, i) => h("a", { href: u, target: "_blank", rel: "noopener" }, `Slide ${i + 1}`))));
+        ...(p.image_urls || []).filter(safeUrl).map((u, i) => h("a", { href: safeUrl(u), target: "_blank", rel: "noopener" }, `Slide ${i + 1}`))));
     }
   }
   const FEED_CAPTION = "Fixtures this week 🔴⚪\n\n{fixture_text}\n\n#Arsenal #COYG #ArsenalWomen";
@@ -1243,7 +1248,7 @@
         h("span", { class: "tag" }, `@${e.account}`),
         h("span", { class: "grow" }, e.result || "", e.caption ? h("div", { class: "muted", style: "font-size:12px" }, e.caption) : null),
         h("span", { class: "muted" }, e.at ? fmt.format(new Date(e.at)) : ""),
-        e.link ? h("a", { href: e.link, target: "_blank", rel: "noopener" }, "Post") : null));
+        safeUrl(e.link) ? h("a", { href: safeUrl(e.link), target: "_blank", rel: "noopener" }, "Post") : null));
     }
     const posts = (state.auto.posts || []).slice().reverse();
     const list = $("#autoHistory"); list.replaceChildren();
@@ -1256,7 +1261,7 @@
         h("span", { class: "tag" }, ((TYPE_INFO[p.type] || {}).name || p.type) + (p.variant === "B" ? " · B" : "")),
         h("span", { class: "grow" }, p.label || "", p.error ? h("div", { class: "err-text" }, p.error) : null),
         h("span", { class: "muted" }, p.at ? fmt.format(new Date(p.at)) : ""),
-        p.image_url ? h("a", { href: p.image_url, target: "_blank", rel: "noopener" }, "Image") : null));
+        safeUrl(p.image_url) ? h("a", { href: safeUrl(p.image_url), target: "_blank", rel: "noopener" }, "Image") : null));
     }
   }
 

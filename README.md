@@ -463,6 +463,34 @@ competition and venue from the fixture list.
 * Needs a Unified Login (Facebook) token, which is what step 3 sets up. Set the variable
   `CLUB_POSTS` to `off` to go back to half-time and full-time from arsenal.com's data.
 
+## Story tags (testing)
+
+The plan: a dashboard list of everyone who tagged you in their story during a match, with a
+button that opens each one in Instagram so you can **Add to your story** in one tap. (The bot
+can't repost them itself: Meta's rules don't allow apps to keep a copy of someone else's story.)
+
+First, check that Meta lets your app see tags from fans:
+
+1. **Turn on message access** in the Instagram app: *Settings → Messages and story replies →
+   Message controls → Connected tools → Allow access to messages*.
+2. **Add the messaging permission to your token.**
+   * *Unified Login* (most apps): Meta App Dashboard → *Use cases → Customize → API setup
+     with Unified login* → edit your configuration, add `instagram_manage_messages`, save,
+     then **Generate token** again.
+   * *Instagram Login* (token starts with `IG`): on *API setup with Instagram login*, approve
+     `instagram_business_manage_messages` and generate a new token.
+3. Paste the new token into the `IG_ACCESS_TOKEN` secret (*Settings → Secrets and variables →
+   Actions*). Your existing stories keep working with it.
+4. Ask a friend who **isn't** a tester on your Meta app to tag you in a story. After a minute,
+   run **Actions → Check story tags → Run workflow**.
+
+The log shows counts only, with usernames shortened (Actions logs are public on a public repo).
+If your friend's tag shows up, the dashboard list can be built. If the check says the app
+needs **Advanced Access**, Meta wants App Review and business verification before an app can
+read messages from people outside the app.
+
+---
+
 ## Feed posts (Fixtures this week)
 
 The **Feed posts** tab in the Auto stories panel has two 1080 × 1350 templates: a men's

@@ -932,8 +932,9 @@ def run_team_matches(state: dict, now: datetime, team: str, match_kinds: list[st
                 continue  # comes from the club's Instagram post
             if CLUB_POSTS_ON and base == "fulltime" and rec.get("state") != "processing":
                 seen = ms.get("finished_seen_at")
-                if not seen or now < parse_utc(seen) + FULLTIME_BACKUP:
-                    continue  # give the club's own full-time post time to arrive first
+                if not seen or (now < parse_utc(seen) + FULLTIME_BACKUP and not ms.get("result_post_seen_at")):
+                    continue  # give the club's own full-time post time to arrive first (unless it came
+                    # without a score: club_posts.py sets result_post_seen_at, and the score comes from data)
             upcoming = m.get("status") in ("SCHEDULED", "TIMED")
             hours = PREVIEW_HOURS
             if base == "preview" and upcoming:

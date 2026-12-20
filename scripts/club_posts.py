@@ -56,6 +56,10 @@ ACCOUNTS = {"men": (os.environ.get("CLUB_IG_MEN") or "arsenal").strip().lstrip("
             "women": (os.environ.get("CLUB_IG_WOMEN") or "arsenalwfc").strip().lstrip("@").lower()}
 WINDOW = (timedelta(minutes=90), timedelta(minutes=165))  # before / after kick-off
 POST_MIN_AGE = timedelta(minutes=120)                     # ignore posts from before KO - 2h
+# A post the bot can't read, from this long after kick-off on, is most likely the result
+# ("THREE POINTS ON THE ROAD 👊"): the full-time story then goes out as soon as arsenal.com
+# has the final score, instead of waiting 30 minutes for a post with the score in it.
+RESULT_POST_AFTER = timedelta(minutes=100)
 CHECK_EVERY = 60          # seconds between Instagram checks in live mode
 FULL_PASS_EVERY = 300     # seconds between the bot's normal jobs in live mode
 MAX_LIVE = timedelta(hours=5, minutes=20)                 # stay inside the job's time limit
@@ -346,6 +350,15 @@ def check_club_posts(state: dict, matches: list[dict], names: list[str] | None =
                 continue
             kind, fields, reason = classify(post.get("caption") or "")
             if not kind:
+                ft_rec = ms.get("fulltime") or {}
+                if (when >= ko + RESULT_POST_AFTER and kinds["fulltime"] in on
+                        and ft_rec.get("state") not in ("posted", "processing", "failed")
+                        and not ms.get("result_post_seen_at")):
+                    ms["result_post_seen_at"] = ig.iso(when)
+                    add_log(state, {**entry, "state": "info", "kind": kinds["fulltime"],
+                                    "result": "looks like the full-time post: the full-time story goes out with "
+                                              "arsenal.com's score as soon as the result is in"})
+                    continue
                 add_log(state, {**entry, "state": "skipped", "result": f"skipped: {reason}"})
                 continue
             story = kinds[kind]
@@ -427,6 +440,17 @@ def full_pass() -> None:
             log(f"⚠️  {name}: {e}")
 
 
+def awaiting_result(matches: list[dict]) -> bool:
+    """The club has posted what looks like the result, and the full-time story hasn't gone out:
+    run the normal jobs every minute so it posts as soon as arsenal.com has the final score."""
+    state = auto.load_state()
+    for m in matches:
+        ms = state.get("matches", {}).get(auto.match_key(m), {})
+        if ms.get("result_post_seen_at") and (ms.get("fulltime") or {}).get("state") not in ("posted", "failed"):
+            return auto.now_utc() < auto.parse_utc(m["utcDate"]) + WINDOW[1]
+    return False
+
+
 def live() -> int:
     start = auto.now_utc()
     matches = live_matches(start)
@@ -450,7 +474,7 @@ def live() -> int:
             state = auto.load_state()
             check_club_posts(state, watching, names)
             auto.save_state(state)
-        if time.monotonic() - last_full >= FULL_PASS_EVERY:
+        if time.monotonic() - last_full >= (CHECK_EVERY if awaiting_result(matches) else FULL_PASS_EVERY):
             save_and_sync()
             full_pass()
             save_and_sync()

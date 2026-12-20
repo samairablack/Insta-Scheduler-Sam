@@ -1,0 +1,12 @@
+# Checks weekly for updates to the Python packages and GitHub Actions this repo uses,
+# including security fixes, and opens a pull request for you to review.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly

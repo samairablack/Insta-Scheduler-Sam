@@ -96,6 +96,7 @@ def main() -> None:
         check_unified()
         return
     new_token, expires_in = refresh(TOKEN)
+    print(f"::add-mask::{new_token}")  # hide the new token if anything ever prints it
     days = expires_in // 86400
     if new_token == TOKEN:
         print(f"✅ Token refreshed; valid for about {days} more days.")
