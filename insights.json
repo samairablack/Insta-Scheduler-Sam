@@ -1,5 +1,23 @@
 {
  "stories": {
+  "17873659383661718": {
+   "label": "Team news: Two changes at The Valley",
+   "posted_at": "2026-12-20T13:22:53Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
+  "17951035995373870": {
+   "label": "Odegaard on patience, calm and 50 goals for Arsenal",
+   "posted_at": "2026-12-20T13:22:38Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
   "17974441902230019": {
    "final": {
     "navigation": 111,
@@ -525,7 +543,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
