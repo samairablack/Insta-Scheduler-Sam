@@ -72,6 +72,7 @@
       "preview_hours": 3.0
     },
     "women-2026-12-20": {
+      "finished_seen_at": "2026-12-20T13:54:10Z",
       "fulltime": {},
       "halftime": {},
       "kickoff": "2026-12-20T12:00:00Z",
@@ -344,7 +345,8 @@
       "https://www.arsenal.com/news/raya-we-expect-a-very-difficult-game-aCOdU8k8OwiY",
       "https://www.arsenal.com/long-read/kepa-on-trophies-and-addiction-to-winning-agHBW5G9Gp9q",
       "https://www.arsenal.com/news/odegaard-on-patience-calm-and-50-goals-for-arsenal-alRCT3p4tpHK",
-      "https://www.arsenal.com/news/team-news-two-changes-at-the-valley-aHQiG2W3abif"
+      "https://www.arsenal.com/news/team-news-two-changes-at-the-valley-aHQiG2W3abif",
+      "https://www.arsenal.com/news/report-charlton-athletic-0-3-arsenal-women-akzDI1t8pTHk"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -551,6 +553,16 @@
       "state": "posted",
       "type": "preview",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-20T13:54:34Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/51acabacfbf17a27ace604baeccf3693abf0d09b/headline-https-www-arsenal-com-news-report-charlton-athletic-0-3-arse-1797774862.jpg",
+      "key": "https://www.arsenal.com/news/report-charlton-athletic-0-3-arsenal-women-akzDI1t8pTHk",
+      "label": "Report: Charlton Athletic 0-3 Arsenal Women",
+      "media_id": "18108991244567196",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -562,7 +574,7 @@
       "B": 0
     },
     "headline": {
-      "A": 17,
+      "A": 18,
       "B": 0
     },
     "preview": {
