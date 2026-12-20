@@ -117,7 +117,14 @@
   "matches": {
     "men-2026-12-20": {
       "finished_seen_at": "2026-12-20T18:28:47Z",
-      "fulltime": {},
+      "fulltime": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/8c28301bea76c95544e35af47f9b8e3ed35c1e75/fulltime-men-2026-12-20-fulltime-1797793219.jpg",
+        "media_id": "18122659657802854",
+        "posted_at": "2026-12-20T19:00:29Z",
+        "state": "posted",
+        "variant": "A"
+      },
       "goals": {
         "18081176084439512": {
           "error": null,
@@ -848,12 +855,26 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-20T19:00:29Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/8c28301bea76c95544e35af47f9b8e3ed35c1e75/fulltime-men-2026-12-20-fulltime-1797793219.jpg",
+      "key": "men-2026-12-20-fulltime",
+      "label": "Arsenal 3–2 Man United (Premier League)",
+      "media_id": "18122659657802854",
+      "state": "posted",
+      "type": "fulltime",
+      "variant": "A"
     }
   ],
   "timing_counts": {
     "3": 1
   },
   "variant_counts": {
+    "fulltime": {
+      "A": 1,
+      "B": 0
+    },
     "fulltime-women": {
       "A": 2,
       "B": 0
