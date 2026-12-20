@@ -294,6 +294,18 @@
    "type": "headline",
    "variant": "A"
   },
+  "18071631557512619": {
+   "competition": "Women's Super League",
+   "label": "Women: Table: Women's Super League Table, 6th",
+   "match_id": "women-2026-12-20",
+   "posted_at": "2026-12-20T14:30:57Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "women",
+   "type": "table-women",
+   "variant": "A"
+  },
   "18099907445171120": {
    "competition": "Women's Super League",
    "label": "Women: Charlton Athletic 0–3 Arsenal (Women's Super League)",
