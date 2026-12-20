@@ -1,12 +1,21 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-20T13:49:03Z",
+    "last_ok": "2026-12-20T13:54:09Z",
     "log": [
       {
         "account": "arsenalwfc",
         "at": "2026-12-20T13:22:57Z",
         "result": "started watching @arsenalwfc",
         "state": "info"
+      },
+      {
+        "account": "arsenalwfc",
+        "at": "2026-12-20T13:54:09Z",
+        "caption": "THREE POINTS ON THE ROAD 👊",
+        "link": "https://www.instagram.com/p/DhLDg33j86A/",
+        "posted": "2026-12-20T13:53:13+0000",
+        "result": "skipped: not a goal, half-time, full-time or line-up post",
+        "state": "skipped"
       }
     ],
     "seen": {
@@ -20,7 +29,8 @@
         "17971445514229070",
         "17966788080258819",
         "18073051874523266",
-        "18158424289530577"
+        "18158424289530577",
+        "17931342414442654"
       ]
     }
   },
