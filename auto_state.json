@@ -73,7 +73,14 @@
     },
     "women-2026-12-20": {
       "finished_seen_at": "2026-12-20T13:54:10Z",
-      "fulltime": {},
+      "fulltime": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/90c1dacd2713e7518ca6b68b6e80396ad3c7f2b0/fulltime-women-women-2026-12-20-fulltime-1797776719.jpg",
+        "media_id": "18099907445171120",
+        "posted_at": "2026-12-20T14:25:30Z",
+        "state": "posted",
+        "variant": "A"
+      },
       "halftime": {},
       "kickoff": "2026-12-20T12:00:00Z",
       "preview": {},
@@ -563,6 +570,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-20T14:25:30Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/90c1dacd2713e7518ca6b68b6e80396ad3c7f2b0/fulltime-women-women-2026-12-20-fulltime-1797776719.jpg",
+      "key": "women-2026-12-20-fulltime",
+      "label": "Women: Charlton Athletic 0–3 Arsenal (Women's Super League)",
+      "media_id": "18099907445171120",
+      "state": "posted",
+      "type": "fulltime-women",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -570,7 +587,7 @@
   },
   "variant_counts": {
     "fulltime-women": {
-      "A": 1,
+      "A": 2,
       "B": 0
     },
     "headline": {

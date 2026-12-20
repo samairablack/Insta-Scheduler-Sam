@@ -1,18 +1,60 @@
 {
  "stories": {
   "17873659383661718": {
+   "final": {
+    "navigation": 17,
+    "reach": 16,
+    "replies": 0,
+    "shares": 0,
+    "tap_forward": 17,
+    "total_interactions": 0,
+    "views": 26
+   },
    "label": "Team news: Two changes at The Valley",
    "posted_at": "2026-12-20T13:22:53Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-20T14:25:31Z",
+     "navigation": 17,
+     "reach": 16,
+     "replies": 0,
+     "shares": 0,
+     "tap_forward": 17,
+     "total_interactions": 0,
+     "views": 26
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
    "variant": "A"
   },
   "17951035995373870": {
+   "final": {
+    "navigation": 20,
+    "reach": 17,
+    "replies": 0,
+    "shares": 0,
+    "tap_back": 2,
+    "tap_forward": 18,
+    "total_interactions": 0,
+    "views": 29
+   },
    "label": "Odegaard on patience, calm and 50 goals for Arsenal",
    "posted_at": "2026-12-20T13:22:38Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-20T14:25:31Z",
+     "navigation": 20,
+     "reach": 17,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 2,
+     "tap_forward": 18,
+     "total_interactions": 0,
+     "views": 29
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -250,6 +292,18 @@
    "source": "auto",
    "status": "missed",
    "type": "headline",
+   "variant": "A"
+  },
+  "18099907445171120": {
+   "competition": "Women's Super League",
+   "label": "Women: Charlton Athletic 0–3 Arsenal (Women's Super League)",
+   "match_id": "women-2026-12-20",
+   "posted_at": "2026-12-20T14:25:30Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "women",
+   "type": "fulltime-women",
    "variant": "A"
   },
   "18108991244567196": {
