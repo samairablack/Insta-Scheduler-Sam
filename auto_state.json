@@ -530,7 +530,8 @@
       "https://www.arsenal.com/news/team-news-konsa-and-hincapie-come-into-defence-amjaq6t9ymZu",
       "https://www.arsenal.com/news/melissa-on-crosses-passion-and-cushing-adihp0v4M63r",
       "https://www.arsenal.com/news/tune-into-lfn5-ahead-of-manchester-united-a9eQl2L5Z1mk",
-      "https://www.arsenal.com/news/highlights-charlton-athletic-0-3-arsenal-women-aEiic7N79aor"
+      "https://www.arsenal.com/news/highlights-charlton-athletic-0-3-arsenal-women-aEiic7N79aor",
+      "https://www.arsenal.com/news/report-arsenal-3-2-manchester-united-aLYwk7K6HFnq"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -827,6 +828,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-20T18:34:17Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/c597fb28604b37d5183da6c009e57f93bcec328f/headline-https-www-arsenal-com-news-report-arsenal-3-2-manchester-uni-1797791644.jpg",
+      "key": "https://www.arsenal.com/news/report-arsenal-3-2-manchester-united-aLYwk7K6HFnq",
+      "label": "Report: Arsenal 3-2 Manchester United",
+      "media_id": "18124704649978467",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -842,7 +853,7 @@
       "B": 0
     },
     "headline": {
-      "A": 23,
+      "A": 24,
       "B": 0
     },
     "preview": {
