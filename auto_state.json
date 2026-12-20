@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-20T14:45:19Z",
+    "last_ok": "2026-12-20T16:53:53Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -16,9 +16,27 @@
         "posted": "2026-12-20T13:53:13+0000",
         "result": "skipped: not a goal, half-time, full-time or line-up post",
         "state": "skipped"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-20T16:48:46Z",
+        "result": "started watching @arsenal",
+        "state": "info"
       }
     ],
     "seen": {
+      "arsenal": [
+        "18154518958570554",
+        "18110032196201102",
+        "18433287223156866",
+        "18188396446388956",
+        "18677199157011267",
+        "18198574357366653",
+        "17923902462533662",
+        "18086618492733696",
+        "18142016965734323",
+        "17916560931592511"
+      ],
       "arsenalwfc": [
         "18122987062789942",
         "18079915625616505",
@@ -179,7 +197,15 @@
   },
   "news": {
     "initialized": true,
-    "pending": {},
+    "pending": {
+      "https://www.arsenal.com/news/melissa-on-crosses-passion-and-cushing-adihp0v4M63r": {
+        "attempts": 1,
+        "error": "Instagram API error, HTTP 400: The media could not be fetched from this URI: https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/cc38e34e9b17efc664a0661975f2e5085b9046a5/headline-https-www-arsenal-com-news-melissa-on-crosses-passion-and-cu-1797785294.jpg.Please check the limitations section in our development document for more information: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating (code 9004)",
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/cc38e34e9b17efc664a0661975f2e5085b9046a5/headline-https-www-arsenal-com-news-melissa-on-crosses-passion-and-cu-1797785294.jpg",
+        "state": "retrying",
+        "variant": "A"
+      }
+    },
     "seen": [
       "https://www.nytimes.com/athletic/7730454/2026/10/27/arsenal-drone-fleetwood-league-cup-game-stopped/",
       "https://www.nytimes.com/athletic/7730617/2026/10/27/arsenal-shock-defeat-fleetwood-league-cup/",
@@ -443,7 +469,9 @@
       "https://www.arsenal.com/long-read/kepa-on-trophies-and-addiction-to-winning-agHBW5G9Gp9q",
       "https://www.arsenal.com/news/odegaard-on-patience-calm-and-50-goals-for-arsenal-alRCT3p4tpHK",
       "https://www.arsenal.com/news/team-news-two-changes-at-the-valley-aHQiG2W3abif",
-      "https://www.arsenal.com/news/report-charlton-athletic-0-3-arsenal-women-akzDI1t8pTHk"
+      "https://www.arsenal.com/news/report-charlton-athletic-0-3-arsenal-women-akzDI1t8pTHk",
+      "https://www.arsenal.com/news/chloe-weve-been-unbelievable-in-this-block-ak7d79R1rTgE",
+      "https://www.arsenal.com/news/team-news-konsa-and-hincapie-come-into-defence-amjaq6t9ymZu"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -680,6 +708,26 @@
       "state": "posted",
       "type": "table-women",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-20T16:48:14Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/98cce0b3c9ace121fbe7e642ff8037a297d7ece5/headline-https-www-arsenal-com-news-chloe-weve-been-unbelievable-in-t-1797785281.jpg",
+      "key": "https://www.arsenal.com/news/chloe-weve-been-unbelievable-in-this-block-ak7d79R1rTgE",
+      "label": "Chloe: “We’ve been unbelievable in this block”",
+      "media_id": "18123522418791448",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-20T16:48:34Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/e37d18972b4b18c21b2fa3a33b8e187bd1230372/headline-https-www-arsenal-com-news-team-news-konsa-and-hincapie-come-1797785297.jpg",
+      "key": "https://www.arsenal.com/news/team-news-konsa-and-hincapie-come-into-defence-amjaq6t9ymZu",
+      "label": "Team news: Konsa and Hincapie come into defence",
+      "media_id": "18000122505060761",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -691,7 +739,7 @@
       "B": 0
     },
     "headline": {
-      "A": 18,
+      "A": 20,
       "B": 0
     },
     "preview": {

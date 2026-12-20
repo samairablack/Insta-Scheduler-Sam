@@ -139,6 +139,15 @@
    "type": "headline",
    "variant": "A"
   },
+  "18000122505060761": {
+   "label": "Team news: Konsa and Hincapie come into defence",
+   "posted_at": "2026-12-20T16:48:34Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
   "18006670142994772": {
    "final": {
     "navigation": 63,
@@ -229,7 +238,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -296,10 +305,36 @@
   },
   "18071631557512619": {
    "competition": "Women's Super League",
+   "final": {
+    "navigation": 36,
+    "reach": 32,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 1,
+    "tap_back": 1,
+    "tap_exit": 7,
+    "tap_forward": 27,
+    "total_interactions": 1,
+    "views": 47
+   },
    "label": "Women: Table: Women's Super League Table, 6th",
    "match_id": "women-2026-12-20",
    "posted_at": "2026-12-20T14:30:57Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-20T16:48:35Z",
+     "navigation": 36,
+     "reach": 32,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 1,
+     "tap_exit": 7,
+     "tap_forward": 27,
+     "total_interactions": 1,
+     "views": 47
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "team": "women",
@@ -308,10 +343,32 @@
   },
   "18099907445171120": {
    "competition": "Women's Super League",
+   "final": {
+    "navigation": 32,
+    "reach": 33,
+    "replies": 0,
+    "shares": 0,
+    "tap_exit": 1,
+    "tap_forward": 31,
+    "total_interactions": 1,
+    "views": 41
+   },
    "label": "Women: Charlton Athletic 0–3 Arsenal (Women's Super League)",
    "match_id": "women-2026-12-20",
    "posted_at": "2026-12-20T14:25:30Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-20T16:48:35Z",
+     "navigation": 32,
+     "reach": 33,
+     "replies": 0,
+     "shares": 0,
+     "tap_exit": 1,
+     "tap_forward": 31,
+     "total_interactions": 1,
+     "views": 41
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "team": "women",
@@ -319,9 +376,35 @@
    "variant": "A"
   },
   "18108991244567196": {
+   "final": {
+    "navigation": 47,
+    "reach": 45,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 1,
+    "tap_back": 1,
+    "tap_exit": 4,
+    "tap_forward": 41,
+    "total_interactions": 0,
+    "views": 55
+   },
    "label": "Report: Charlton Athletic 0-3 Arsenal Women",
    "posted_at": "2026-12-20T13:54:34Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-20T16:48:35Z",
+     "navigation": 47,
+     "reach": 45,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 1,
+     "tap_exit": 4,
+     "tap_forward": 41,
+     "total_interactions": 0,
+     "views": 55
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -368,7 +451,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -416,7 +499,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -435,6 +518,15 @@
    },
    "source": "auto",
    "status": "missed",
+   "type": "headline",
+   "variant": "A"
+  },
+  "18123522418791448": {
+   "label": "Chloe: “We’ve been unbelievable in this block”",
+   "posted_at": "2026-12-20T16:48:14Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
    "type": "headline",
    "variant": "A"
   },
