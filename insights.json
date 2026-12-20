@@ -164,16 +164,16 @@
   },
   "18006670142994772": {
    "final": {
-    "navigation": 63,
-    "reach": 62,
+    "navigation": 111,
+    "reach": 101,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 3,
-    "tap_back": 2,
-    "tap_exit": 8,
-    "tap_forward": 50,
+    "swipe_forward": 4,
+    "tap_back": 5,
+    "tap_exit": 10,
+    "tap_forward": 92,
     "total_interactions": 0,
-    "views": 73
+    "views": 124
    },
    "label": "Kepa on trophies and addiction to winning",
    "posted_at": "2026-12-19T19:57:44Z",
@@ -190,6 +190,19 @@
      "total_interactions": 0,
      "views": 38
     },
+    "23h": {
+     "at": "2026-12-20T18:28:49Z",
+     "navigation": 111,
+     "reach": 101,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 4,
+     "tap_back": 5,
+     "tap_exit": 10,
+     "tap_forward": 92,
+     "total_interactions": 0,
+     "views": 124
+    },
     "6h": {
      "at": "2026-12-20T07:10:28Z",
      "navigation": 63,
@@ -205,7 +218,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
