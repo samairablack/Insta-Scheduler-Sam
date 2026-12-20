@@ -694,11 +694,33 @@
   },
   "18402392860162088": {
    "competition": "Premier League",
+   "final": {
+    "navigation": 19,
+    "reach": 18,
+    "replies": 0,
+    "shares": 0,
+    "tap_exit": 4,
+    "tap_forward": 15,
+    "total_interactions": 0,
+    "views": 25
+   },
    "label": "Arsenal vs Man United (Premier League)",
    "match_id": "men-2026-12-20",
    "posted_at": "2026-12-20T13:33:43Z",
    "preview_hours": 3.0,
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-20T14:36:06Z",
+     "navigation": 19,
+     "reach": 18,
+     "replies": 0,
+     "shares": 0,
+     "tap_exit": 4,
+     "tap_forward": 15,
+     "total_interactions": 0,
+     "views": 25
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "team": "men",
