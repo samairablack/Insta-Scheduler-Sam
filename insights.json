@@ -858,7 +858,12 @@
    "label": "Goal: White's, Arsenal vs Man United (Premier League)",
    "match_id": "men-2026-12-20",
    "posted_at": "2026-12-20T17:43:02Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-20T18:44:42Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    }
+   },
    "source": "instagram",
    "status": "collecting",
    "team": "men",
