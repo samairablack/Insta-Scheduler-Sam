@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-20T16:53:53Z",
+    "last_ok": "2026-12-20T16:59:50Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -22,6 +22,15 @@
         "at": "2026-12-20T16:48:46Z",
         "result": "started watching @arsenal",
         "state": "info"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-20T16:58:48Z",
+        "caption": "A special first strike in red and white ⚡️",
+        "link": "https://www.instagram.com/p/DhLYpaFjwxo/",
+        "posted": "2026-12-20T16:57:54+0000",
+        "result": "skipped: not a goal, half-time, full-time or line-up post",
+        "state": "skipped"
       }
     ],
     "seen": {
@@ -35,7 +44,8 @@
         "17923902462533662",
         "18086618492733696",
         "18142016965734323",
-        "17916560931592511"
+        "17916560931592511",
+        "18063896324662795"
       ],
       "arsenalwfc": [
         "18122987062789942",
