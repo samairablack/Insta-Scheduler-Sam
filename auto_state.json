@@ -518,7 +518,8 @@
       "https://www.arsenal.com/news/chloe-weve-been-unbelievable-in-this-block-ak7d79R1rTgE",
       "https://www.arsenal.com/news/team-news-konsa-and-hincapie-come-into-defence-amjaq6t9ymZu",
       "https://www.arsenal.com/news/melissa-on-crosses-passion-and-cushing-adihp0v4M63r",
-      "https://www.arsenal.com/news/tune-into-lfn5-ahead-of-manchester-united-a9eQl2L5Z1mk"
+      "https://www.arsenal.com/news/tune-into-lfn5-ahead-of-manchester-united-a9eQl2L5Z1mk",
+      "https://www.arsenal.com/news/highlights-charlton-athletic-0-3-arsenal-women-aEiic7N79aor"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -805,6 +806,16 @@
       "state": "posted",
       "type": "goal",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-20T18:03:00Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/2bbef25776bf2e5b7d275001835506d134592e72/headline-https-www-arsenal-com-news-highlights-charlton-athletic-0-3--1797789769.jpg",
+      "key": "https://www.arsenal.com/news/highlights-charlton-athletic-0-3-arsenal-women-aEiic7N79aor",
+      "label": "Highlights: Charlton Athletic 0-3 Arsenal Women",
+      "media_id": "17885910564651855",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -820,7 +831,7 @@
       "B": 0
     },
     "headline": {
-      "A": 22,
+      "A": 23,
       "B": 0
     },
     "preview": {
