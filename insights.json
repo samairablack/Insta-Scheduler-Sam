@@ -2,13 +2,15 @@
  "stories": {
   "17873659383661718": {
    "final": {
-    "navigation": 17,
-    "reach": 16,
+    "navigation": 88,
+    "reach": 78,
     "replies": 0,
     "shares": 0,
-    "tap_forward": 17,
+    "tap_back": 5,
+    "tap_exit": 1,
+    "tap_forward": 82,
     "total_interactions": 0,
-    "views": 26
+    "views": 102
    },
    "label": "Team news: Two changes at The Valley",
    "posted_at": "2026-12-20T13:22:53Z",
@@ -22,6 +24,18 @@
      "tap_forward": 17,
      "total_interactions": 0,
      "views": 26
+    },
+    "6h": {
+     "at": "2026-12-20T21:24:46Z",
+     "navigation": 88,
+     "reach": 78,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 5,
+     "tap_exit": 1,
+     "tap_forward": 82,
+     "total_interactions": 0,
+     "views": 102
     }
    },
    "source": "auto",
@@ -45,14 +59,16 @@
   },
   "17951035995373870": {
    "final": {
-    "navigation": 20,
-    "reach": 17,
+    "navigation": 92,
+    "reach": 80,
     "replies": 0,
     "shares": 0,
-    "tap_back": 2,
-    "tap_forward": 18,
-    "total_interactions": 0,
-    "views": 29
+    "swipe_forward": 1,
+    "tap_back": 7,
+    "tap_exit": 4,
+    "tap_forward": 80,
+    "total_interactions": 1,
+    "views": 102
    },
    "label": "Odegaard on patience, calm and 50 goals for Arsenal",
    "posted_at": "2026-12-20T13:22:38Z",
@@ -67,6 +83,19 @@
      "tap_forward": 18,
      "total_interactions": 0,
      "views": 29
+    },
+    "6h": {
+     "at": "2026-12-20T21:24:46Z",
+     "navigation": 92,
+     "reach": 80,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 7,
+     "tap_exit": 4,
+     "tap_forward": 80,
+     "total_interactions": 1,
+     "views": 102
     }
    },
    "source": "auto",
@@ -155,10 +184,32 @@
   },
   "17993463749876551": {
    "competition": "Premier League",
+   "final": {
+    "navigation": 32,
+    "reach": 25,
+    "replies": 0,
+    "shares": 0,
+    "tap_back": 2,
+    "tap_forward": 30,
+    "total_interactions": 0,
+    "views": 37
+   },
    "label": "Table: Premier League Table, 1st",
    "match_id": "men-2026-12-20",
    "posted_at": "2026-12-20T19:05:55Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-20T21:24:46Z",
+     "navigation": 32,
+     "reach": 25,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 2,
+     "tap_forward": 30,
+     "total_interactions": 0,
+     "views": 37
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "team": "men",
@@ -174,6 +225,15 @@
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
+  "18001282043860766": {
+   "label": "Every word from Arteta's post-Man United press conference",
+   "posted_at": "2026-12-20T21:24:45Z",
+   "snapshots": {},
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -364,16 +424,16 @@
   "18071631557512619": {
    "competition": "Women's Super League",
    "final": {
-    "navigation": 36,
-    "reach": 32,
+    "navigation": 70,
+    "reach": 58,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 1,
-    "tap_back": 1,
+    "swipe_forward": 2,
+    "tap_back": 3,
     "tap_exit": 7,
-    "tap_forward": 27,
+    "tap_forward": 58,
     "total_interactions": 1,
-    "views": 47
+    "views": 76
    },
    "label": "Women: Table: Women's Super League Table, 6th",
    "match_id": "women-2026-12-20",
@@ -391,6 +451,19 @@
      "tap_forward": 27,
      "total_interactions": 1,
      "views": 47
+    },
+    "6h": {
+     "at": "2026-12-20T21:24:46Z",
+     "navigation": 70,
+     "reach": 58,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 3,
+     "tap_exit": 7,
+     "tap_forward": 58,
+     "total_interactions": 1,
+     "views": 76
     }
    },
    "source": "auto",
@@ -402,14 +475,15 @@
   "18099907445171120": {
    "competition": "Women's Super League",
    "final": {
-    "navigation": 32,
-    "reach": 33,
+    "navigation": 61,
+    "reach": 58,
     "replies": 0,
     "shares": 0,
-    "tap_exit": 1,
-    "tap_forward": 31,
+    "tap_back": 2,
+    "tap_exit": 2,
+    "tap_forward": 57,
     "total_interactions": 1,
-    "views": 41
+    "views": 70
    },
    "label": "Women: Charlton Athletic 0–3 Arsenal (Women's Super League)",
    "match_id": "women-2026-12-20",
@@ -425,6 +499,18 @@
      "tap_forward": 31,
      "total_interactions": 1,
      "views": 41
+    },
+    "6h": {
+     "at": "2026-12-20T21:24:46Z",
+     "navigation": 61,
+     "reach": 58,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 2,
+     "tap_exit": 2,
+     "tap_forward": 57,
+     "total_interactions": 1,
+     "views": 70
     }
    },
    "source": "auto",
@@ -433,18 +519,27 @@
    "type": "fulltime-women",
    "variant": "A"
   },
+  "18106219034411618": {
+   "label": "Tzolis delighted with first Gunners goal",
+   "posted_at": "2026-12-20T21:24:21Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
   "18108991244567196": {
    "final": {
-    "navigation": 47,
-    "reach": 45,
+    "navigation": 70,
+    "reach": 69,
     "replies": 0,
     "shares": 0,
     "swipe_forward": 1,
     "tap_back": 1,
-    "tap_exit": 4,
-    "tap_forward": 41,
+    "tap_exit": 5,
+    "tap_forward": 63,
     "total_interactions": 0,
-    "views": 55
+    "views": 84
    },
    "label": "Report: Charlton Athletic 0-3 Arsenal Women",
    "posted_at": "2026-12-20T13:54:34Z",
@@ -461,6 +556,19 @@
      "tap_forward": 41,
      "total_interactions": 0,
      "views": 55
+    },
+    "6h": {
+     "at": "2026-12-20T21:24:46Z",
+     "navigation": 70,
+     "reach": 69,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 1,
+     "tap_exit": 5,
+     "tap_forward": 63,
+     "total_interactions": 0,
+     "views": 84
     }
    },
    "source": "auto",
@@ -510,6 +618,15 @@
    },
    "source": "auto",
    "status": "done",
+   "type": "headline",
+   "variant": "A"
+  },
+  "18115767335181199": {
+   "label": "Arteta reflects on ‘proper clash’ v Man United",
+   "posted_at": "2026-12-20T21:24:33Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
    "type": "headline",
    "variant": "A"
   },
@@ -595,10 +712,34 @@
   },
   "18122659657802854": {
    "competition": "Premier League",
+   "final": {
+    "navigation": 32,
+    "reach": 28,
+    "replies": 0,
+    "shares": 0,
+    "tap_back": 4,
+    "tap_exit": 1,
+    "tap_forward": 27,
+    "total_interactions": 0,
+    "views": 33
+   },
    "label": "Arsenal 3–2 Man United (Premier League)",
    "match_id": "men-2026-12-20",
    "posted_at": "2026-12-20T19:00:29Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-20T21:24:46Z",
+     "navigation": 32,
+     "reach": 28,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 4,
+     "tap_exit": 1,
+     "tap_forward": 27,
+     "total_interactions": 0,
+     "views": 33
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "team": "men",
@@ -620,9 +761,33 @@
    "variant": "A"
   },
   "18124704649978467": {
+   "final": {
+    "navigation": 35,
+    "reach": 29,
+    "replies": 0,
+    "shares": 0,
+    "tap_back": 3,
+    "tap_exit": 1,
+    "tap_forward": 31,
+    "total_interactions": 0,
+    "views": 38
+   },
    "label": "Report: Arsenal 3-2 Manchester United",
    "posted_at": "2026-12-20T18:34:17Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-20T21:24:46Z",
+     "navigation": 35,
+     "reach": 29,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 3,
+     "tap_exit": 1,
+     "tap_forward": 31,
+     "total_interactions": 0,
+     "views": 38
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -902,14 +1067,15 @@
   "18402392860162088": {
    "competition": "Premier League",
    "final": {
-    "navigation": 19,
-    "reach": 18,
+    "navigation": 86,
+    "reach": 76,
     "replies": 0,
     "shares": 0,
-    "tap_exit": 4,
-    "tap_forward": 15,
+    "tap_back": 7,
+    "tap_exit": 7,
+    "tap_forward": 72,
     "total_interactions": 0,
-    "views": 25
+    "views": 92
    },
    "label": "Arsenal vs Man United (Premier League)",
    "match_id": "men-2026-12-20",
@@ -926,6 +1092,18 @@
      "tap_forward": 15,
      "total_interactions": 0,
      "views": 25
+    },
+    "6h": {
+     "at": "2026-12-20T21:24:46Z",
+     "navigation": 86,
+     "reach": 76,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 7,
+     "tap_exit": 7,
+     "tap_forward": 72,
+     "total_interactions": 0,
+     "views": 92
     }
    },
    "source": "auto",
