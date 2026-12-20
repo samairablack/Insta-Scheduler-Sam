@@ -142,7 +142,12 @@
   "18000122505060761": {
    "label": "Team news: Konsa and Hincapie come into defence",
    "posted_at": "2026-12-20T16:48:34Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-20T17:52:21Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -542,7 +547,12 @@
   "18123522418791448": {
    "label": "Chloe: “We’ve been unbelievable in this block”",
    "posted_at": "2026-12-20T16:48:14Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-20T17:52:21Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
