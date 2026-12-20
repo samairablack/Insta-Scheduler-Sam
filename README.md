@@ -7,7 +7,7 @@ for free, even when your computer is off.
  You (phone or laptop)            GitHub (free)                          Instagram
 ┌──────────────────────┐  upload  ┌──────────────────────────────┐  API  ┌──────────┐
 │ Dashboard            │────────▶ │ repo: media/ + schedule.csv  │─────▶ │  Story   │
-│ (GitHub Pages site)  │          │ Action runs every 5 minutes  │       │  posted  │
+│ (GitHub Pages site)  │          │ Action runs every ~5 minutes │       │  posted  │
 └──────────────────────┘ ◀────────│ writes results to status.json│       └──────────┘
                           status  └──────────────────────────────┘
 ```
@@ -210,6 +210,33 @@ works and the weekly summary is written from the statistics alone.
 
 ---
 
+### 10. (Recommended) Make it run on time
+
+GitHub treats the "every 5 minutes" schedule as best effort: when Actions is busy it
+delays runs or skips them altogether, sometimes for hours. Match days are covered by
+*match day mode* (see [Club posts](#club-posts-goals-half-time-full-time-line-ups)), but
+stories you schedule yourself only go out when a run happens. A free outside timer that
+starts the job every 5 minutes fixes this:
+
+1. Make a token for the timer: GitHub → **Settings → Developer settings → Fine-grained
+   tokens → Generate new token**. Repository access: **Only select repositories** → this
+   repo. Permissions: **Actions: Read and write** (nothing else). Pick the longest
+   expiry you're comfortable with and note the date.
+2. Create a free account at [cron-job.org](https://cron-job.org) and **Create cronjob**:
+   * URL: `https://api.github.com/repos/YOUR-USERNAME/YOUR-REPO/actions/workflows/post-stories.yml/dispatches`
+   * Schedule: every 5 minutes
+   * **Advanced**: request method **POST**; request body `{"ref":"main"}`; headers
+     `Authorization: Bearer YOUR-TOKEN`, `Accept: application/vnd.github+json`,
+     `X-GitHub-Api-Version: 2022-11-28`
+3. Save, then use **Test run**: it should answer `204`, and a new *Post scheduled stories*
+   run appears in the Actions tab.
+
+Runs never overlap (a new one waits for the current one), so the timer and GitHub's own
+schedule can both stay on. When the token expires, the timer gets `401`: make a new token
+and paste it into the cronjob.
+
+---
+
 ## Auto stories (Arsenal)
 
 The **Auto stories** panel on the dashboard has three tabs: **Men's matches**,
@@ -364,6 +391,7 @@ free under the SIL Open Font License; the licences are in `fonts/`.
 | `FEED_PHOTOS` | `club` | `club`: feed slides use the newest arsenal.com photo for that team; `off`: always the template's photo |
 | `CLUB_POSTS` | `on` | `off`: no club-post stories; half-time and full-time come from arsenal.com's data |
 | `CLUB_IG_MEN` / `CLUB_IG_WOMEN` | `arsenal` / `arsenalwfc` | Instagram accounts watched during matches |
+| `LIVE_LOOKAHEAD_HOURS` | `5` | Match day mode starts when a preview is due within this many hours |
 | `CLUB_APP_VERSION` | `2.10.1` | Website version sent to arsenal.com. Only change it if arsenal.com requests start failing after a site update. |
 
 ---
@@ -408,10 +436,13 @@ competition and venue from the fixture list.
 | Full-time | "FULL-TIME" / "FT" / "FINAL WHISTLE" and a score | `fulltime` / `fulltime-women` | as half-time, plus `{result}` |
 | Line-ups | "TEAM NEWS", "LINE-UP", "STARTING XI" | `lineup` / `lineup-women` | `{lineup}`, `{bench}`, `{player_1}`…`{player_11}`, `{lineup_or_teaser}` |
 
-* **When:** the scheduled run switches to *match live mode* from 90 minutes before
-  kick-off until 2 h 45 min after. It checks every minute, so a story follows the club's
-  post within a minute or two. In between it does the bot's usual jobs every 5 minutes
-  and saves its status, so nothing else stops during a match.
+* **When:** on match days the bot switches to *match day mode*: the first run that sees
+  a preview due within 5 hours (`LIVE_LOOKAHEAD_HOURS`) stays awake, doing the bot's usual
+  jobs every 5 minutes, so the preview, half-time and full-time stories go out on time
+  even if GitHub skips its scheduled runs. From 90 minutes before kick-off until 2 h 45 min
+  after it also checks the club's Instagram every minute, so a story follows the club's
+  post within a minute or two. Before GitHub's 6-hour job limit it starts a fresh run to
+  carry on, until the last match of the day is over.
 * **Only feed posts and reels:** Instagram doesn't let any app read another account's
   stories, so updates the club only puts in its stories aren't seen.
 * **Scores** are read in home–away order, as the club writes them. **Scorers** are
@@ -584,6 +615,7 @@ promo2,2027-01-10 18:30,media/promo2.mp4,uses the TIMEZONE variable
 | `arsenal.com data` errors | arsenal.com may have changed its site. Women's and cup stories pause until it's fixed; men's league stories continue if `FOOTBALL_DATA_TOKEN` is set. |
 | Auto story image looks wrong | Open the template in the editor. The preview uses the same layout as the bot. Or run *Test an auto story* without posting. |
 | *Missed* | The job couldn't post within `LATE_LIMIT_HOURS` of the scheduled time. Reschedule by adding it again. |
+| Stories post hours late, or match stories are missing | GitHub skipped scheduled runs (check the times in the Actions tab). Set up the outside timer in step 10. Match day mode covers match stories once any run happens in the 5 hours before the preview; raise `LIVE_LOOKAHEAD_HOURS` if GitHub's gaps are longer. |
 | Nothing happens at all | Actions tab: make sure workflows are enabled. GitHub pauses scheduled jobs in repos with no activity for 60 days; posting and uploading count as activity, and you can re-enable the job from the Actions tab. |
 | Dashboard says *permission* errors | The dashboard token needs **Contents: Read and write** on this repo (and **Actions** for *Check now*). |
 

@@ -17,9 +17,13 @@ Instagram can't show another account's stories to any app, only feed posts and r
 updates the club only posts to its stories aren't seen. Posts whose caption can't be
 understood are skipped and listed in the dashboard's "Club posts" list with the reason.
 
-Live mode (--live) checks every minute from 90 minutes before kick-off until 2 h 45 min
-after, and runs the bot's normal 5-minute jobs (auto stories, scheduled stories, feed
-post, insights) in between, saving the status files as it goes.
+Live mode (--live) is also the bot's match-day "stay awake" mode. GitHub doesn't reliably
+run the every-5-minutes schedule (on busy days it can skip hours), so as soon as any run
+sees a match coming up (its preview is due within LIVE_LOOKAHEAD_HOURS, default 5), that
+run stays on: it runs the bot's normal jobs (auto stories, scheduled stories, feed post,
+insights) every 5 minutes, checks the club's Instagram every minute from 90 minutes before
+kick-off until 2 h 45 min after, and saves the status files as it goes. Before GitHub's
+time limit it starts a fresh run to take over, until the match day is done.
 
 Usage:
     python scripts/club_posts.py --live
@@ -55,6 +59,8 @@ POST_MIN_AGE = timedelta(minutes=120)                     # ignore posts from be
 CHECK_EVERY = 60          # seconds between Instagram checks in live mode
 FULL_PASS_EVERY = 300     # seconds between the bot's normal jobs in live mode
 MAX_LIVE = timedelta(hours=5, minutes=20)                 # stay inside the job's time limit
+LOOKAHEAD = timedelta(hours=float(os.environ.get("LIVE_LOOKAHEAD_HOURS") or 5))  # stay awake this early
+PREVIEW_MARGIN = timedelta(minutes=10)                    # be running a little before the preview is due
 STATUS_FILES = ["status.json", "auto_state.json", "insights.json", "feed_state.json"]
 LOG_KEEP = 80
 
@@ -220,8 +226,39 @@ def story_data(m: dict, kind: str, fields: dict, caption: str, names: list[str])
     return d
 
 
-def live_matches(now: datetime, include_upcoming: timedelta = WINDOW[0]) -> list[dict]:
-    """Matches (both teams) whose live window contains now."""
+def preview_hours_for(m: dict, state: dict | None = None) -> float:
+    """The longest preview lead time this match might use (A/B tests can move it)."""
+    hours = [auto.PREVIEW_HOURS]
+    try:
+        hours.append(float((state or {}).get("matches", {}).get(auto.match_key(m), {}).get("preview_hours") or 0))
+    except (TypeError, ValueError):
+        pass
+    try:
+        import insights
+        s = insights.load_settings()
+        hours += [float(s.get(k) or 0) for k in ("preview_hours", "preview_hours_test")]
+    except Exception:  # noqa: BLE001 - settings are optional
+        pass
+    return max(hours)
+
+
+def busy_span(m: dict, state: dict | None = None) -> tuple[datetime, datetime]:
+    """From just before the preview is due until the end of the live window."""
+    ko = auto.parse_utc(m["utcDate"])
+    start = min(ko - timedelta(hours=preview_hours_for(m, state)) - PREVIEW_MARGIN, ko - WINDOW[0])
+    return start, ko + WINDOW[1]
+
+
+def in_live_window(m: dict, now: datetime) -> bool:
+    """Close enough to kick-off to watch the club's Instagram every minute."""
+    ko = auto.parse_utc(m["utcDate"])
+    return ko - WINDOW[0] <= now <= ko + WINDOW[1]
+
+
+def live_matches(now: datetime, lookahead: timedelta = LOOKAHEAD) -> list[dict]:
+    """Matches (both teams) the bot should stay awake for: their busy span (preview time
+    until the end of the live window) starts within `lookahead` and hasn't ended."""
+    state = auto.load_state()
     out = []
     for team in auto.TEAMS:
         try:
@@ -232,10 +269,30 @@ def live_matches(now: datetime, include_upcoming: timedelta = WINDOW[0]) -> list
         for m in ms:
             if m.get("status") in ("POSTPONED", "CANCELLED", "TBC"):
                 continue
-            ko = auto.parse_utc(m["utcDate"])
-            if ko - include_upcoming <= now <= ko + WINDOW[1]:
+            start, end = busy_span(m, state)
+            if start - lookahead <= now <= end:
                 out.append(m)
     return out
+
+
+def start_next_run() -> bool:
+    """Queue a fresh run of this workflow to carry on (it starts when this one ends).
+    Allowed with the built-in GITHUB_TOKEN; needs `actions: write` in the workflow."""
+    if not (auto.GH_TOKEN and auto.REPO):
+        log("⚠️  Can't start the next run: GITHUB_TOKEN/GITHUB_REPOSITORY missing")
+        return False
+    ref = os.environ.get("GITHUB_REF_NAME") or "main"
+    try:
+        r = auto.gh("POST", "/actions/workflows/post-stories.yml/dispatches", {"ref": ref})
+    except Exception as e:  # noqa: BLE001
+        log(f"⚠️  Couldn't start the next run: {e}")
+        return False
+    if r.status_code == 204:
+        log("⏭️  Started a fresh run to carry on with match day")
+        return True
+    log(f"⚠️  Couldn't start the next run (GitHub said {r.status_code}: {r.text[:200]}). "
+        "Check that post-stories.yml has `actions: write` under permissions.")
+    return False
 
 
 def add_log(state: dict, entry: dict) -> None:
@@ -371,35 +428,52 @@ def full_pass() -> None:
 
 
 def live() -> int:
-    if not ENABLED:
-        return 0
     start = auto.now_utc()
     matches = live_matches(start)
     if not matches:
         return 0
-    log("⚽ Match live mode: " + ", ".join(f"{'Women: ' if auto.team_of(m) == 'women' else ''}"
-                                         f"{auto.match_label(m, auto.match_data(m, 'preview'), 'preview', False)}"
-                                         for m in matches))
+    log("⚽ Match day mode (staying awake so nothing is missed): "
+        + ", ".join(f"{'Women: ' if auto.team_of(m) == 'women' else ''}"
+                    f"{auto.match_label(m, auto.match_data(m, 'preview'), 'preview', False)}"
+                    for m in matches))
     git("config", "user.name", "story-scheduler[bot]")
     git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
-    names = known_names()
+    names = None
     last_full = time.monotonic()
+    timed_out = False
     while True:
         now = auto.now_utc()
-        state = auto.load_state()
-        check_club_posts(state, matches, names)
-        auto.save_state(state)
+        watching = [m for m in matches if in_live_window(m, now)] if ENABLED else []
+        if watching:
+            if names is None:
+                names = known_names()
+            state = auto.load_state()
+            check_club_posts(state, watching, names)
+            auto.save_state(state)
         if time.monotonic() - last_full >= FULL_PASS_EVERY:
             save_and_sync()
             full_pass()
             save_and_sync()
             last_full = time.monotonic()
-            matches = live_matches(now) or matches
-        matches = [m for m in matches if now <= auto.parse_utc(m["utcDate"]) + WINDOW[1]]
-        if not matches or now - start > MAX_LIVE:
+            fresh = live_matches(now)
+            known = {auto.match_key(m) for m in fresh}
+            matches = fresh + [m for m in matches if auto.match_key(m) not in known]
+        state = auto.load_state()
+        matches = [m for m in matches if now <= busy_span(m, state)[1]]
+        if not matches:
+            break
+        if now - start > MAX_LIVE:
+            timed_out = True
             break
         time.sleep(CHECK_EVERY)
-    log("⚽ Match live mode finished")
+    if timed_out:
+        save_and_sync()
+        full_pass()
+        save_and_sync()
+        start_next_run()
+        log("⚽ Match day mode: handing over to the next run (GitHub's time limit)")
+    else:
+        log("⚽ Match day mode finished")
     return 0
 
 
