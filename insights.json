@@ -203,7 +203,12 @@
   "18007336673808295": {
    "label": "Tune into LFN5 ahead of Manchester United!",
    "posted_at": "2026-12-20T16:54:39Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-20T17:57:34Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -520,7 +525,12 @@
   "18120892586020376": {
    "label": "Melissa on crosses, passion and Cushing",
    "posted_at": "2026-12-20T16:54:11Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-20T17:57:34Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
