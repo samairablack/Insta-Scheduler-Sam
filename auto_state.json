@@ -29,7 +29,14 @@
       "fulltime": {},
       "halftime": {},
       "kickoff": "2026-12-20T16:30:00Z",
-      "preview": {},
+      "preview": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/7c16c7ec308aa67144f3b3e64c31920ba2ba1d10/preview-men-2026-12-20-preview-1797773593.jpg",
+        "media_id": "18402392860162088",
+        "posted_at": "2026-12-20T13:33:43Z",
+        "state": "posted",
+        "variant": "A"
+      },
       "preview_hours": 3.0
     },
     "women-2026-12-16": {
@@ -524,9 +531,21 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-20T13:33:43Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/7c16c7ec308aa67144f3b3e64c31920ba2ba1d10/preview-men-2026-12-20-preview-1797773593.jpg",
+      "key": "men-2026-12-20-preview",
+      "label": "Arsenal vs Man United (Premier League)",
+      "media_id": "18402392860162088",
+      "state": "posted",
+      "type": "preview",
+      "variant": "A"
     }
   ],
-  "timing_counts": {},
+  "timing_counts": {
+    "3": 1
+  },
   "variant_counts": {
     "fulltime-women": {
       "A": 1,
@@ -534,6 +553,10 @@
     },
     "headline": {
       "A": 17,
+      "B": 0
+    },
+    "preview": {
+      "A": 1,
       "B": 0
     },
     "preview-women": {

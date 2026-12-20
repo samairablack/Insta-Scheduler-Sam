@@ -617,6 +617,19 @@
    "type": "headline",
    "variant": "A"
   },
+  "18402392860162088": {
+   "competition": "Premier League",
+   "label": "Arsenal vs Man United (Premier League)",
+   "match_id": "men-2026-12-20",
+   "posted_at": "2026-12-20T13:33:43Z",
+   "preview_hours": 3.0,
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "men",
+   "type": "preview",
+   "variant": "A"
+  },
   "18461832664130186": {
    "final": {
     "navigation": 68,
