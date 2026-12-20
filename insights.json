@@ -32,7 +32,12 @@
   "17885910564651855": {
    "label": "Highlights: Charlton Athletic 0-3 Arsenal Women",
    "posted_at": "2026-12-20T18:03:00Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-20T19:05:55Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -146,6 +151,18 @@
    "source": "auto",
    "status": "missed",
    "type": "headline",
+   "variant": "A"
+  },
+  "17993463749876551": {
+   "competition": "Premier League",
+   "label": "Table: Premier League Table, 1st",
+   "match_id": "men-2026-12-20",
+   "posted_at": "2026-12-20T19:05:55Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "men",
+   "type": "table",
    "variant": "A"
   },
   "18000122505060761": {
