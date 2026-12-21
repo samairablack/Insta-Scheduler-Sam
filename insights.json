@@ -62,9 +62,35 @@
    "variant": "A"
   },
   "17936696685425493": {
+   "final": {
+    "navigation": 44,
+    "reach": 37,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 2,
+    "tap_back": 4,
+    "tap_exit": 1,
+    "tap_forward": 37,
+    "total_interactions": 0,
+    "views": 48
+   },
    "label": "Highlights: Arsenal 3-2 Manchester United",
    "posted_at": "2026-12-21T00:36:13Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-21T06:18:20Z",
+     "navigation": 44,
+     "reach": 37,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 4,
+     "tap_exit": 1,
+     "tap_forward": 37,
+     "total_interactions": 0,
+     "views": 48
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -198,14 +224,15 @@
   "17993463749876551": {
    "competition": "Premier League",
    "final": {
-    "navigation": 32,
-    "reach": 25,
+    "navigation": 76,
+    "reach": 60,
     "replies": 0,
     "shares": 0,
-    "tap_back": 2,
-    "tap_forward": 30,
+    "tap_back": 3,
+    "tap_exit": 3,
+    "tap_forward": 70,
     "total_interactions": 0,
-    "views": 37
+    "views": 81
    },
    "label": "Table: Premier League Table, 1st",
    "match_id": "men-2026-12-20",
@@ -221,6 +248,18 @@
      "tap_forward": 30,
      "total_interactions": 0,
      "views": 37
+    },
+    "6h": {
+     "at": "2026-12-21T06:18:20Z",
+     "navigation": 76,
+     "reach": 60,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 3,
+     "tap_exit": 3,
+     "tap_forward": 70,
+     "total_interactions": 0,
+     "views": 81
     }
    },
    "source": "auto",
@@ -249,15 +288,16 @@
   },
   "18001282043860766": {
    "final": {
-    "navigation": 27,
-    "reach": 25,
+    "navigation": 53,
+    "reach": 47,
     "replies": 0,
     "shares": 0,
-    "tap_back": 1,
+    "swipe_forward": 1,
+    "tap_back": 3,
     "tap_exit": 4,
-    "tap_forward": 22,
+    "tap_forward": 45,
     "total_interactions": 0,
-    "views": 32
+    "views": 63
    },
    "label": "Every word from Arteta's post-Man United press conference",
    "posted_at": "2026-12-20T21:24:45Z",
@@ -273,6 +313,19 @@
      "tap_forward": 22,
      "total_interactions": 0,
      "views": 32
+    },
+    "6h": {
+     "at": "2026-12-21T06:18:20Z",
+     "navigation": 53,
+     "reach": 47,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 3,
+     "tap_exit": 4,
+     "tap_forward": 45,
+     "total_interactions": 0,
+     "views": 63
     }
    },
    "source": "auto",
@@ -566,16 +619,16 @@
   },
   "18106219034411618": {
    "final": {
-    "navigation": 29,
-    "reach": 27,
+    "navigation": 63,
+    "reach": 51,
     "replies": 0,
     "shares": 0,
     "swipe_forward": 1,
-    "tap_back": 1,
-    "tap_exit": 1,
-    "tap_forward": 26,
-    "total_interactions": 0,
-    "views": 35
+    "tap_back": 7,
+    "tap_exit": 2,
+    "tap_forward": 53,
+    "total_interactions": 1,
+    "views": 69
    },
    "label": "Tzolis delighted with first Gunners goal",
    "posted_at": "2026-12-20T21:24:21Z",
@@ -592,6 +645,19 @@
      "tap_forward": 26,
      "total_interactions": 0,
      "views": 35
+    },
+    "6h": {
+     "at": "2026-12-21T06:18:20Z",
+     "navigation": 63,
+     "reach": 51,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 7,
+     "tap_exit": 2,
+     "tap_forward": 53,
+     "total_interactions": 1,
+     "views": 69
     }
    },
    "source": "auto",
@@ -694,15 +760,15 @@
   },
   "18115767335181199": {
    "final": {
-    "navigation": 29,
-    "reach": 26,
+    "navigation": 58,
+    "reach": 50,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 1,
-    "tap_back": 1,
-    "tap_forward": 27,
+    "swipe_forward": 2,
+    "tap_back": 4,
+    "tap_forward": 52,
     "total_interactions": 0,
-    "views": 34
+    "views": 63
    },
    "label": "Arteta reflects on ‘proper clash’ v Man United",
    "posted_at": "2026-12-20T21:24:33Z",
@@ -718,6 +784,18 @@
      "tap_forward": 27,
      "total_interactions": 0,
      "views": 34
+    },
+    "6h": {
+     "at": "2026-12-21T06:18:20Z",
+     "navigation": 58,
+     "reach": 50,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 4,
+     "tap_forward": 52,
+     "total_interactions": 0,
+     "views": 63
     }
    },
    "source": "auto",
@@ -812,15 +890,15 @@
   "18122659657802854": {
    "competition": "Premier League",
    "final": {
-    "navigation": 32,
-    "reach": 28,
+    "navigation": 69,
+    "reach": 62,
     "replies": 0,
     "shares": 0,
-    "tap_back": 4,
-    "tap_exit": 1,
-    "tap_forward": 27,
+    "tap_back": 6,
+    "tap_exit": 3,
+    "tap_forward": 60,
     "total_interactions": 0,
-    "views": 33
+    "views": 75
    },
    "label": "Arsenal 3–2 Man United (Premier League)",
    "match_id": "men-2026-12-20",
@@ -837,6 +915,18 @@
      "tap_forward": 27,
      "total_interactions": 0,
      "views": 33
+    },
+    "6h": {
+     "at": "2026-12-21T06:18:20Z",
+     "navigation": 69,
+     "reach": 62,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 6,
+     "tap_exit": 3,
+     "tap_forward": 60,
+     "total_interactions": 0,
+     "views": 75
     }
    },
    "source": "auto",
@@ -1232,9 +1322,33 @@
    "variant": "A"
   },
   "18456395956135143": {
+   "final": {
+    "navigation": 40,
+    "reach": 36,
+    "replies": 0,
+    "shares": 0,
+    "tap_back": 1,
+    "tap_exit": 2,
+    "tap_forward": 37,
+    "total_interactions": 0,
+    "views": 44
+   },
    "label": "Watch a full match replay of our Man United encounter",
    "posted_at": "2026-12-21T00:36:27Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-21T06:18:20Z",
+     "navigation": 40,
+     "reach": 36,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 1,
+     "tap_exit": 2,
+     "tap_forward": 37,
+     "total_interactions": 0,
+     "views": 44
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
