@@ -39,7 +39,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -63,16 +63,16 @@
   },
   "17936696685425493": {
    "final": {
-    "navigation": 44,
-    "reach": 37,
+    "navigation": 74,
+    "reach": 64,
     "replies": 0,
     "shares": 0,
     "swipe_forward": 2,
-    "tap_back": 4,
-    "tap_exit": 1,
-    "tap_forward": 37,
+    "tap_back": 7,
+    "tap_exit": 2,
+    "tap_forward": 63,
     "total_interactions": 0,
-    "views": 48
+    "views": 84
    },
    "label": "Highlights: Arsenal 3-2 Manchester United",
    "posted_at": "2026-12-21T00:36:13Z",
@@ -89,8 +89,30 @@
      "tap_forward": 37,
      "total_interactions": 0,
      "views": 48
+    },
+    "6h": {
+     "at": "2026-12-21T15:51:59Z",
+     "navigation": 74,
+     "reach": 64,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 7,
+     "tap_exit": 2,
+     "tap_forward": 63,
+     "total_interactions": 0,
+     "views": 84
     }
    },
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
+  "17950117029361318": {
+   "label": "Georgia Stanway joins The Official Arsenal Podcast!",
+   "posted_at": "2026-12-21T15:51:26Z",
+   "snapshots": {},
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -138,7 +160,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -276,13 +298,17 @@
      "at": "2026-12-20T17:52:21Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     },
+    "23h": {
+     "at": "2026-12-21T15:51:59Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
     "6h": {
      "at": "2026-12-21T00:36:28Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "missed",
    "type": "headline",
    "variant": "A"
   },
@@ -401,13 +427,17 @@
      "at": "2026-12-20T17:57:34Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     },
+    "23h": {
+     "at": "2026-12-21T15:51:59Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
     "6h": {
      "at": "2026-12-21T00:36:28Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "missed",
    "type": "headline",
    "variant": "A"
   },
@@ -565,7 +595,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "team": "women",
    "type": "table-women",
    "variant": "A"
@@ -612,7 +642,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "team": "women",
    "type": "fulltime-women",
    "variant": "A"
@@ -709,7 +739,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -859,13 +889,17 @@
      "at": "2026-12-20T17:57:34Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     },
+    "23h": {
+     "at": "2026-12-21T15:51:59Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
     "6h": {
      "at": "2026-12-21T00:36:28Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "missed",
    "type": "headline",
    "variant": "A"
   },
@@ -943,13 +977,17 @@
      "at": "2026-12-20T17:52:21Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     },
+    "23h": {
+     "at": "2026-12-21T15:51:59Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
     "6h": {
      "at": "2026-12-21T00:36:28Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "missed",
    "type": "headline",
    "variant": "A"
   },
@@ -1316,22 +1354,22 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "team": "men",
    "type": "preview",
    "variant": "A"
   },
   "18456395956135143": {
    "final": {
-    "navigation": 40,
-    "reach": 36,
+    "navigation": 79,
+    "reach": 62,
     "replies": 0,
     "shares": 0,
-    "tap_back": 1,
-    "tap_exit": 2,
-    "tap_forward": 37,
+    "tap_back": 6,
+    "tap_exit": 8,
+    "tap_forward": 65,
     "total_interactions": 0,
-    "views": 44
+    "views": 84
    },
    "label": "Watch a full match replay of our Man United encounter",
    "posted_at": "2026-12-21T00:36:27Z",
@@ -1347,6 +1385,18 @@
      "tap_forward": 37,
      "total_interactions": 0,
      "views": 44
+    },
+    "6h": {
+     "at": "2026-12-21T15:51:59Z",
+     "navigation": 79,
+     "reach": 62,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 6,
+     "tap_exit": 8,
+     "tap_forward": 65,
+     "total_interactions": 0,
+     "views": 84
     }
    },
    "source": "auto",

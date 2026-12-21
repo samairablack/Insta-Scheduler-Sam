@@ -10,7 +10,29 @@
       "media_id": "18142940167654033",
       "state": "posted",
       "week": "2026-12-14"
+    },
+    {
+      "at": "2026-12-21T15:51:59Z",
+      "image_urls": [
+        "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/1747e9f7be8cc40a98e73f328298c983b5cdca11/feed-men-2026-12-21-1797868289.jpg"
+      ],
+      "label": "Fixtures this week (21–27 DEC): men 1",
+      "media_id": "18046350182889423",
+      "state": "posted",
+      "week": "2026-12-21"
     }
   ],
-  "weeks": {}
+  "weeks": {
+    "2026-12-21": {
+      "caption": "Fixtures this week 🔴⚪\n\nMen\nDec 27: Crystal Palace (A)\n\n#Arsenal #COYG #ArsenalWomen",
+      "error": null,
+      "image_urls": [
+        "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/1747e9f7be8cc40a98e73f328298c983b5cdca11/feed-men-2026-12-21-1797868289.jpg"
+      ],
+      "label": "Fixtures this week (21–27 DEC): men 1",
+      "media_id": "18046350182889423",
+      "posted_at": "2026-12-21T15:51:59Z",
+      "state": "posted"
+    }
+  }
 }

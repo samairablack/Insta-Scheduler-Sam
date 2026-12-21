@@ -652,7 +652,8 @@
       "https://www.arsenal.com/news/arteta-reflects-on-proper-clash-v-man-united-ay0sH0m6hJst",
       "https://www.arsenal.com/news/every-word-from-artetas-post-man-united-press-conference-aS5a63s3qY3H",
       "https://www.arsenal.com/news/highlights-arsenal-3-2-manchester-united-aOX8i5s2lJc7",
-      "https://www.arsenal.com/news/watch-a-full-match-replay-of-our-man-united-encounter-a7fWu9K3Ur07"
+      "https://www.arsenal.com/news/watch-a-full-match-replay-of-our-man-united-encounter-a7fWu9K3Ur07",
+      "https://www.arsenal.com/news/georgia-stanway-joins-the-official-arsenal-podcast-ad1Bk8a8QMqQ"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1029,6 +1030,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-21T15:51:26Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/77a514d8e042896afaec7082d04dda80725ebf03/headline-https-www-arsenal-com-news-georgia-stanway-joins-the-officia-1797868255.jpg",
+      "key": "https://www.arsenal.com/news/georgia-stanway-joins-the-official-arsenal-podcast-ad1Bk8a8QMqQ",
+      "label": "Georgia Stanway joins The Official Arsenal Podcast!",
+      "media_id": "17950117029361318",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -1048,7 +1059,7 @@
       "B": 0
     },
     "headline": {
-      "A": 29,
+      "A": 30,
       "B": 0
     },
     "preview": {
