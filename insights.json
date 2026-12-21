@@ -1,4 +1,96 @@
 {
+ "analysis": {
+  "generated_at": "2026-12-21T21:17:26Z",
+  "recommendations": [],
+  "source": "statistics",
+  "stats": {
+   "avg_exit_rate": 0.0579,
+   "avg_reach": 69.2,
+   "by_type": {
+    "fulltime": {
+     "avg_exit_rate": 0.0484,
+     "avg_reach": 62,
+     "avg_replies": 0,
+     "name": "Full-time result",
+     "stories": 1
+    },
+    "fulltime-women": {
+     "avg_exit_rate": 0.0345,
+     "avg_reach": 58,
+     "avg_replies": 0,
+     "name": "Women: Full-time result",
+     "stories": 1
+    },
+    "headline": {
+     "avg_exit_rate": 0.0549,
+     "avg_reach": 70.9,
+     "avg_replies": 0,
+     "name": "News headline",
+     "stories": 19
+    },
+    "preview": {
+     "avg_exit_rate": 0.0921,
+     "avg_reach": 76,
+     "avg_replies": 0,
+     "name": "Matchday preview",
+     "stories": 1
+    },
+    "table": {
+     "avg_exit_rate": 0.05,
+     "avg_reach": 60,
+     "avg_replies": 0,
+     "name": "League table",
+     "stories": 1
+    },
+    "table-women": {
+     "avg_exit_rate": 0.1207,
+     "avg_reach": 58,
+     "avg_replies": 0,
+     "name": "Women: League table",
+     "stories": 1
+    }
+   },
+   "experiments": [],
+   "generated_at": "2026-12-21T21:17:26Z",
+   "stories_measured": 24,
+   "stories_posted": 38,
+   "stories_too_few_viewers": 0,
+   "top_stories": [
+    {
+     "label": "The man who scored 100 for Arsenal and Man Utd",
+     "posted_at": "2026-12-18T17:56:29Z",
+     "reach": 134,
+     "type": "headline"
+    },
+    {
+     "label": "UWCL play-off opposition confirmed",
+     "posted_at": "2026-12-18T17:56:42Z",
+     "reach": 118,
+     "type": "headline"
+    },
+    {
+     "label": "Every word of Mikel's pre-Manchester United press conference",
+     "posted_at": "2026-12-18T17:56:56Z",
+     "reach": 112,
+     "type": "headline"
+    },
+    {
+     "label": "Kepa on trophies and addiction to winning",
+     "posted_at": "2026-12-19T19:57:44Z",
+     "reach": 101,
+     "type": "headline"
+    },
+    {
+     "label": "Odegaard on patience, calm and 50 goals for Arsenal",
+     "posted_at": "2026-12-20T13:22:38Z",
+     "reach": 80,
+     "type": "headline"
+    }
+   ],
+   "window_days": 28
+  },
+  "summary": "In the last 28 days, 24 stories were measured with an average reach of 69.2. Matchday preview stories reached the most people on average (76)."
+ },
  "stories": {
   "17873659383661718": {
    "final": {
