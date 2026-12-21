@@ -650,7 +650,9 @@
       "https://www.arsenal.com/news/report-arsenal-3-2-manchester-united-aLYwk7K6HFnq",
       "https://www.arsenal.com/news/tzolis-delighted-with-first-gunners-goal-a1Vqj9P77Vl2",
       "https://www.arsenal.com/news/arteta-reflects-on-proper-clash-v-man-united-ay0sH0m6hJst",
-      "https://www.arsenal.com/news/every-word-from-artetas-post-man-united-press-conference-aS5a63s3qY3H"
+      "https://www.arsenal.com/news/every-word-from-artetas-post-man-united-press-conference-aS5a63s3qY3H",
+      "https://www.arsenal.com/news/highlights-arsenal-3-2-manchester-united-aOX8i5s2lJc7",
+      "https://www.arsenal.com/news/watch-a-full-match-replay-of-our-man-united-encounter-a7fWu9K3Ur07"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1007,6 +1009,26 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-21T00:36:13Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/0064f897fb36903d474049422b6334290fc4ecc8/headline-https-www-arsenal-com-news-highlights-arsenal-3-2-manchester-1797813360.jpg",
+      "key": "https://www.arsenal.com/news/highlights-arsenal-3-2-manchester-united-aOX8i5s2lJc7",
+      "label": "Highlights: Arsenal 3-2 Manchester United",
+      "media_id": "17936696685425493",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-21T00:36:27Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/8c6548c276798e569e65ef8dbf477ff4cdf3076c/headline-https-www-arsenal-com-news-watch-a-full-match-replay-of-our--1797813374.jpg",
+      "key": "https://www.arsenal.com/news/watch-a-full-match-replay-of-our-man-united-encounter-a7fWu9K3Ur07",
+      "label": "Watch a full match replay of our Man United encounter",
+      "media_id": "18456395956135143",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -1026,7 +1048,7 @@
       "B": 0
     },
     "headline": {
-      "A": 27,
+      "A": 29,
       "B": 0
     },
     "preview": {

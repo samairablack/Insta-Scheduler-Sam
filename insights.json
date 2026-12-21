@@ -50,8 +50,21 @@
     "1h": {
      "at": "2026-12-20T19:05:55Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
+    "6h": {
+     "at": "2026-12-21T00:36:28Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
+  "17936696685425493": {
+   "label": "Highlights: Arsenal 3-2 Manchester United",
+   "posted_at": "2026-12-21T00:36:13Z",
+   "snapshots": {},
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -223,6 +236,10 @@
     "1h": {
      "at": "2026-12-20T17:52:21Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
+    "6h": {
+     "at": "2026-12-21T00:36:28Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },
    "source": "auto",
@@ -231,9 +248,33 @@
    "variant": "A"
   },
   "18001282043860766": {
+   "final": {
+    "navigation": 27,
+    "reach": 25,
+    "replies": 0,
+    "shares": 0,
+    "tap_back": 1,
+    "tap_exit": 4,
+    "tap_forward": 22,
+    "total_interactions": 0,
+    "views": 32
+   },
    "label": "Every word from Arteta's post-Man United press conference",
    "posted_at": "2026-12-20T21:24:45Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-21T00:36:28Z",
+     "navigation": 27,
+     "reach": 25,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 1,
+     "tap_exit": 4,
+     "tap_forward": 22,
+     "total_interactions": 0,
+     "views": 32
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -305,6 +346,10 @@
    "snapshots": {
     "1h": {
      "at": "2026-12-20T17:57:34Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
+    "6h": {
+     "at": "2026-12-21T00:36:28Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },
@@ -520,9 +565,35 @@
    "variant": "A"
   },
   "18106219034411618": {
+   "final": {
+    "navigation": 29,
+    "reach": 27,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 1,
+    "tap_back": 1,
+    "tap_exit": 1,
+    "tap_forward": 26,
+    "total_interactions": 0,
+    "views": 35
+   },
    "label": "Tzolis delighted with first Gunners goal",
    "posted_at": "2026-12-20T21:24:21Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-21T00:36:28Z",
+     "navigation": 29,
+     "reach": 27,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 1,
+     "tap_exit": 1,
+     "tap_forward": 26,
+     "total_interactions": 0,
+     "views": 35
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -622,9 +693,33 @@
    "variant": "A"
   },
   "18115767335181199": {
+   "final": {
+    "navigation": 29,
+    "reach": 26,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 1,
+    "tap_back": 1,
+    "tap_forward": 27,
+    "total_interactions": 0,
+    "views": 34
+   },
    "label": "Arteta reflects on ‘proper clash’ v Man United",
    "posted_at": "2026-12-20T21:24:33Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-21T00:36:28Z",
+     "navigation": 29,
+     "reach": 26,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 1,
+     "tap_forward": 27,
+     "total_interactions": 0,
+     "views": 34
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -684,6 +779,10 @@
    "snapshots": {
     "1h": {
      "at": "2026-12-20T17:57:34Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
+    "6h": {
+     "at": "2026-12-21T00:36:28Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },
@@ -753,6 +852,10 @@
     "1h": {
      "at": "2026-12-20T17:52:21Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
+    "6h": {
+     "at": "2026-12-21T00:36:28Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },
    "source": "auto",
@@ -762,15 +865,15 @@
   },
   "18124704649978467": {
    "final": {
-    "navigation": 35,
-    "reach": 29,
+    "navigation": 50,
+    "reach": 42,
     "replies": 0,
     "shares": 0,
     "tap_back": 3,
     "tap_exit": 1,
-    "tap_forward": 31,
+    "tap_forward": 46,
     "total_interactions": 0,
-    "views": 38
+    "views": 54
    },
    "label": "Report: Arsenal 3-2 Manchester United",
    "posted_at": "2026-12-20T18:34:17Z",
@@ -786,6 +889,18 @@
      "tap_forward": 31,
      "total_interactions": 0,
      "views": 38
+    },
+    "6h": {
+     "at": "2026-12-21T00:36:28Z",
+     "navigation": 50,
+     "reach": 42,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 3,
+     "tap_exit": 1,
+     "tap_forward": 46,
+     "total_interactions": 0,
+     "views": 54
     }
    },
    "source": "auto",
@@ -1056,6 +1171,10 @@
     "1h": {
      "at": "2026-12-20T18:44:42Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
+    "6h": {
+     "at": "2026-12-21T00:36:28Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },
    "source": "instagram",
@@ -1110,6 +1229,15 @@
    "status": "collecting",
    "team": "men",
    "type": "preview",
+   "variant": "A"
+  },
+  "18456395956135143": {
+   "label": "Watch a full match replay of our Man United encounter",
+   "posted_at": "2026-12-21T00:36:27Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
    "variant": "A"
   },
   "18461832664130186": {
