@@ -653,7 +653,12 @@
       "https://www.arsenal.com/news/every-word-from-artetas-post-man-united-press-conference-aS5a63s3qY3H",
       "https://www.arsenal.com/news/highlights-arsenal-3-2-manchester-united-aOX8i5s2lJc7",
       "https://www.arsenal.com/news/watch-a-full-match-replay-of-our-man-united-encounter-a7fWu9K3Ur07",
-      "https://www.arsenal.com/news/georgia-stanway-joins-the-official-arsenal-podcast-ad1Bk8a8QMqQ"
+      "https://www.arsenal.com/news/georgia-stanway-joins-the-official-arsenal-podcast-ad1Bk8a8QMqQ",
+      "https://www.arsenal.com/news/mens-players-head-to-the-hub-for-festive-surprise-arGdn9Z0PjEh",
+      "https://www.arsenal.com/news/the-best-moments-from-artetas-first-seven-years-aYzvt3r4JP3B",
+      "https://www.arsenal.com/news/stanway-and-williamson-play-guess-the-gooner-aik2H5x2n8DF",
+      "https://www.arsenal.com/feature/arsenal-analysed-how-we-managed-to-beat-man-utd-aIqmF4O2PT3z",
+      "https://www.arsenal.com/news/venues-confirmed-for-uwcl-play-off-against-psg-a8fNd9Q1HlXB"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1040,6 +1045,36 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-21T22:48:12Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/e2d3d8240e8b0a3c608f550914667276c2a3c11f/headline-https-www-arsenal-com-news-stanway-and-williamson-play-guess-1797893264.jpg",
+      "key": "https://www.arsenal.com/news/stanway-and-williamson-play-guess-the-gooner-aik2H5x2n8DF",
+      "label": "Stanway and Williamson play Guess the Gooner!",
+      "media_id": "18082384334444426",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-21T22:48:43Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/b12584a8e641d194678dec0a26bb9cdd40f46c4b/headline-https-www-arsenal-com-feature-arsenal-analysed-how-we-manage-1797893292.jpg",
+      "key": "https://www.arsenal.com/feature/arsenal-analysed-how-we-managed-to-beat-man-utd-aIqmF4O2PT3z",
+      "label": "Arsenal Analysed: How we managed to beat Man Utd",
+      "media_id": "18082972415434457",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-21T22:49:09Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/8c29d1b57aa6b9282ea7968240804d5023bd8cb5/headline-https-www-arsenal-com-news-venues-confirmed-for-uwcl-play-of-1797893323.jpg",
+      "key": "https://www.arsenal.com/news/venues-confirmed-for-uwcl-play-off-against-psg-a8fNd9Q1HlXB",
+      "label": "Venues confirmed for UWCL play-off against PSG",
+      "media_id": "18069369872669946",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -1059,7 +1094,7 @@
       "B": 0
     },
     "headline": {
-      "A": 30,
+      "A": 33,
       "B": 0
     },
     "preview": {

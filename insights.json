@@ -149,7 +149,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "missed",
    "type": "headline",
    "variant": "A"
   },
@@ -202,9 +202,35 @@
    "variant": "A"
   },
   "17950117029361318": {
+   "final": {
+    "navigation": 62,
+    "reach": 59,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 2,
+    "tap_back": 3,
+    "tap_exit": 2,
+    "tap_forward": 55,
+    "total_interactions": 0,
+    "views": 66
+   },
    "label": "Georgia Stanway joins The Official Arsenal Podcast!",
    "posted_at": "2026-12-21T15:51:26Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-21T22:49:10Z",
+     "navigation": 62,
+     "reach": 59,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 3,
+     "tap_exit": 2,
+     "tap_forward": 55,
+     "total_interactions": 0,
+     "views": 66
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -377,7 +403,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "team": "men",
    "type": "table",
    "variant": "A"
@@ -447,7 +473,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -641,6 +667,15 @@
    "type": "headline",
    "variant": "A"
   },
+  "18069369872669946": {
+   "label": "Venues confirmed for UWCL play-off against PSG",
+   "posted_at": "2026-12-21T22:49:09Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
   "18071631557512619": {
    "competition": "Women's Super League",
    "final": {
@@ -690,6 +725,24 @@
    "status": "done",
    "team": "women",
    "type": "table-women",
+   "variant": "A"
+  },
+  "18082384334444426": {
+   "label": "Stanway and Williamson play Guess the Gooner!",
+   "posted_at": "2026-12-21T22:48:12Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
+  "18082972415434457": {
+   "label": "Arsenal Analysed: How we managed to beat Man Utd",
+   "posted_at": "2026-12-21T22:48:43Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
    "variant": "A"
   },
   "18099907445171120": {
@@ -783,7 +836,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -921,7 +974,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -1056,7 +1109,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "team": "men",
    "type": "fulltime",
    "variant": "A"
@@ -1124,7 +1177,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -1398,7 +1451,7 @@
     }
    },
    "source": "instagram",
-   "status": "collecting",
+   "status": "missed",
    "team": "men",
    "type": "goal",
    "variant": "A"
