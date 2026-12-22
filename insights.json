@@ -154,9 +154,35 @@
    "variant": "A"
   },
   "17897380293653463": {
+   "final": {
+    "navigation": 55,
+    "reach": 54,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 3,
+    "tap_back": 1,
+    "tap_exit": 1,
+    "tap_forward": 50,
+    "total_interactions": 0,
+    "views": 61
+   },
    "label": "Saka and Lewis-Skelly surprise lifelong Gunner",
    "posted_at": "2026-12-22T17:45:05Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-22T22:32:41Z",
+     "navigation": 55,
+     "reach": 54,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 3,
+     "tap_back": 1,
+     "tap_exit": 1,
+     "tap_forward": 50,
+     "total_interactions": 0,
+     "views": 61
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -380,6 +406,15 @@
    },
    "source": "auto",
    "status": "missed",
+   "type": "headline",
+   "variant": "A"
+  },
+  "17986254147163833": {
+   "label": "Arsenal and Palace last U21 sides to exit EFL Trophy",
+   "posted_at": "2026-12-22T22:32:15Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
    "type": "headline",
    "variant": "A"
   },
@@ -691,16 +726,16 @@
   },
   "18069369872669946": {
    "final": {
-    "navigation": 67,
-    "reach": 64,
+    "navigation": 118,
+    "reach": 110,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 3,
-    "tap_back": 2,
-    "tap_exit": 5,
-    "tap_forward": 57,
+    "swipe_forward": 5,
+    "tap_back": 4,
+    "tap_exit": 8,
+    "tap_forward": 101,
     "total_interactions": 0,
-    "views": 73
+    "views": 127
    },
    "label": "Venues confirmed for UWCL play-off against PSG",
    "posted_at": "2026-12-21T22:49:09Z",
@@ -718,6 +753,19 @@
      "total_interactions": 0,
      "views": 53
     },
+    "23h": {
+     "at": "2026-12-22T22:32:41Z",
+     "navigation": 118,
+     "reach": 110,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 5,
+     "tap_back": 4,
+     "tap_exit": 8,
+     "tap_forward": 101,
+     "total_interactions": 0,
+     "views": 127
+    },
     "6h": {
      "at": "2026-12-22T10:45:38Z",
      "navigation": 67,
@@ -733,7 +781,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -790,16 +838,16 @@
   },
   "18082384334444426": {
    "final": {
-    "navigation": 75,
-    "reach": 71,
+    "navigation": 130,
+    "reach": 121,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 2,
-    "tap_back": 3,
-    "tap_exit": 3,
-    "tap_forward": 67,
+    "swipe_forward": 6,
+    "tap_back": 6,
+    "tap_exit": 9,
+    "tap_forward": 109,
     "total_interactions": 0,
-    "views": 80
+    "views": 137
    },
    "label": "Stanway and Williamson play Guess the Gooner!",
    "posted_at": "2026-12-21T22:48:12Z",
@@ -817,6 +865,19 @@
      "total_interactions": 0,
      "views": 56
     },
+    "23h": {
+     "at": "2026-12-22T22:32:41Z",
+     "navigation": 130,
+     "reach": 121,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 6,
+     "tap_back": 6,
+     "tap_exit": 9,
+     "tap_forward": 109,
+     "total_interactions": 0,
+     "views": 137
+    },
     "6h": {
      "at": "2026-12-22T10:45:38Z",
      "navigation": 75,
@@ -832,22 +893,22 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
   "18082972415434457": {
    "final": {
-    "navigation": 73,
-    "reach": 68,
+    "navigation": 122,
+    "reach": 113,
     "replies": 0,
     "shares": 0,
     "swipe_forward": 3,
-    "tap_back": 2,
-    "tap_exit": 3,
-    "tap_forward": 65,
+    "tap_back": 4,
+    "tap_exit": 6,
+    "tap_forward": 109,
     "total_interactions": 0,
-    "views": 77
+    "views": 130
    },
    "label": "Arsenal Analysed: How we managed to beat Man Utd",
    "posted_at": "2026-12-21T22:48:43Z",
@@ -864,6 +925,19 @@
      "total_interactions": 0,
      "views": 54
     },
+    "23h": {
+     "at": "2026-12-22T22:32:41Z",
+     "navigation": 122,
+     "reach": 113,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 3,
+     "tap_back": 4,
+     "tap_exit": 6,
+     "tap_forward": 109,
+     "total_interactions": 0,
+     "views": 130
+    },
     "6h": {
      "at": "2026-12-22T10:45:38Z",
      "navigation": 73,
@@ -879,7 +953,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -928,6 +1002,15 @@
    "status": "done",
    "team": "women",
    "type": "fulltime-women",
+   "variant": "A"
+  },
+  "18103714907660422": {
+   "label": "Access All Areas from big win at Charlton",
+   "posted_at": "2026-12-22T22:32:30Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
    "variant": "A"
   },
   "18106219034411618": {
@@ -1320,9 +1403,35 @@
    "variant": "A"
   },
   "18126031333822528": {
+   "final": {
+    "navigation": 57,
+    "reach": 54,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 3,
+    "tap_back": 2,
+    "tap_exit": 2,
+    "tap_forward": 50,
+    "total_interactions": 0,
+    "views": 63
+   },
    "label": "Date confirmed for Women's FA Cup trip to Southampton",
    "posted_at": "2026-12-22T17:44:37Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-22T22:32:41Z",
+     "navigation": 57,
+     "reach": 54,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 3,
+     "tap_back": 2,
+     "tap_exit": 2,
+     "tap_forward": 50,
+     "total_interactions": 0,
+     "views": 63
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -1467,6 +1576,15 @@
    "type": "headline",
    "variant": "A"
   },
+  "18140415391663540": {
+   "label": "Bench Cam: Mikel celebrates milestone with win over United",
+   "posted_at": "2026-12-22T22:32:40Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
   "18141617413636877": {
    "final": {
     "navigation": 72,
@@ -1561,9 +1679,35 @@
    "variant": "A"
   },
   "18151996381594909": {
+   "final": {
+    "navigation": 53,
+    "reach": 52,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 1,
+    "tap_back": 1,
+    "tap_exit": 5,
+    "tap_forward": 46,
+    "total_interactions": 0,
+    "views": 58
+   },
    "label": "AWFC's international Christmas traditions!",
    "posted_at": "2026-12-22T17:45:19Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-22T22:32:41Z",
+     "navigation": 53,
+     "reach": 52,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 1,
+     "tap_exit": 5,
+     "tap_forward": 46,
+     "total_interactions": 0,
+     "views": 58
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",

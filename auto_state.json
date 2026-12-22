@@ -379,7 +379,7 @@
     "day": "2026-12-22",
     "initialized": true,
     "pending": {},
-    "posted_today": 3,
+    "posted_today": 6,
     "recent": [
       {
         "at": "2026-12-22T17:44:05.185327+00:00",
@@ -400,6 +400,35 @@
         "people": [],
         "source": "Arsenal FC",
         "title": "AWFC's international Christmas traditions!",
+        "topics": []
+      },
+      {
+        "at": "2026-12-22T22:31:42.488284+00:00",
+        "people": [
+          "efl trophy",
+          "trophy"
+        ],
+        "source": "BBC Sport",
+        "title": "Arsenal and Palace last U21 sides to exit EFL Trophy",
+        "topics": [
+          "departure"
+        ]
+      },
+      {
+        "at": "2026-12-22T22:31:42.488284+00:00",
+        "people": [
+          "access all areas",
+          "areas"
+        ],
+        "source": "Arsenal FC",
+        "title": "Access All Areas from big win at Charlton",
+        "topics": []
+      },
+      {
+        "at": "2026-12-22T22:31:42.488284+00:00",
+        "people": [],
+        "source": "Arsenal FC",
+        "title": "Bench Cam: Mikel celebrates milestone with win over United",
         "topics": []
       }
     ],
@@ -931,7 +960,14 @@
       "https://www.nytimes.com/athletic/7883020/2026/12/22/gabriel-maguire-penalty-barcola-udogie/",
       "https://www.arsenal.com/news/date-confirmed-for-womens-fa-cup-trip-to-southampton-ae1jo8J8I5fu",
       "https://www.arsenal.com/news/saka-and-lewis-skelly-surprise-lifelong-gunner-azdHG2z5FZ5N",
-      "https://www.arsenal.com/news/awfcs-international-christmas-traditions-aRpGf2f45Y2v"
+      "https://www.arsenal.com/news/awfcs-international-christmas-traditions-aRpGf2f45Y2v",
+      "https://www.bbc.co.uk/sport/football/articles/cvgllknrn6ewo#0",
+      "https://www.arsenal.com/news/emirates-emotions-supporters-react-to-win-over-united-aXyAg2G1r1mW",
+      "https://www.arsenal.com/news/february-premier-league-fixtures-confirmed-alevp6m1ypfl",
+      "https://www.arsenal.com/ticket-information/ticket-information-southampton-v-arsenal-women-a2fgD8y385vq",
+      "https://www.arsenal.com/feature/remembering-ian-ure-more-than-a-footballer-aWvhM5i7mV4V",
+      "https://www.arsenal.com/news/access-all-areas-from-big-win-at-charlton-acEmq7A7neLT",
+      "https://www.arsenal.com/news/bench-cam-mikel-celebrates-milestone-with-win-over-united-ad7B47s2gdFg"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1381,6 +1417,36 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-22T22:32:15Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/6a5694c8af027a9a3d83f057eec9c3e11bb4acb3/headline-https-www-bbc-co-uk-sport-football-articles-cvgllknrn6ewo-0-1797978706.jpg",
+      "key": "https://www.bbc.co.uk/sport/football/articles/cvgllknrn6ewo#0",
+      "label": "Arsenal and Palace last U21 sides to exit EFL Trophy",
+      "media_id": "17986254147163833",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-22T22:32:30Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/7b2d0c0c34af869c08cb3b2325a9f1b80fa83682/headline-https-www-arsenal-com-news-access-all-areas-from-big-win-at--1797978737.jpg",
+      "key": "https://www.arsenal.com/news/access-all-areas-from-big-win-at-charlton-acEmq7A7neLT",
+      "label": "Access All Areas from big win at Charlton",
+      "media_id": "18103714907660422",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-22T22:32:40Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/dc9183ea4e2b0cb5654477c49a12ee2b30817fad/headline-https-www-arsenal-com-news-bench-cam-mikel-celebrates-milest-1797978750.jpg",
+      "key": "https://www.arsenal.com/news/bench-cam-mikel-celebrates-milestone-with-win-over-united-ad7B47s2gdFg",
+      "label": "Bench Cam: Mikel celebrates milestone with win over United",
+      "media_id": "18140415391663540",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -1400,7 +1466,7 @@
       "B": 0
     },
     "headline": {
-      "A": 36,
+      "A": 39,
       "B": 0
     },
     "preview": {
