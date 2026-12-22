@@ -197,22 +197,22 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
   "17950117029361318": {
    "final": {
-    "navigation": 62,
-    "reach": 59,
+    "navigation": 93,
+    "reach": 90,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 2,
-    "tap_back": 3,
-    "tap_exit": 2,
-    "tap_forward": 55,
+    "swipe_forward": 5,
+    "tap_back": 4,
+    "tap_exit": 5,
+    "tap_forward": 79,
     "total_interactions": 0,
-    "views": 66
+    "views": 104
    },
    "label": "Georgia Stanway joins The Official Arsenal Podcast!",
    "posted_at": "2026-12-21T15:51:26Z",
@@ -229,6 +229,19 @@
      "tap_forward": 55,
      "total_interactions": 0,
      "views": 66
+    },
+    "6h": {
+     "at": "2026-12-22T03:35:26Z",
+     "navigation": 93,
+     "reach": 90,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 5,
+     "tap_back": 4,
+     "tap_exit": 5,
+     "tap_forward": 79,
+     "total_interactions": 0,
+     "views": 104
     }
    },
    "source": "auto",
@@ -668,9 +681,35 @@
    "variant": "A"
   },
   "18069369872669946": {
+   "final": {
+    "navigation": 45,
+    "reach": 42,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 3,
+    "tap_back": 1,
+    "tap_exit": 4,
+    "tap_forward": 37,
+    "total_interactions": 0,
+    "views": 53
+   },
    "label": "Venues confirmed for UWCL play-off against PSG",
    "posted_at": "2026-12-21T22:49:09Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-22T03:35:26Z",
+     "navigation": 45,
+     "reach": 42,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 3,
+     "tap_back": 1,
+     "tap_exit": 4,
+     "tap_forward": 37,
+     "total_interactions": 0,
+     "views": 53
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -728,18 +767,68 @@
    "variant": "A"
   },
   "18082384334444426": {
+   "final": {
+    "navigation": 50,
+    "reach": 48,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 1,
+    "tap_back": 2,
+    "tap_exit": 3,
+    "tap_forward": 44,
+    "total_interactions": 0,
+    "views": 56
+   },
    "label": "Stanway and Williamson play Guess the Gooner!",
    "posted_at": "2026-12-21T22:48:12Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-22T03:35:26Z",
+     "navigation": 50,
+     "reach": 48,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 2,
+     "tap_exit": 3,
+     "tap_forward": 44,
+     "total_interactions": 0,
+     "views": 56
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
    "variant": "A"
   },
   "18082972415434457": {
+   "final": {
+    "navigation": 48,
+    "reach": 46,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 2,
+    "tap_exit": 3,
+    "tap_forward": 43,
+    "total_interactions": 0,
+    "views": 54
+   },
    "label": "Arsenal Analysed: How we managed to beat Man Utd",
    "posted_at": "2026-12-21T22:48:43Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-22T03:35:26Z",
+     "navigation": 48,
+     "reach": 46,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_exit": 3,
+     "tap_forward": 43,
+     "total_interactions": 0,
+     "views": 54
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -1545,7 +1634,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
