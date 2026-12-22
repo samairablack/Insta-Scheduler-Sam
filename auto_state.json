@@ -379,7 +379,30 @@
     "day": "2026-12-22",
     "initialized": true,
     "pending": {},
-    "posted_today": 0,
+    "posted_today": 3,
+    "recent": [
+      {
+        "at": "2026-12-22T17:44:05.185327+00:00",
+        "people": [],
+        "source": "Arsenal FC",
+        "title": "Date confirmed for Women's FA Cup trip to Southampton",
+        "topics": []
+      },
+      {
+        "at": "2026-12-22T17:44:05.185327+00:00",
+        "people": [],
+        "source": "Arsenal FC",
+        "title": "Saka and Lewis-Skelly surprise lifelong Gunner",
+        "topics": []
+      },
+      {
+        "at": "2026-12-22T17:44:05.185327+00:00",
+        "people": [],
+        "source": "Arsenal FC",
+        "title": "AWFC's international Christmas traditions!",
+        "topics": []
+      }
+    ],
     "seen": [
       "https://www.nytimes.com/athletic/7730454/2026/10/27/arsenal-drone-fleetwood-league-cup-game-stopped/",
       "https://www.nytimes.com/athletic/7730617/2026/10/27/arsenal-shock-defeat-fleetwood-league-cup/",
@@ -904,7 +927,11 @@
       "https://www.arsenal.com/feature/arsenal-analysed-how-we-managed-to-beat-man-utd-aIqmF4O2PT3z",
       "https://www.arsenal.com/news/venues-confirmed-for-uwcl-play-off-against-psg-a8fNd9Q1HlXB",
       "https://www.arsenal.com/news/ian-ure-1939-2026-aKpD59S8pZFZ",
-      "https://www.arsenal.com/feature/top-at-christmas-what-history-says-about-our-title-chances-aY9Yt1r7xuWA"
+      "https://www.arsenal.com/feature/top-at-christmas-what-history-says-about-our-title-chances-aY9Yt1r7xuWA",
+      "https://www.nytimes.com/athletic/7883020/2026/12/22/gabriel-maguire-penalty-barcola-udogie/",
+      "https://www.arsenal.com/news/date-confirmed-for-womens-fa-cup-trip-to-southampton-ae1jo8J8I5fu",
+      "https://www.arsenal.com/news/saka-and-lewis-skelly-surprise-lifelong-gunner-azdHG2z5FZ5N",
+      "https://www.arsenal.com/news/awfcs-international-christmas-traditions-aRpGf2f45Y2v"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1324,6 +1351,36 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-22T17:44:37Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/7e4392ced5e438fb6ae6e180f50461d1ed80e456/headline-https-www-arsenal-com-news-date-confirmed-for-womens-fa-cup--1797961449.jpg",
+      "key": "https://www.arsenal.com/news/date-confirmed-for-womens-fa-cup-trip-to-southampton-ae1jo8J8I5fu",
+      "label": "Date confirmed for Women's FA Cup trip to Southampton",
+      "media_id": "18126031333822528",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-22T17:45:05Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/fc369fed0160047f2a3e5a1d80aa7b9a4140896b/headline-https-www-arsenal-com-news-saka-and-lewis-skelly-surprise-li-1797961477.jpg",
+      "key": "https://www.arsenal.com/news/saka-and-lewis-skelly-surprise-lifelong-gunner-azdHG2z5FZ5N",
+      "label": "Saka and Lewis-Skelly surprise lifelong Gunner",
+      "media_id": "17897380293653463",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-22T17:45:19Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/97edda605a562f152a214cbc8c88a2d1e15fedeb/headline-https-www-arsenal-com-news-awfcs-international-christmas-tra-1797961506.jpg",
+      "key": "https://www.arsenal.com/news/awfcs-international-christmas-traditions-aRpGf2f45Y2v",
+      "label": "AWFC's international Christmas traditions!",
+      "media_id": "18151996381594909",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -1343,7 +1400,7 @@
       "B": 0
     },
     "headline": {
-      "A": 33,
+      "A": 36,
       "B": 0
     },
     "preview": {
