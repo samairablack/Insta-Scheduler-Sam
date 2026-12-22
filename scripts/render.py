@@ -31,6 +31,18 @@ Optional template keys (feed posts):
                      gradient from clear to colour over the bottom part (height = share of the canvas)
   "video": "templates/x.mp4"     animated background (stories only; not with "photo"): the
                      story is made by laying the text over the video (render_video)
+  "motion": {"on": true, "seconds": 8, "zoom": "gentle", "text": true}
+                     photo stories only: post a short video instead of an image. The photo
+                     (or, without one, the background) slowly zooms in and drifts up; the
+                     headline box(es) slide up and fade in at 0.3 s, the other text at 0.8 s.
+                     zoom: "none", "gentle" (10%) or "strong" (20%). text: false keeps it still.
+  "card": {...}      a social-post card (player Instagram posts): profile picture, name, tick,
+                     handle and the post's text, in a rounded box that grows with the text.
+                     Keys: x, w, bottom (where the card's bottom edge sits), pad, radius, fill,
+                     border, border_width, avatar (picture size), name_size, handle_size,
+                     text_size, min_text_size, max_lines, text_color, name_color, handle_color,
+                     link_color (#hashtags and @mentions), tick (true/false), show_handle.
+                     Data: author_name, author_handle, post_text, and _avatar (a picture).
 Optional box keys:
   "kind": "rect"   draw a filled rectangle (uses "color" and "opacity" 0-1) instead of text
   "when": "field"  only draw this box if data[field] is non-empty (e.g. highlight Arsenal's row)
@@ -205,6 +217,220 @@ def draw_box(draw: ImageDraw.ImageDraw, box: dict, data: dict) -> None:
         draw.text((lx, baseline), line, font=font, fill=color, anchor="ls")
 
 
+# --------------------------------------------------------------------------- #
+# Social-post card (player posts): emoji-aware text, round picture, tick
+# --------------------------------------------------------------------------- #
+EMOJI_FONT = FONT_DIR / "NotoColorEmoji.ttf"
+_INVISIBLE = re.compile("[\u2063\u200b\u2060\u00ad]")
+
+
+def _is_emoji_cp(c: str) -> bool:
+    o = ord(c)
+    return (0x1F000 <= o <= 0x1FAFF or 0x2600 <= o <= 0x27BF or 0x2300 <= o <= 0x23FF or 0x2B00 <= o <= 0x2BFF
+            or o in (0x200D, 0xFE0F, 0x20E3, 0x00A9, 0x00AE, 0x203C, 0x2049, 0x2122, 0x2139, 0x3030, 0x303D)
+            or 0xE0020 <= o <= 0xE007F or 0x2190 <= o <= 0x21FF)
+
+
+def text_tokens(text: str) -> list[tuple[str, str]]:
+    """[(kind, text)]: kind is 'word', 'space', 'emoji' or 'newline'. Emoji sequences stay whole."""
+    text = _INVISIBLE.sub("", text or "")
+    out: list[tuple[str, str]] = []
+    i = 0
+    while i < len(text):
+        c = text[i]
+        if c == "\n":
+            out.append(("newline", c)); i += 1
+        elif c.isspace():
+            j = i
+            while j < len(text) and text[j].isspace() and text[j] != "\n":
+                j += 1
+            out.append(("space", " ")); i = j
+        elif _is_emoji_cp(c) and c not in "\u200d\ufe0f":
+            j = i + 1
+            while j < len(text) and (_is_emoji_cp(text[j]) and (text[j] in "\u200d\ufe0f\u20e3" or
+                                     0x1F3FB <= ord(text[j]) <= 0x1F3FF or 0xE0020 <= ord(text[j]) <= 0xE007F
+                                     or text[j - 1] == "\u200d" or (0x1F1E6 <= ord(c) <= 0x1F1FF and j == i + 1
+                                                                    and 0x1F1E6 <= ord(text[j]) <= 0x1F1FF))):
+                j += 1
+            out.append(("emoji", text[i:j])); i = j
+        else:
+            j = i
+            while j < len(text) and not text[j].isspace() and not (_is_emoji_cp(text[j]) and text[j] not in "\u200d\ufe0f"):
+                j += 1
+            out.append(("word", text[i:j])); i = j
+    return out
+
+
+@lru_cache(maxsize=512)
+def emoji_image(seq: str, size: int) -> Image.Image | None:
+    """A colour emoji at `size` pixels (None if the emoji font is missing)."""
+    if not EMOJI_FONT.is_file():
+        return None
+    try:
+        font = ImageFont.truetype(str(EMOJI_FONT), 109)  # a bitmap font: only this size exists
+        im = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+        ImageDraw.Draw(im).text((10, 10), seq, font=font, embedded_color=True)
+        box = im.getbbox()
+        if not box:
+            return None
+        im = im.crop(box)
+        scale = size / max(im.width, im.height)
+        return im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale))), Image.LANCZOS)
+    except Exception:  # noqa: BLE001 - an emoji we can't draw is left out
+        return None
+
+
+def rich_lines(text: str, font, size: int, max_w: float) -> list[list[tuple[str, str]]]:
+    """Word-wrap tokens to max_w. Emoji count as one character of width `size`."""
+    space = font.getlength(" ")
+    lines: list[list[tuple[str, str]]] = [[]]
+    width = 0.0
+
+    def tok_w(t):
+        return size * 1.08 if t[0] == "emoji" else (space if t[0] == "space" else font.getlength(t[1]))
+    for t in text_tokens(text):
+        if t[0] == "newline":
+            lines.append([]); width = 0.0; continue
+        w = tok_w(t)
+        if t[0] == "space":
+            if lines[-1]:
+                lines[-1].append(t); width += w
+            continue
+        if width + w > max_w and lines[-1]:
+            while lines[-1] and lines[-1][-1][0] == "space":
+                lines[-1].pop()
+            lines.append([]); width = 0.0
+        lines[-1].append(t); width += w
+    while lines and not lines[-1]:
+        lines.pop()
+    return lines
+
+
+def draw_rich_line(im: Image.Image, x: float, baseline: float, tokens, font, size: int, color, link_color) -> None:
+    draw = ImageDraw.Draw(im)
+    ascent, _ = font.getmetrics()
+    for kind, t in tokens:
+        if kind == "emoji":
+            e = emoji_image(t, round(size * 0.95))
+            if e is not None:
+                im.paste(e, (round(x + size * 0.04), round(baseline - ascent * 0.9)), e)
+            x += size * 1.08
+        elif kind == "space":
+            x += font.getlength(" ")
+        else:
+            c = link_color if link_color and (t.startswith("#") or t.startswith("@")) and len(t) > 1 else color
+            draw.text((x, baseline), t, font=font, fill=c, anchor="ls")
+            x += font.getlength(t)
+
+
+def _smooth_mask(w: int, h: int, draw_fn, scale: int = 4) -> Image.Image:
+    """An anti-aliased mask: drawn 4x larger, then scaled down (small shapes only)."""
+    big = Image.new("L", (w * scale, h * scale), 0)
+    draw_fn(ImageDraw.Draw(big), scale)
+    return big.resize((w, h), Image.LANCZOS)
+
+
+def draw_tick(im: Image.Image, x: float, y: float, d: int, color="#1D9BF0") -> None:
+    """A round blue tick, d pixels across, top-left at (x, y)."""
+    def shape(dr, s):
+        dr.ellipse((0, 0, d * s - 1, d * s - 1), fill=255)
+    mask = _smooth_mask(d, d, shape)
+    im.paste(Image.new("RGB", (d, d), ImageColor.getrgb(color)), (round(x), round(y)), mask)
+    def check(dr, s):
+        pts = [(0.28 * d * s, 0.52 * d * s), (0.44 * d * s, 0.68 * d * s), (0.73 * d * s, 0.34 * d * s)]
+        dr.line(pts, fill=255, width=max(2, round(0.11 * d * s)), joint="curve")
+    m2 = _smooth_mask(d, d, check)
+    im.paste(Image.new("RGB", (d, d), (255, 255, 255)), (round(x), round(y)), m2)
+
+
+def round_picture(pic: Image.Image | None, d: int, fallback_text: str = "") -> tuple[Image.Image, Image.Image]:
+    """(picture, round mask) d pixels across; initials on grey if there's no picture."""
+    if pic is not None:
+        img = cover(pic.convert("RGB"), d, d)
+    else:
+        img = Image.new("RGB", (d, d), (200, 200, 205))
+        initials = "".join(w[0] for w in fallback_text.split()[:2]).upper()
+        if initials:
+            f = get_font("Inter", 700, round(d * 0.4))
+            ImageDraw.Draw(img).text((d / 2, d / 2), initials, font=f, fill=(90, 90, 100), anchor="mm")
+    mask = _smooth_mask(d, d, lambda dr, s: dr.ellipse((0, 0, d * s - 1, d * s - 1), fill=255))
+    return img, mask
+
+
+def card_layout(card: dict, data: dict) -> dict:
+    """Sizes and positions of the post card for this text (shared with the dashboard preview)."""
+    pad = int(card.get("pad", 36))
+    w = int(card.get("w", 960))
+    av = int(card.get("avatar", 104))
+    text_w = w - 2 * pad
+    size = int(card.get("text_size", 46))
+    min_size = int(card.get("min_text_size", 30))
+    max_lines = int(card.get("max_lines", 7))
+    while True:
+        font = get_font(card.get("text_font") or "Inter", int(card.get("text_weight", 400)), size)
+        lines = rich_lines(data.get("post_text", ""), font, size, text_w)
+        if len(lines) <= max_lines or size <= min_size:
+            break
+        size -= 2
+    lh = round(size * 1.28)
+    head = max(av, int(card.get("name_size", 44)) + (int(card.get("handle_size", 34)) + 6
+               if card.get("show_handle", True) and data.get("author_handle") else 0))
+    gap = round(pad * 0.6)
+    h = pad + head + (gap + lh * len(lines) if lines else 0) + pad - round(lh - size) // 2
+    return {"pad": pad, "w": w, "h": h, "av": av, "font": font, "size": size, "lines": lines, "lh": lh,
+            "head": head, "gap": gap}
+
+
+def draw_card(im: Image.Image, card: dict, data: dict) -> None:
+    L = card_layout(card, data)
+    x = int(card.get("x", 60))
+    bottom = int(card.get("bottom", 1560))
+    y = max(40, bottom - L["h"])
+    w, h, pad = L["w"], L["h"], L["pad"]
+    bw = int(card.get("border_width", 10))
+    radius = int(card.get("radius", 14))
+    # box: border colour, then the fill inset by the border width (anti-aliased corners)
+    def outer(dr, s):
+        dr.rounded_rectangle((0, 0, (w + 2 * bw) * s - 1, (h + 2 * bw) * s - 1), radius=(radius + bw) * s, fill=255)
+    def inner(dr, s):
+        dr.rounded_rectangle((bw * s, bw * s, (w + bw) * s - 1, (h + bw) * s - 1), radius=radius * s, fill=255)
+    if bw > 0:
+        im.paste(Image.new("RGB", (w + 2 * bw, h + 2 * bw), ImageColor.getrgb(card.get("border") or "#FFDE59")),
+                 (x - bw, y - bw), _smooth_mask(w + 2 * bw, h + 2 * bw, outer, 2))
+    im.paste(Image.new("RGB", (w + 2 * bw, h + 2 * bw), ImageColor.getrgb(card.get("fill") or "#FFFFFF")),
+             (x - bw, y - bw), _smooth_mask(w + 2 * bw, h + 2 * bw, inner, 2))
+    # picture, name, tick, handle
+    av = L["av"]
+    pic, mask = round_picture(data.get("_avatar"), av, data.get("author_name", ""))
+    im.paste(pic, (x + pad, y + pad), mask)
+    tx = x + pad + av + round(pad * 0.55)
+    name_size, handle_size = int(card.get("name_size", 44)), int(card.get("handle_size", 34))
+    show_handle = card.get("show_handle", True) and data.get("author_handle")
+    nf = get_font(card.get("name_font") or "Inter", 700, name_size)
+    block = name_size + (handle_size + 6 if show_handle else 0)
+    top = y + pad + (L["head"] - block) / 2
+    draw = ImageDraw.Draw(im)
+    name = data.get("author_name", "")
+    draw.text((tx, top + name_size * 0.85), name, font=nf, fill=card.get("name_color") or "#111111", anchor="ls")
+    if card.get("tick", True) and name:
+        d = round(name_size * 0.82)
+        draw_tick(im, tx + nf.getlength(name) + name_size * 0.22, top + name_size * 0.85 - d * 0.92, d,
+                  card.get("tick_color") or "#1D9BF0")
+    if show_handle:
+        hf = get_font(card.get("handle_font") or "Inter", 400, handle_size)
+        draw.text((tx, top + name_size + 6 + handle_size * 0.85), "@" + data["author_handle"].lstrip("@"), font=hf,
+                  fill=card.get("handle_color") or "#6B7280", anchor="ls")
+    # the post's text
+    font, size, lh = L["font"], L["size"], L["lh"]
+    ascent, descent = font.getmetrics()
+    ty = y + pad + L["head"] + L["gap"]
+    color = card.get("text_color") or "#111111"
+    link = card.get("link_color") or "#1D9BF0"
+    for i, line in enumerate(L["lines"]):
+        baseline = ty + i * lh + (lh - (ascent + descent)) / 2 + ascent
+        draw_rich_line(im, x + pad, baseline, line, font, size, color, link)
+
+
 def size_of(template: dict) -> tuple[int, int]:
     return int(template.get("width") or W), int(template.get("height") or H)
 
@@ -276,6 +502,8 @@ def render(template: dict, data: dict, photo: Image.Image | None = None, transpa
         im = load_background(template, photo if template.get("photo") else None)
     draw_fade(im, template)
     draw_overlay(im, template)
+    if template.get("card") and not transparent:
+        draw_card(im, template["card"], data)
     for box in template.get("boxes", []):
         if not visible(box, data):
             continue
@@ -289,6 +517,95 @@ def render(template: dict, data: dict, photo: Image.Image | None = None, transpa
 def has_video(template: dict) -> bool:
     v = template.get("video")
     return bool(v) and not template.get("photo") and (ROOT / v).is_file()
+
+
+MOTION_ZOOM = {"none": 0.0, "gentle": 0.10, "strong": 0.20}
+MOTION_FPS = 30
+
+
+def has_motion(template: dict) -> bool:
+    m = template.get("motion") or {}
+    return bool(m.get("on")) and bool(template.get("photo"))
+
+
+def motion_layers(template: dict, data: dict, photo: Image.Image | None) -> dict:
+    """The pieces of a motion story: background, moving picture (+ where it goes), the still
+    layer on top (wash, fade, frame, bars), and the two text layers that animate in."""
+    w, h = size_of(template)
+    area = photo_area(template)
+    base = load_background(template, None)  # the design without the photo
+    target = area or {"x": 0, "y": 0, "w": w, "h": h}
+    if photo is not None:
+        picture = cover(photo, target["w"], target["h"])
+    else:
+        # no photo: the part of the background in the photo window moves; the rest stays still
+        picture = base.crop((target["x"], target["y"], target["x"] + target["w"], target["y"] + target["h"]))
+    still = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    wash = template.get("wash") or {}
+    if float(wash.get("opacity") or 0) > 0:
+        draw_rect(still, {**target, "color": wash.get("color") or "#FFFFFF", "opacity": wash.get("opacity")})
+    draw_fade(still, template)
+    draw_overlay(still, template)
+    first = Image.new("RGBA", (w, h), (0, 0, 0, 0))   # the headline
+    second = Image.new("RGBA", (w, h), (0, 0, 0, 0))  # everything else that's text
+    animate = (template.get("motion") or {}).get("text", True)
+    for box in template.get("boxes", []):
+        if not visible(box, data):
+            continue
+        if box.get("kind") == "rect":
+            draw_rect(still, box)
+        elif not animate:
+            draw_text(still, box, data)
+        else:
+            draw_text(first if "{headline}" in (box.get("text") or "") else second, box, data)
+    return {"base": base, "picture": picture, "target": target, "still": still, "first": first, "second": second}
+
+
+def render_motion(template: dict, data: dict, photo: Image.Image | None = None) -> bytes:
+    """MP4 story from a photo template (see "motion" above): H.264, 30 fps, silent."""
+    import subprocess
+    import tempfile
+    m = template.get("motion") or {}
+    seconds = max(3.0, min(15.0, float(m.get("seconds") or 8)))
+    zoom = MOTION_ZOOM.get(str(m.get("zoom") or "gentle"), 0.10)
+    frames = round(seconds * MOTION_FPS)
+    L = motion_layers(template, data, photo)
+    t = L["target"]
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        # the moving picture at 3x size, so the slow zoom stays smooth
+        L["picture"].convert("RGB").resize((t["w"] * 3, t["h"] * 3), Image.LANCZOS).save(tmp / "picture.png")
+        L["base"].convert("RGB").save(tmp / "base.png")
+        for k in ("still", "first", "second"):
+            L[k].save(tmp / f"{k}.png")
+        out = tmp / "story.mp4"
+        n = frames - 1
+        z = f"1+{zoom}*on/{n}"
+        # centred, drifting from the middle towards the upper part of the picture (faces)
+        y = f"(ih-ih/zoom)*(0.5-0.2*on/{n})"
+        still_in = ["-loop", "1", "-framerate", str(MOTION_FPS), "-t", f"{seconds}"]
+        cmd = [ffmpeg_exe(), "-y", "-loglevel", "error",
+               *still_in, "-i", str(tmp / "base.png"),
+               "-i", str(tmp / "picture.png"),
+               *still_in, "-i", str(tmp / "still.png"),
+               *still_in, "-i", str(tmp / "first.png"),
+               *still_in, "-i", str(tmp / "second.png"),
+               "-filter_complex",
+               f"[1:v]zoompan=z='{z}':x='(iw-iw/zoom)/2':y='{y}':d={frames}:s={t['w']}x{t['h']}:fps={MOTION_FPS},"
+               f"setsar=1[pic];"
+               f"[0:v][pic]overlay={t['x']}:{t['y']}:shortest=1[a];"
+               f"[a][2:v]overlay=0:0[b];"
+               f"[3:v]format=rgba,fade=t=in:st=0.3:d=0.6:alpha=1[t1];"
+               f"[b][t1]overlay=x=0:y='if(lt(t,0.9),60*(0.9-max(t,0.3))/0.6,0)':eval=frame[c];"
+               f"[4:v]format=rgba,fade=t=in:st=0.8:d=0.6:alpha=1[t2];"
+               f"[c][t2]overlay=0:0,format=yuv420p[v]",
+               "-map", "[v]", "-t", f"{seconds}", "-r", str(MOTION_FPS),
+               "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-profile:v", "high", "-level", "4.1",
+               "-movflags", "+faststart", str(out)]
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        if res.returncode != 0 or not out.is_file():
+            raise RuntimeError(f"Couldn't make the motion story: {(res.stderr or '').strip()[-300:]}")
+        return out.read_bytes()
 
 
 def ffmpeg_exe() -> str:

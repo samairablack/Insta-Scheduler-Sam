@@ -60,6 +60,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arsenal_api  # noqa: E402  (arsenal.com match data: cups and the women's team)
+import news_filter  # noqa: E402  (which news articles become headline stories)
 import insights  # noqa: E402  (learning loop: registers posted stories)
 import post_stories as ig  # noqa: E402  (Instagram API helpers)
 import render  # noqa: E402
@@ -70,7 +71,8 @@ STATE_FILE = ROOT / "auto_state.json"
 MATCH_TYPES = ("preview", "halftime", "fulltime")
 MILESTONES = ("comeback", "streak", "bigwin", "cleansheet")  # priority order: at most one per match
 CLUB_TYPES = ("goal", "lineup")  # made from the club's own Instagram posts (scripts/club_posts.py)
-MEN_TYPES = MATCH_TYPES + ("headline",) + MILESTONES + ("table",) + CLUB_TYPES
+MEN_TYPES = MATCH_TYPES + ("headline", "playerpost") + MILESTONES + ("table",) + CLUB_TYPES
+# playerpost: a player's own Instagram post as a story card (scripts/player_posts.py)
 WOMEN_SUFFIX = "-women"
 WOMEN_TYPES = tuple(k + WOMEN_SUFFIX for k in MATCH_TYPES + MILESTONES + ("table",) + CLUB_TYPES)
 TYPES = MEN_TYPES + WOMEN_TYPES
@@ -83,7 +85,14 @@ TABLE_WINDOW = timedelta(hours=12)        # give up on the table if it isn't upd
 
 FD_TOKEN = (os.environ.get("FOOTBALL_DATA_TOKEN") or "").strip()
 TEAM_ID = int(os.environ.get("TEAM_ID") or 57)
-DEFAULT_FEEDS = "https://www.nytimes.com/athletic/rss/football/arsenal/"
+# arsenal.com first (official), then news sites; the first site to carry a story wins
+DEFAULT_FEEDS = ",".join([
+    "https://www.arsenal.com/news",
+    "https://feeds.bbci.co.uk/sport/football/teams/arsenal/rss.xml",
+    "https://www.skysports.com/arsenal-news",
+    "https://www.theguardian.com/football/arsenal/rss",
+    "https://www.nytimes.com/athletic/rss/football/arsenal/",
+])
 NEWS_FEEDS = [u.strip() for u in (os.environ.get("NEWS_FEEDS") or DEFAULT_FEEDS).split(",") if u.strip()]
 NEWS_KEYWORD = (os.environ.get("NEWS_KEYWORD") or "").strip().lower()
 TZ = ZoneInfo(os.environ.get("TIMEZONE") or "America/Toronto")
@@ -92,6 +101,7 @@ EASTERN = ZoneInfo("America/New_York")
 PREVIEW_HOURS = float(os.environ.get("PREVIEW_HOURS") or 3)
 MAX_NEWS_PER_RUN = int(os.environ.get("MAX_NEWS_PER_RUN") or 3)
 NEWS_MAX_AGE = timedelta(hours=float(os.environ.get("NEWS_MAX_AGE_HOURS") or 6))
+MAX_NEWS_PER_DAY = int(os.environ.get("MAX_NEWS_PER_DAY") or 8)   # with several sites, don't flood stories
 GH_TOKEN = (os.environ.get("GITHUB_TOKEN") or "").strip()
 REPO = os.environ.get("GITHUB_REPOSITORY") or ""
 DRY_RUN = (os.environ.get("DRY_RUN") or "").lower() in ("1", "true", "yes")
@@ -704,11 +714,26 @@ def add_page_details(it: dict) -> None:
     it["detailed"] = True
 
 
+def news_context() -> tuple[list[str], list[dict]]:
+    """(player names, recent arsenal.com articles) for the news filter and club photos."""
+    try:
+        arts = arsenal_api.articles(50)
+    except arsenal_api.ClubError as e:
+        log(f"⚠️  arsenal.com articles (for news filtering): {e}")
+        arts = []
+    try:
+        from club_posts import known_names
+        names = known_names()
+    except Exception:  # noqa: BLE001 - names only sharpen the filter
+        names = []
+    return names, arts
+
+
 def news_data(it: dict) -> dict:
     pub = (it["published"] or now_utc()).astimezone(TZ)
     return {"headline": it["title"], "summary": short_summary(it.get("summary", "")),
             "photo_url": it.get("image") or "", "photo_url_wide": it.get("image_wide") or it.get("image") or "",
-            "source": it["source"],
+            "source": it["source"], "source_credit": f"via {it['source']}" if it.get("source") else "",
             "published": f"{pub.day} {pub.strftime('%b')}, {fmt_time(pub)}",
             "date": fmt_date(pub), "time": fmt_time(pub)}
 
@@ -823,12 +848,21 @@ def make_story(kind: str, data: dict, key: str, rec: dict, post: bool = True) ->
     tpl = (render.load_template(f"{kind}-b") if variant == "B" else None) or render.load_template(kind)
     if tpl is None:
         raise ig.ApiError(f"Template templates/{kind}.json is missing")
-    is_video = render.has_video(tpl)
+    is_motion = render.has_motion(tpl)  # a photo template made into a short video (headline version B)
+    is_video = render.has_video(tpl) or is_motion
     safe = re.sub(r"[^A-Za-z0-9_-]+", "-", key)[:60]
     name = f"{kind}-{safe}-{int(time.time())}.{'mp4' if is_video else 'jpg'}"
     resuming = bool(rec.get("container_id") and rec.get("image_url"))
     if resuming:
         media = b""
+    elif is_motion:
+        area = render.photo_area(tpl)
+        wide = bool(area) and area["w"] >= area["h"]
+        photo = fetch_photo((data.get("photo_url_wide") if wide else None) or data.get("photo_url"))
+        try:
+            media = render.render_motion(tpl, data, photo)
+        except RuntimeError as e:
+            raise ig.ApiError(str(e)) from None
     elif is_video:
         try:
             media = render.render_video(tpl, data)
@@ -836,6 +870,8 @@ def make_story(kind: str, data: dict, key: str, rec: dict, post: bool = True) ->
             raise ig.ApiError(str(e)) from None
     else:
         photo = None
+        if tpl.get("card"):  # social-post card: the author's profile picture (not saved in state)
+            data = {**data, "_avatar": fetch_photo(data.get("avatar_url"))}
         if tpl.get("photo"):
             # a wide photo area (e.g. a window at the top of the design) gets the landscape version
             area = render.photo_area(tpl)
@@ -1051,16 +1087,36 @@ def run() -> int:
         seen = set(news["seen"])
         fresh = [i for i in items if i["id"] not in seen]
         posted_now = 0
+        names, club_arts = news_context() if fresh else ([], [])
+        today = now.astimezone(UK).date().isoformat()
+        if news.get("day") != today:
+            news["day"], news["posted_today"] = today, 0
         for it in fresh:
-            if posted_now >= MAX_NEWS_PER_RUN:
-                break  # the rest wait for the next run
+            if posted_now >= MAX_NEWS_PER_RUN or news["posted_today"] >= MAX_NEWS_PER_DAY:
+                break  # the rest wait for the next run (or tomorrow)
             add_page_details(it)
             too_old = it["published"] and now - it["published"] > NEWS_MAX_AGE
             if too_old or it.get("skip") or not it["title"]:
                 news["seen"].append(it["id"])
                 continue
+            it["_names"] = names
+            keep, why = news_filter.is_club_update(it)
+            dup = news_filter.duplicate_of(it, news.setdefault("recent", []), names, now) if keep else None
+            if not keep or dup:
+                news["seen"].append(it["id"])
+                log(f"News: skipped \"{it['title']}\" ({it['source']}): "
+                    + (why if not keep else f"same story as \"{dup['title']}\" ({dup.get('source', '')})"))
+                continue
+            if not it.get("club"):
+                if news_filter.NEWS_PHOTOS == "club":
+                    it["image"], it["image_wide"] = news_filter.club_photo_for(it, club_arts)
+                elif news_filter.NEWS_PHOTOS == "none":
+                    it["image"] = it["image_wide"] = ""
             rec = news["pending"].setdefault(it["id"], {})
             final = attempt(state, "headline", news_data(it), it["id"], rec, it["title"])
+            if rec.get("state") in ("posted", "dry-run"):
+                news["recent"] = news_filter.remember(news["recent"], it, now)
+                news["posted_today"] += 1
             posted_now += 1
             if rec.get("state") in ("posted", "dry-run") or final:
                 news["seen"].append(it["id"])
@@ -1141,9 +1197,19 @@ def check() -> int:
     if items:
         add_page_details(items[-1])
         log(f"✅ News: {len(items)} article(s). Latest: {items[-1]['title']} ({items[-1]['source']})")
+        names, _ = news_context()
         for src in NEWS_FEEDS:
-            n = sum(1 for i in items if i["feed"] in (src, src + CLUB_FEED_SUFFIX))
-            log(f"   {src}: {n} article(s)" + ("  ⚠️ nothing found" if not n else ""))
+            got = [i for i in items if i["feed"] in (src, src + CLUB_FEED_SUFFIX)]
+            kept, dropped = [], []
+            for i in got:
+                ok, why = news_filter.is_club_update({**i, "_names": names})
+                (kept if ok else dropped).append((i["title"], why))
+            log(f"   {src}: {len(got)} article(s), {len(kept)} club update(s)" + ("  ⚠️ nothing found" if not got else ""))
+            for t, _ in kept[-3:]:
+                log(f"      ✓ {t}")
+            for t, why in dropped[-3:]:
+                log(f"      ✗ {t}  ({why})")
+        log(f"   Photos for news sites' stories: {news_filter.NEWS_PHOTOS} (NEWS_PHOTOS)")
     else:
         log("⚠️  No news articles found. Check the NEWS_FEEDS variable.")
         ok = False
@@ -1155,13 +1221,44 @@ def test(kind: str, post: bool) -> int:
         log(f"Unknown type {kind}; use one of {', '.join(TYPES)}")
         return 2
     base, team = split_kind(kind)
-    if base == "headline":
+    if base == "playerpost":
+        import player_posts
+        if not player_posts.ACCOUNTS:
+            log("Set the PLAYER_ACCOUNTS variable first (Actions → Check player accounts helps pick them).")
+            return 1
+        data = label = None
+        try:
+            arts = arsenal_api.articles(50)
+        except arsenal_api.ClubError:
+            arts = []
+        for u in player_posts.ACCOUNTS:
+            try:
+                acct = player_posts.discover(u)
+            except (ig.ApiError, ig.StillProcessing) as e:
+                log(f"⚠️  @{u}: {e}")
+                continue
+            post = next((m for m in acct["media"] if player_posts.usable(m.get("caption", ""))[0]), None)
+            if post:
+                data = player_posts.story_data(acct, post, arts)
+                label = f"{data['author_name']}: {data['post_text'][:60]}"
+                break
+        if not data:
+            log("None of the PLAYER_ACCOUNTS has a recent post the bot would use.")
+            return 1
+    elif base == "headline":
         items = fetch_news()
         if not items:
             log("No articles found.")
             return 1
-        add_page_details(items[-1])
-        data, label = news_data(items[-1]), items[-1]["title"]
+        names, club_arts = news_context()
+        keep = [i for i in items if news_filter.is_club_update({**i, "_names": names})[0]] or items
+        it = keep[-1]  # the newest club update
+        add_page_details(it)
+        if not it.get("club") and news_filter.NEWS_PHOTOS != "article":
+            it["people"] = sorted(news_filter.people_in(it["title"], names))
+            it["image"], it["image_wide"] = (news_filter.club_photo_for(it, club_arts)
+                                             if news_filter.NEWS_PHOTOS == "club" else ("", ""))
+        data, label = news_data(it), it["title"]
     else:
         if base == "preview":
             ms = [m for m in gather_matches(team, 0, 30) if m.get("status") in ("SCHEDULED", "TIMED")]
@@ -1199,6 +1296,12 @@ def test(kind: str, post: bool) -> int:
             return 1
     log(f"Test {kind}: {label}")
     rec: dict = {}
+    if (os.environ.get("TEST_VERSION") or "A").strip().upper() == "B":
+        if not render.load_template(f"{kind}-b"):
+            log(f"❌ There's no version B of {kind} yet")
+            return 1
+        rec["variant"] = "B"
+        log("(version B)")
     try:
         url = make_story(kind, data, f"test-{kind}", rec, post=post)
     except (ig.ApiError, ig.StillProcessing, DataError) as e:

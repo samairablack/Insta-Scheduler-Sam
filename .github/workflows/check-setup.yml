@@ -30,6 +30,8 @@ jobs:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
           TEAM_ID: ${{ vars.TEAM_ID }}
           NEWS_FEEDS: ${{ vars.NEWS_FEEDS }}
+          NEWS_PHOTOS: ${{ vars.NEWS_PHOTOS }}
+          MAX_NEWS_PER_DAY: ${{ vars.MAX_NEWS_PER_DAY }}
           NEWS_KEYWORD: ${{ vars.NEWS_KEYWORD }}
           TIMEZONE: ${{ vars.TIMEZONE }}
           CLUB_MEN_TEAM_ID: ${{ vars.CLUB_MEN_TEAM_ID }}

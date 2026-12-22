@@ -1,0 +1,33 @@
+name: Check player accounts
+
+# Confirms Instagram usernames for player post stories and ranks them by how often they post.
+# Copy the suggested list into the PLAYER_ACCOUNTS variable (Settings → Secrets and variables → Actions → Variables).
+on:
+  workflow_dispatch:
+    inputs:
+      usernames:
+        description: "Instagram usernames to check, comma-separated"
+        type: string
+        default: "bukayosaka87,odegaard.98,kaihavertz29,gabrielmagalhaes,_gabrielmagalhaes,viktorgyokeres"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # this job never pushes
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Check and rank the accounts
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNT: ${{ vars.IG_ACCOUNT }}
+          USERNAMES: ${{ inputs.usernames }}
+        run: python scripts/player_posts.py --rank "$USERNAMES"

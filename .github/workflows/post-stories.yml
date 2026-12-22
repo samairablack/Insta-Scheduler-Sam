@@ -39,6 +39,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TEAM_ID: ${{ vars.TEAM_ID }}
           NEWS_FEEDS: ${{ vars.NEWS_FEEDS }}
+          NEWS_PHOTOS: ${{ vars.NEWS_PHOTOS }}
+          MAX_NEWS_PER_DAY: ${{ vars.MAX_NEWS_PER_DAY }}
           NEWS_KEYWORD: ${{ vars.NEWS_KEYWORD }}
           TIMEZONE: ${{ vars.TIMEZONE }}
           PREVIEW_HOURS: ${{ vars.PREVIEW_HOURS }}
@@ -48,6 +50,18 @@ jobs:
           CLUB_APP_VERSION: ${{ vars.CLUB_APP_VERSION }}
           CLUB_POSTS: ${{ vars.CLUB_POSTS }}
         run: python scripts/auto_stories.py
+
+      - name: Player post stories (players' own Instagram posts)
+        if: always()
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNT: ${{ vars.IG_ACCOUNT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PLAYER_ACCOUNTS: ${{ vars.PLAYER_ACCOUNTS }}
+          MAX_QUOTES_PER_DAY: ${{ vars.MAX_QUOTES_PER_DAY }}
+          TIMEZONE: ${{ vars.TIMEZONE }}
+          CLUB_APP_VERSION: ${{ vars.CLUB_APP_VERSION }}
+        run: python scripts/player_posts.py
 
       - name: Weekly feed post (Fixtures this week)
         if: always()
@@ -90,6 +104,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TEAM_ID: ${{ vars.TEAM_ID }}
           NEWS_FEEDS: ${{ vars.NEWS_FEEDS }}
+          NEWS_PHOTOS: ${{ vars.NEWS_PHOTOS }}
+          MAX_NEWS_PER_DAY: ${{ vars.MAX_NEWS_PER_DAY }}
           NEWS_KEYWORD: ${{ vars.NEWS_KEYWORD }}
           TIMEZONE: ${{ vars.TIMEZONE }}
           PREVIEW_HOURS: ${{ vars.PREVIEW_HOURS }}
@@ -106,6 +122,10 @@ jobs:
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
           LATE_LIMIT_HOURS: ${{ vars.LATE_LIMIT_HOURS }}
           LIVE_LOOKAHEAD_HOURS: ${{ vars.LIVE_LOOKAHEAD_HOURS }}
+          LIVE_SCORE_GOALS: ${{ vars.LIVE_SCORE_GOALS }}
+          CLUB_GOAL_WAIT_SECONDS: ${{ vars.CLUB_GOAL_WAIT_SECONDS }}
+          PLAYER_ACCOUNTS: ${{ vars.PLAYER_ACCOUNTS }}
+          MAX_QUOTES_PER_DAY: ${{ vars.MAX_QUOTES_PER_DAY }}
         run: python scripts/club_posts.py --live
 
       - name: Save status

@@ -149,6 +149,8 @@
   .ed-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
   #editor.photo .story-only, #editor.feed .story-only, #editor:not(.video) .video-only { display: none; }
   #editor:not(.photo):not(.video) .photo-only { display: none; }
+  #editor.feed .no-feed, #editor:not(.photo) .no-feed { display: none; }
+  #editor:not(.card) .card-only, #editor.card .no-card { display: none; }
   #editor:not(.photo) .photo-area-row { display: none; }
   .edbox { position: absolute; border: 1px dashed rgba(255,255,255,.45); cursor: move; }
   .edbox.sel { border: 2px solid #4dabf7; background: rgba(77,171,247,.08); }
@@ -396,6 +398,27 @@
             </div>
           </div>
         </div>
+        <div class="card-only">
+          <h3>Post card</h3>
+          <p class="hint">The player's picture, name, tick, handle and their caption, exactly as they wrote it. The card grows with the text.</p>
+          <div class="row" style="gap:6px;flex-wrap:wrap">
+            <label class="field" style="width:70px">X<input type="number" id="cX" step="1"></label>
+            <label class="field" style="width:90px">Bottom (Y)<input type="number" id="cBottom" step="1"></label>
+            <label class="field" style="width:80px">Width<input type="number" id="cW" step="1"></label>
+            <label class="field" style="width:90px">Text size<input type="number" id="cText" min="24" max="80" step="1"></label>
+            <label class="field" style="width:90px">Border<input type="number" id="cBorderW" min="0" max="30" step="1"></label>
+          </div>
+          <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">
+            <label class="field" style="width:80px">Card<input type="color" id="cFill"></label>
+            <label class="field" style="width:80px">Border<input type="color" id="cBorder"></label>
+            <label class="field" style="width:80px">Text<input type="color" id="cTextColor"></label>
+            <label class="field" style="width:80px">#tags<input type="color" id="cLink"></label>
+          </div>
+          <div class="row" style="gap:12px;margin-top:6px;font-size:13px">
+            <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="cTick"> Blue tick</label>
+            <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="cHandle"> Show @handle</label>
+          </div>
+        </div>
         <div class="photo-only">
           <h3 id="pTitle">Photo</h3>
           <p class="hint" id="pHint"></p>
@@ -418,6 +441,19 @@
             <label class="field" style="width:90px">Wash colour<input type="color" id="pWashColor"></label>
             <label class="field" style="width:110px">Wash (%)<input type="number" id="pWash" min="0" max="90" step="5"></label>
             <button class="btn small" id="edOverlayClear" style="align-self:flex-end">Remove frame</button>
+          </div>
+          <div class="no-feed" style="margin-top:12px">
+            <label style="display:flex;gap:6px;align-items:center;font-size:13px">
+              <input type="checkbox" id="pMotionOn"> Motion: post as a short video (the photo slowly zooms, the text slides in)</label>
+            <div class="row" style="gap:8px;margin-top:6px" id="pMotionBox">
+              <label class="field" style="width:90px">Seconds<input type="number" id="pMotionSec" min="3" max="15" step="1"></label>
+              <label class="field" style="width:110px">Zoom<select id="pMotionZoom">
+                <option value="none">None</option><option value="gentle">Gentle</option><option value="strong">Strong</option></select></label>
+              <label style="display:flex;gap:6px;align-items:center;font-size:13px;align-self:flex-end;padding-bottom:8px">
+                <input type="checkbox" id="pMotionText"> Animate the text</label>
+            </div>
+            <p class="hint" style="margin-top:4px">The preview here stays still. To see the video, run
+              <b>Actions → Test an auto story</b> with this template (choose version B for a version B template).</p>
           </div>
         </div>
         <div>
@@ -450,8 +486,8 @@
   const MEN_TYPES = ["preview", "lineup", "goal", "halftime", "fulltime", "comeback", "streak", "bigwin", "cleansheet", "table"];
   const WOMEN_TYPES = MEN_TYPES.map(t => `${t}-women`);
   const FEED_TYPES = ["feed-men", "feed-women"];
-  const AUTO_TYPES = [...MEN_TYPES, "headline", ...WOMEN_TYPES, ...FEED_TYPES];
-  const AUTO_TABS = { men: MEN_TYPES, women: WOMEN_TYPES, news: ["headline"], feed: FEED_TYPES };
+  const AUTO_TYPES = [...MEN_TYPES, "headline", "playerpost", ...WOMEN_TYPES, ...FEED_TYPES];
+  const AUTO_TABS = { men: MEN_TYPES, women: WOMEN_TYPES, news: ["headline", "playerpost"], feed: FEED_TYPES };
 
   // ---------------- settings ----------------
   function loadSettings() {
@@ -911,6 +947,7 @@
     halftime: { name: "Half-time score", when: "When @arsenal posts the half-time score" },
     fulltime: { name: "Full-time result", when: "When @arsenal posts full-time (arsenal.com data if not within 30 min)" },
     headline: { name: "News headline", when: "For every new men's or women's article on arsenal.com" },
+    playerpost: { name: "Player post", when: "When a player in PLAYER_ACCOUNTS posts on Instagram (up to 4 quote stories a day)" },
     comeback: { name: "Milestone: comeback", when: "After a win from behind at half-time" },
     streak: { name: "Milestone: run", when: "At 3, 5, 7, 10… wins in a row, or every 5 unbeaten" },
     bigwin: { name: "Milestone: big win", when: "After a win by 3 or more goals" },
@@ -934,9 +971,10 @@
     halftime: { ...MATCH_SAMPLE, home_score: "1", away_score: "0", score: "1–0", arsenal_score: "1", opponent_score: "0" },
     fulltime: { ...MATCH_SAMPLE, home_score: "2", away_score: "1", score: "2–1", arsenal_score: "2", opponent_score: "1",
       result: "WIN", penalties: "", home_scorers: "Saka 23'\nGyökeres 67'", away_scorers: "Palmer 51'" },
+    playerpost: { author_name: "Player Name", author_handle: "playername", post_text: "Great week to go into Christmas 🎄 #Arsenal" },
     headline: { headline: "Arteta confirms Saliba will return for the north London derby after injury scare",
       summary: "The boss gave an update on William's fitness ahead of Sunday's game at the Emirates.", photo_url: "",
-      source: "The Athletic", published: "13 Dec, 3:05 PM", date: "Sat 13 Dec", time: "3:05 PM" },
+      source: "The Athletic", source_credit: "via The Athletic", published: "13 Dec, 3:05 PM", date: "Sat 13 Dec", time: "3:05 PM" },
   };
   SAMPLE.goal = { ...SAMPLE.fulltime, result: "", scorer: "Bukayo Saka", scorer_surname: "Saka", minute: "23'",
     score: "1–0", home_score: "1", away_score: "0", arsenal_score: "1", opponent_score: "0", score_line: "Arsenal 1–0 Chelsea" };
@@ -1065,6 +1103,63 @@
     return [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)); };
   const repoFileUrl = path => path && state.headSha
     ? `https://raw.githubusercontent.com/${enc(state.settings.owner)}/${enc(state.settings.repo)}/${state.headSha}/${encPath(path)}` : null;
+  // Social-post card (player posts): same layout rules as render.py's card_layout/draw_card
+  function drawCard(ctx, c, data) {
+    const pad = c.pad ?? 36, w = c.w ?? 960, av = c.avatar ?? 104, x = c.x ?? 60, bottom = c.bottom ?? 1560;
+    const nameSize = c.name_size ?? 44, handleSize = c.handle_size ?? 34, maxLines = c.max_lines ?? 7;
+    const showHandle = (c.show_handle ?? true) && data.author_handle;
+    const words = String(data.post_text || "").split(/(\s+)/).filter(t => t !== "");
+    let size = c.text_size ?? 46, lines;
+    for (;;) {
+      ctx.font = `400 ${size}px Inter, sans-serif`;
+      lines = [[]]; let width = 0;
+      for (const t of words) {
+        if (/\n/.test(t)) { lines.push([]); width = 0; continue; }
+        if (/^\s+$/.test(t)) { if (lines.at(-1).length) { lines.at(-1).push(" "); width += ctx.measureText(" ").width; } continue; }
+        const tw = ctx.measureText(t).width;
+        if (width + tw > w - 2 * pad && lines.at(-1).length) {
+          while (lines.at(-1).at(-1) === " ") lines.at(-1).pop();
+          lines.push([]); width = 0;
+        }
+        lines.at(-1).push(t); width += tw;
+      }
+      while (lines.length && !lines.at(-1).length) lines.pop();
+      if (lines.length <= maxLines || size <= (c.min_text_size ?? 30)) break;
+      size -= 2;
+    }
+    const lh = Math.round(size * 1.28), head = Math.max(av, nameSize + (showHandle ? handleSize + 6 : 0));
+    const gap = Math.round(pad * 0.6), h = pad + head + (lines.length ? gap + lh * lines.length : 0) + pad - Math.round((lh - size) / 2);
+    const y = Math.max(40, bottom - h), bw = c.border_width ?? 10, r = c.radius ?? 14;
+    if (bw > 0) { ctx.fillStyle = c.border || "#FFDE59"; ctx.beginPath(); ctx.roundRect(x - bw, y - bw, w + 2 * bw, h + 2 * bw, r + bw); ctx.fill(); }
+    ctx.fillStyle = c.fill || "#FFFFFF"; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill();
+    ctx.fillStyle = "#C8C8CD"; ctx.beginPath(); ctx.arc(x + pad + av / 2, y + pad + av / 2, av / 2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#5A5A64"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = `700 ${Math.round(av * 0.4)}px Inter, sans-serif`;
+    ctx.fillText(String(data.author_name || "").split(/\s+/).slice(0, 2).map(s => s[0] || "").join("").toUpperCase(), x + pad + av / 2, y + pad + av / 2);
+    const tx = x + pad + av + Math.round(pad * 0.55), top = y + pad + (head - (nameSize + (showHandle ? handleSize + 6 : 0))) / 2;
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.font = `700 ${nameSize}px Inter, sans-serif`; ctx.fillStyle = c.name_color || "#111111";
+    const name = String(data.author_name || ""); ctx.fillText(name, tx, top + nameSize * 0.85);
+    if ((c.tick ?? true) && name) {
+      const d = Math.round(nameSize * 0.82), cx = tx + ctx.measureText(name).width + nameSize * 0.22 + d / 2, cy = top + nameSize * 0.85 - d * 0.92 + d / 2;
+      ctx.fillStyle = c.tick_color || "#1D9BF0"; ctx.beginPath(); ctx.arc(cx, cy, d / 2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = Math.max(2, d * 0.11); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath(); ctx.moveTo(cx - d * 0.22, cy + d * 0.02); ctx.lineTo(cx - d * 0.06, cy + d * 0.18); ctx.lineTo(cx + d * 0.23, cy - d * 0.16); ctx.stroke();
+    }
+    if (showHandle) {
+      ctx.font = `400 ${handleSize}px Inter, sans-serif`; ctx.fillStyle = c.handle_color || "#6B7280";
+      ctx.fillText("@" + String(data.author_handle).replace(/^@/, ""), tx, top + nameSize + 6 + handleSize * 0.85);
+    }
+    ctx.font = `400 ${size}px Inter, sans-serif`;
+    const ty = y + pad + head + gap;
+    lines.forEach((line, i) => {
+      let lx = x + pad; const base = ty + i * lh + lh / 2 + size * 0.36;
+      for (const t of line) {
+        ctx.fillStyle = /^[#@]\S/.test(t) ? (c.link_color || "#1D9BF0") : (c.text_color || "#111111");
+        ctx.fillText(t, lx, base); lx += ctx.measureText(t).width;
+      }
+    });
+  }
+
   async function drawTemplate(canvas, tpl, data, opts = {}) {
     await loadFonts();
     const W = tplW(tpl), H = tplH(tpl);
@@ -1100,6 +1195,7 @@
       ctx.fillStyle = grad; ctx.fillRect(0, H - fh, W, fh);
     }
     if (ov) ctx.drawImage(ov, 0, 0, W, H);
+    if (tpl.card) drawCard(ctx, tpl.card, data);
     for (const box of tpl.boxes || []) {
       const cond = (box.when || "").replace(/[{}]/g, "").trim();
       if (cond && !String(data[cond] ?? "").trim()) continue;
@@ -1195,6 +1291,7 @@
         const on = !!tpl.enabled;
         const frame = h("div", { class: "frame", style: `aspect-ratio:${tplW(tpl)} / ${tplH(tpl)}` }, canvas);
         if (tpl.video && !tpl.photo) frame.append(h("span", { class: "badge", style: "left:auto;right:8px" }, "▶ Video"));
+        if (tpl.photo && tpl.motion && tpl.motion.on) frame.append(h("span", { class: "badge", style: "left:auto;right:8px" }, "▶ Motion"));
         const isFeed = FEED_TYPES.includes(type);
         if (b) {
           const cb = h("canvas", { class: "tpl", width: 360, height: 640 });
@@ -1202,6 +1299,7 @@
           const bFrame = h("div", { class: "frame hidden" }, cb);
           frame.append(h("span", { class: "badge" }, "A"));
           bFrame.append(h("span", { class: "badge" }, "B"));
+          if (b.photo && b.motion && b.motion.on) bFrame.append(h("span", { class: "badge", style: "left:auto;right:8px" }, "▶ Motion"));
           const flip = h("button", { class: "btn small", title: "Show the other version",
             onclick: () => { frame.classList.toggle("hidden"); bFrame.classList.toggle("hidden");
               flip.textContent = frame.classList.contains("hidden") ? "Show A" : "Show B"; } }, "Show B");
@@ -1335,6 +1433,8 @@
     const photo = !!ed.tpl.photo, feed = FEED_TYPES.includes(type);
     $("#editor").classList.toggle("photo", photo);
     $("#editor").classList.toggle("feed", feed);
+    $("#editor").classList.toggle("card", !!ed.tpl.card);
+    if (ed.tpl.card) syncCard();
     $("#edBgLabel").textContent = photo ? "Change back-up photo" : "Change background";
     ed.tpl.wash = { color: "#FFFFFF", opacity: 0, ...(ed.tpl.wash || {}) };
     ed.tpl.fade = { color: "#000000", opacity: 0, height: 0.5, ...(ed.tpl.fade || {}) };
@@ -1342,9 +1442,11 @@
     $("#pFadeColor").value = ed.tpl.fade.color; $("#pFade").value = Math.round(ed.tpl.fade.opacity * 100);
     $("#pFadeH").value = Math.round(ed.tpl.fade.height * 100);
     $("#pTitle").textContent = photo ? "Photo" : "Video background";
-    syncArea();
+    syncArea(); syncMotion();
     $("#pHint").textContent = feed ? "The post uses the newest arsenal.com photo for this team; the back-up photo is used if none suits. "
       + "A light wash keeps your text readable; your frame (a transparent PNG, 1080 × 1350) goes on top."
+      : ed.tpl.card ? "The story uses a recent arsenal.com photo of the player; the back-up photo is used if there isn't one. "
+      + "A dark fade at the bottom helps the card stand out."
       : photo ? "The story uses the article's own photo; the back-up photo is used if it has none. A dark fade at the bottom "
       + "keeps the headline and summary readable."
       : "Your video plays behind the text. The live text is added on top when the story is made, and the story is "
@@ -1518,6 +1620,35 @@
     if (ed.tpl._ovObjectUrl) URL.revokeObjectURL(ed.tpl._ovObjectUrl);
     delete ed.tpl._ovObjectUrl; ed.ovBlob = null; ed.tpl._ovCleared = true; redraw();
   });
+  const CARD_NUM = [["#cX", "x", 60], ["#cBottom", "bottom", 1560], ["#cW", "w", 960], ["#cText", "text_size", 46], ["#cBorderW", "border_width", 10]];
+  const CARD_COL = [["#cFill", "fill", "#FFFFFF"], ["#cBorder", "border", "#FFDE59"], ["#cTextColor", "text_color", "#111111"], ["#cLink", "link_color", "#1D9BF0"]];
+  function syncCard() {
+    const c = ed.tpl.card;
+    for (const [id, k, d] of [...CARD_NUM, ...CARD_COL]) $(id).value = c[k] ?? d;
+    $("#cTick").checked = c.tick ?? true; $("#cHandle").checked = c.show_handle ?? true;
+  }
+  for (const [id, k] of CARD_NUM) $(id).addEventListener("input", e => {
+    if (!ed.tpl.card) return; ed.tpl.card[k] = Math.round(parseFloat(e.target.value) || 0); redraw(); });
+  for (const [id, k] of CARD_COL) $(id).addEventListener("input", e => {
+    if (!ed.tpl.card) return; ed.tpl.card[k] = e.target.value; redraw(); });
+  $("#cTick").addEventListener("change", e => { if (ed.tpl.card) { ed.tpl.card.tick = e.target.checked; redraw(); } });
+  $("#cHandle").addEventListener("change", e => { if (ed.tpl.card) { ed.tpl.card.show_handle = e.target.checked; redraw(); } });
+  function syncMotion() {
+    const m = ed.tpl.motion || {};
+    $("#pMotionOn").checked = !!m.on;
+    $("#pMotionBox").classList.toggle("hidden", !m.on);
+    $("#pMotionSec").value = m.seconds || 8;
+    $("#pMotionZoom").value = m.zoom || "gentle";
+    $("#pMotionText").checked = m.text !== false;
+  }
+  function motionChanged() {
+    ed.tpl.motion = { on: $("#pMotionOn").checked,
+      seconds: Math.max(3, Math.min(15, Math.round(parseFloat($("#pMotionSec").value) || 8))),
+      zoom: $("#pMotionZoom").value || "gentle", text: $("#pMotionText").checked };
+    $("#pMotionBox").classList.toggle("hidden", !ed.tpl.motion.on);
+  }
+  for (const id of ["#pMotionOn", "#pMotionSec", "#pMotionZoom", "#pMotionText"])
+    $(id).addEventListener("change", motionChanged);
   function syncArea() {
     const a = ed.tpl.photo_area;
     $("#pAreaOn").checked = !!a;
@@ -1586,6 +1717,7 @@
       if (tpl._videoCleared) { delete tpl.video; delete tpl._videoCleared; }
       if (!(tpl.wash && tpl.wash.opacity > 0)) delete tpl.wash;
       if (!(tpl.fade && tpl.fade.opacity > 0)) delete tpl.fade;
+      if (!(tpl.photo && tpl.motion && tpl.motion.on)) delete tpl.motion;
       let bgSha = null, ovSha = null, videoSha = null;
       if (ed.videoBlob) {
         toast("Uploading the video…");

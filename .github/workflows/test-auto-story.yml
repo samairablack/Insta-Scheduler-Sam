@@ -6,10 +6,15 @@ on:
       type:
         description: "Which template to test"
         type: choice
-        options: [fulltime, halftime, preview, headline, comeback, streak, bigwin, cleansheet, table,
+        options: [fulltime, halftime, preview, headline, playerpost, comeback, streak, bigwin, cleansheet, table,
                   fulltime-women, halftime-women, preview-women, comeback-women, streak-women,
                   bigwin-women, cleansheet-women, table-women]
         default: fulltime
+      version:
+        description: "Which version of the template (B = the version being tested, e.g. the motion headline)"
+        type: choice
+        options: [A, B]
+        default: A
       post:
         description: "Actually post it to Instagram? (unticked = only make the image and print its link)"
         type: boolean
@@ -41,4 +46,7 @@ jobs:
           CLUB_MEN_TEAM_ID: ${{ vars.CLUB_MEN_TEAM_ID }}
           CLUB_WOMEN_TEAM_ID: ${{ vars.CLUB_WOMEN_TEAM_ID }}
           CLUB_APP_VERSION: ${{ vars.CLUB_APP_VERSION }}
+          NEWS_PHOTOS: ${{ vars.NEWS_PHOTOS }}
+          TEST_VERSION: ${{ inputs.version }}
+          PLAYER_ACCOUNTS: ${{ vars.PLAYER_ACCOUNTS }}
         run: python scripts/auto_stories.py --test "${{ inputs.type }}" ${{ inputs.post && '--post' || '' }}

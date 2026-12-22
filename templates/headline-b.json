@@ -1,0 +1,73 @@
+{
+  "name": "New Arsenal headline (motion)",
+  "enabled": true,
+  "boxes": [
+    {
+      "text": "{headline}",
+      "x": 24,
+      "y": 973,
+      "w": 1014,
+      "h": 144,
+      "font": "Bebas Neue",
+      "weight": 400,
+      "size": 60,
+      "color": "#FFFFFF",
+      "align": "center",
+      "valign": "bottom",
+      "wrap": true,
+      "upper": false
+    },
+    {
+      "font": "Montserrat",
+      "align": "center",
+      "wrap": true,
+      "upper": false,
+      "text": "{summary}",
+      "x": 103,
+      "y": 1195,
+      "w": 900,
+      "h": 230,
+      "weight": 400,
+      "size": 42,
+      "color": "#E6E6E6",
+      "valign": "top"
+    },
+    {
+      "text": "{source_credit}",
+      "x": 103,
+      "y": 1440,
+      "w": 900,
+      "h": 56,
+      "font": "Montserrat",
+      "weight": 600,
+      "size": 34,
+      "color": "#FFDE59",
+      "align": "center",
+      "valign": "top",
+      "wrap": false,
+      "upper": false,
+      "when": "source_credit"
+    }
+  ],
+  "background": "templates/headline-1797421352229.jpg",
+  "photo": "article",
+  "fade": {
+    "color": "#000000",
+    "opacity": 0.85,
+    "height": 0.6
+  },
+  "photo_area": {
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 902
+  },
+  "overlay": "templates/headline-frame-1797507936068.png",
+  "updated": "2026-12-21T11:00:00.000Z",
+  "motion": {
+    "on": true,
+    "seconds": 8,
+    "zoom": "gentle",
+    "text": true
+  }
+}

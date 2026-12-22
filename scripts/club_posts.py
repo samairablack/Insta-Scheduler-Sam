@@ -60,6 +60,11 @@ POST_MIN_AGE = timedelta(minutes=120)                     # ignore posts from be
 # ("THREE POINTS ON THE ROAD 👊"): the full-time story then goes out as soon as arsenal.com
 # has the final score, instead of waiting 30 minutes for a post with the score in it.
 RESULT_POST_AFTER = timedelta(minutes=100)
+# Goals from arsenal.com's live score, checked every minute in live mode: when Arsenal's score
+# goes up, the bot waits this long for the club's own post (it names the scorer and minute),
+# then posts the goal story from the score alone. Set CLUB_GOAL_WAIT_SECONDS=0 for fastest.
+GOAL_WAIT = timedelta(seconds=float(os.environ.get("CLUB_GOAL_WAIT_SECONDS") or 90))
+LIVE_SCORE_ON = (os.environ.get("LIVE_SCORE_GOALS") or "on").strip().lower() not in ("off", "0", "false", "no")
 CHECK_EVERY = 60          # seconds between Instagram checks in live mode
 FULL_PASS_EVERY = 300     # seconds between the bot's normal jobs in live mode
 MAX_LIVE = timedelta(hours=5, minutes=20)                 # stay inside the job's time limit
@@ -98,12 +103,15 @@ def club_media(username: str, limit: int = 10) -> list[dict]:
 # --------------------------------------------------------------------------- #
 RX = {
     "fulltime": re.compile(r"FULL[\s-]?TIME|\bFT\b|FINAL WHISTLE", re.I),
-    "halftime": re.compile(r"HALF[\s-]?TIME|\bHT\b", re.I),
+    "halftime": re.compile(r"HALF[\s-]?TIME|\bHT\b|AT THE BREAK|\bTHE INTERVAL\b|HALF[\s-]?WAY", re.I),
     "lineup": re.compile(r"TEAM NEWS|LINE[\s-]?UPS?\b|STARTING (?:XI|ELEVEN|LINE)|HOW WE LINE UP|\bOUR XI\b", re.I),
     "goal": re.compile(r"\bGO+A+L+S?\b|⚽", re.I),
 }
 SCORE = re.compile(r"(?<![\d+:])(\d{1,2})\s?[-–—]\s?(\d{1,2})(?![\d'’′:-])")
 MINUTE = re.compile(r"(?<![\d-])(\d{1,3})(?:\s?\+\s?(\d{1,2}))?\s?['’′]")
+# The club writes the minute in brackets after the score line: "🔴 2-0 🔵 (32)" or "(90+3)"
+MINUTE_BRACKETS = re.compile(r"\((\d{1,3})(?:\s?\+\s?(\d{1,2}))?\s?['’′]?\)")
+ARSENAL_MARK = "🔴"   # the club puts its red emoji on Arsenal's side of the score
 NAME = re.compile(r"[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ'’.-]+(?:[ -](?:van|de|da|dos|der|den|di|le|la|[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ'’.-]+)){0,3}")
 STOP = {"Goal", "Goals", "Arsenal", "Gunners", "Gooners", "Half", "Time", "Full", "Team", "News", "Here", "What",
         "We", "Our", "The", "It", "Its", "Get", "Come", "On", "Let", "Lets", "Yes", "Wow", "Into", "Over", "Back",
@@ -179,15 +187,23 @@ def classify(caption: str) -> tuple[str | None, dict, str]:
     if not cap:
         return None, {}, "no caption"
     score = SCORE.search(cap)
-    minute = MINUTE.search(cap)
+    minute = MINUTE.search(cap) or MINUTE_BRACKETS.search(cap)
     fields: dict = {}
     if score:
         fields["home_goals"], fields["away_goals"] = int(score.group(1)), int(score.group(2))
+        before, after = cap[max(0, score.start() - 4):score.start()], cap[score.end():score.end() + 4]
+        if ARSENAL_MARK in before and ARSENAL_MARK not in after:
+            fields["arsenal_first"] = True
+        elif ARSENAL_MARK in after and ARSENAL_MARK not in before:
+            fields["arsenal_first"] = False
     if minute:
         fields["minute"] = f"{minute.group(1)}+{minute.group(2)}'" if minute.group(2) else f"{minute.group(1)}'"
     for kind in ("fulltime", "halftime"):
         if RX[kind].search(cap):
             if not score:
+                if kind == "halftime":
+                    fields["needs_score"] = True  # check_club_posts fills in the running score
+                    return kind, fields, ""
                 return None, fields, f"looks like {'full' if kind == 'fulltime' else 'half'}-time, but no score in the caption"
             return kind, fields, ""
     if RX["lineup"].search(cap):
@@ -195,6 +211,11 @@ def classify(caption: str) -> tuple[str | None, dict, str]:
     if RX["goal"].search(cap):
         if "⚽" in cap and not re.search(r"\bGO+A+L", cap, re.I) and not minute:
             return None, fields, "a ⚽ without 'GOAL' or a minute"
+        return "goal", fields, ""
+    if score and minute:
+        # "IT'S TWO! … 🔴 2-0 🔵 (32)": a score line with a minute is how the club posts goals.
+        # check_club_posts only treats it as one if Arsenal's score went up.
+        fields["score_line_goal"] = True
         return "goal", fields, ""
     return None, fields, "not a goal, half-time, full-time or line-up post"
 
@@ -306,6 +327,21 @@ def add_log(state: dict, entry: dict) -> None:
     cp["log"] = cp["log"][-LOG_KEEP:]
 
 
+def ours_theirs(m: dict, fields: dict) -> tuple[int, int] | None:
+    """(Arsenal goals, opponent goals) from a caption's score, or None if it has none.
+    Also rewrites fields' home_goals/away_goals in home-away order, which story_data expects."""
+    if "home_goals" not in fields:
+        return None
+    first, second = fields["home_goals"], fields["away_goals"]
+    arsenal_home = (m.get("homeTeam") or {}).get("id") == auto.TEAM_ID
+    first_is_ours = fields.get("arsenal_first")
+    if first_is_ours is None:
+        first_is_ours = arsenal_home  # no 🔴: assume the usual home-away order
+    ours, theirs = (first, second) if first_is_ours else (second, first)
+    fields["home_goals"], fields["away_goals"] = (ours, theirs) if arsenal_home else (theirs, ours)
+    return ours, theirs
+
+
 def check_club_posts(state: dict, matches: list[dict], names: list[str] | None = None) -> bool:
     """One look at the club accounts for the live matches. Returns True if a final error happened."""
     cp = state.setdefault("club_posts", {})
@@ -361,6 +397,37 @@ def check_club_posts(state: dict, matches: list[dict], names: list[str] | None =
                     continue
                 add_log(state, {**entry, "state": "skipped", "result": f"skipped: {reason}"})
                 continue
+            # Keep a running score from the club's own posts, so replays and "another angle" posts
+            # aren't mistaken for new goals, and a half-time post without a score still gets one.
+            run = ms.setdefault("club_score", {"ours": 0, "theirs": 0})
+            score = ours_theirs(m, fields)
+            if kind == "goal" and fields.get("score_line_goal") and when < ko:
+                add_log(state, {**entry, "state": "skipped", "result": "skipped: a score from before kick-off"})
+                continue
+            if kind == "goal" and score:
+                ours, theirs = score
+                if ours <= run["ours"]:
+                    if theirs > run["theirs"]:
+                        msg = f"skipped: opponent goal ({ours}-{theirs} to us)"
+                        run["theirs"] = theirs
+                    else:
+                        msg = (f"skipped: Arsenal's score is still {run['ours']}, so this looks like a replay "
+                               "of a goal already posted")
+                    add_log(state, {**entry, "state": "skipped", "result": msg})
+                    continue
+                run.update(ours=ours, theirs=max(theirs, run["theirs"]))
+            elif kind == "goal":
+                run["ours"] += 1  # "GOAL! ⚽" without a score: count it, so the live score doesn't post it again
+            elif kind in ("halftime", "fulltime") and score:
+                run.update(ours=score[0], theirs=score[1])
+            if kind == "halftime" and fields.get("needs_score"):
+                if not (ko + timedelta(minutes=40) <= when <= ko + timedelta(minutes=75)):
+                    add_log(state, {**entry, "state": "skipped",
+                                    "result": "skipped: mentions the break, but isn't from half-time"})
+                    continue
+                arsenal_home = (m.get("homeTeam") or {}).get("id") == auto.TEAM_ID
+                fields["home_goals"], fields["away_goals"] = ((run["ours"], run["theirs"]) if arsenal_home
+                                                              else (run["theirs"], run["ours"]))
             story = kinds[kind]
             if story not in on:
                 add_log(state, {**entry, "state": "skipped", "result": f"{kind}: template is off"})
@@ -409,6 +476,110 @@ def check_club_posts(state: dict, matches: list[dict], names: list[str] | None =
 
 
 # --------------------------------------------------------------------------- #
+# Goals from arsenal.com's live score
+# --------------------------------------------------------------------------- #
+_LIVE_CACHE: dict[str, tuple[float, dict | None]] = {}
+
+
+def live_club_match(m: dict) -> dict | None:
+    """The same match as arsenal.com reports it right now (its score is live; football-data.org's
+    free plan is delayed). Cached for 30 seconds: one request a minute per match in live mode."""
+    key = auto.match_key(m)
+    hit = _LIVE_CACHE.get(key)
+    if hit and time.monotonic() - hit[0] < 30:
+        return hit[1]
+    found = _live_club_match(m)
+    _LIVE_CACHE[key] = (time.monotonic(), found)
+    return found
+
+
+def _live_club_match(m: dict) -> dict | None:
+    team = auto.team_of(m)
+    ko = auto.parse_utc(m["utcDate"])
+    try:
+        found = arsenal_api.fetch_fixtures(team, ko.date(), ko.date(), auto.TEAM_ID)
+    except arsenal_api.ClubError as e:
+        log(f"⚠️  arsenal.com live score: {e}")
+        return None
+    for c in found:
+        if abs(auto.parse_utc(c["utcDate"]) - ko) <= timedelta(hours=3):
+            return c
+    return None
+
+
+def check_live_score(state: dict, matches: list[dict], names: list[str] | None = None) -> bool:
+    """Post a goal story when arsenal.com's live score shows Arsenal scoring, unless the club's
+    own post covers it first. Returns True if a final error happened."""
+    had_final_error = False
+    if not LIVE_SCORE_ON:
+        return False
+    on = auto.enabled_types()
+    now = auto.now_utc()
+    for m in matches:
+        team = auto.team_of(m)
+        story = auto.kind_for("goal", team)
+        ko = auto.parse_utc(m["utcDate"])
+        if story not in on or not (ko <= now <= ko + WINDOW[1]):
+            continue
+        live = live_club_match(m)
+        if not live or live.get("status") not in ("IN_PLAY", "PAUSED", "FINISHED"):
+            continue
+        play = (live.get("score") or {}).get("fullTime") or {}
+        if play.get("home") is None or play.get("away") is None:
+            continue
+        arsenal_home = (live.get("homeTeam") or {}).get("id") == auto.TEAM_ID
+        ours, theirs = (play["home"], play["away"]) if arsenal_home else (play["away"], play["home"])
+        mid = auto.match_key(m)
+        ms = state["matches"].setdefault(mid, {})
+        if "club_score" not in ms:
+            ms["club_score"] = {"ours": 0, "theirs": 0}
+            if now > ko + timedelta(minutes=3) and (ours or theirs):
+                # started watching mid-match: don't post goals that happened before
+                ms["club_score"] = {"ours": ours, "theirs": theirs}
+                add_log(state, {"account": "arsenal.com", "state": "info",
+                                "result": f"following arsenal.com's live score from {ours}-{theirs}"})
+                continue
+        run = ms["club_score"]
+        if theirs > run["theirs"]:
+            run["theirs"] = theirs
+        pending = ms.get("live_goal_pending")
+        if pending and run["ours"] >= pending["ours"]:
+            ms.pop("live_goal_pending", None)  # the club's post covered it
+            pending = None
+        if ours > run["ours"] and not pending:
+            pending = ms["live_goal_pending"] = {"ours": ours, "theirs": theirs, "seen_at": ig.iso(now)}
+            if GOAL_WAIT.total_seconds() > 0:
+                add_log(state, {"account": "arsenal.com", "state": "info",
+                                "result": f"Arsenal scored ({ours}-{theirs}): waiting up to "
+                                          f"{int(GOAL_WAIT.total_seconds())}s for the club's post with the scorer"})
+                continue
+        if not pending or now < auto.parse_utc(pending["seen_at"]) + GOAL_WAIT:
+            continue
+        # the club hasn't posted (or the bot can't read it): post from the score alone
+        ours, theirs = max(ours, pending["ours"]), theirs
+        fields = {"home_goals": ours if arsenal_home else theirs, "away_goals": theirs if arsenal_home else ours}
+        if names is None:
+            names = known_names()
+        data = story_data(m, "goal", fields, "", names)
+        # no club post, so no scorer or minute: the template's boxes show "GOAL" and the score instead
+        data["scorer"] = data.get("scorer") or "GOAL"
+        data["minute"] = data.get("minute") or data.get("score", "")
+        rec = ms.setdefault("goals", {}).setdefault(f"live-{ours}-{theirs}", {})
+        rec["source"] = "arsenal.com"
+        label = f"Goal, {auto.match_label(m, data, 'preview')}"
+        meta = {"match_id": mid, "competition": data["competition"], "team": team, "source": "live score"}
+        had_final_error |= auto.attempt(state, story, data, f"{mid}-goal-live-{ours}-{theirs}", rec, label, meta)
+        run["ours"] = ours
+        ms.pop("live_goal_pending", None)
+        add_log(state, {"account": "arsenal.com", "state": rec.get("state", ""), "kind": story,
+                        "result": f"{'posted' if rec.get('state') == 'posted' else rec.get('state', '')} as "
+                                  f"{KIND_NAMES['goal']}{' (women)' if team == 'women' else ''} from the live score "
+                                  f"({ours}-{theirs})" + (f": {rec.get('error')}" if rec.get("error") else "")})
+        auto.save_state(state)
+    return had_final_error
+
+
+# --------------------------------------------------------------------------- #
 # Live mode
 # --------------------------------------------------------------------------- #
 def git(*args: str) -> bool:
@@ -432,8 +603,9 @@ def full_pass() -> None:
     """The bot's normal 5-minute jobs."""
     import feed_posts
     import insights
-    for name, fn in (("auto stories", auto.run), ("feed post", feed_posts.run), ("scheduled stories", ig.run),
-                     ("insights", insights.collect)):
+    import player_posts
+    for name, fn in (("auto stories", auto.run), ("player posts", player_posts.run), ("feed post", feed_posts.run),
+                     ("scheduled stories", ig.run), ("insights", insights.collect)):
         try:
             fn()
         except Exception as e:  # noqa: BLE001 - keep the match loop alive
@@ -472,7 +644,9 @@ def live() -> int:
             if names is None:
                 names = known_names()
             state = auto.load_state()
+            check_live_score(state, watching, names)   # first: sets the starting score if we joined mid-match
             check_club_posts(state, watching, names)
+            check_live_score(state, watching, names)   # again: posts from the score if the club hasn't
             auto.save_state(state)
         if time.monotonic() - last_full >= (CHECK_EVERY if awaiting_result(matches) else FULL_PASS_EVERY):
             save_and_sync()
