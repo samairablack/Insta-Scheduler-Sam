@@ -1,11 +1,11 @@
 {
  "analysis": {
-  "generated_at": "2026-12-21T21:17:26Z",
+  "generated_at": "2026-12-22T12:57:48Z",
   "recommendations": [],
   "source": "statistics",
   "stats": {
-   "avg_exit_rate": 0.0579,
-   "avg_reach": 69.2,
+   "avg_exit_rate": 0.0575,
+   "avg_reach": 69.8,
    "by_type": {
     "fulltime": {
      "avg_exit_rate": 0.0484,
@@ -23,10 +23,10 @@
     },
     "headline": {
      "avg_exit_rate": 0.0549,
-     "avg_reach": 70.9,
+     "avg_reach": 71.3,
      "avg_replies": 0,
      "name": "News headline",
-     "stories": 19
+     "stories": 23
     },
     "preview": {
      "avg_exit_rate": 0.0921,
@@ -51,9 +51,9 @@
     }
    },
    "experiments": [],
-   "generated_at": "2026-12-21T21:17:26Z",
-   "stories_measured": 24,
-   "stories_posted": 38,
+   "generated_at": "2026-12-22T12:57:48Z",
+   "stories_measured": 28,
+   "stories_posted": 41,
    "stories_too_few_viewers": 0,
    "top_stories": [
     {
@@ -81,15 +81,15 @@
      "type": "headline"
     },
     {
-     "label": "Odegaard on patience, calm and 50 goals for Arsenal",
-     "posted_at": "2026-12-20T13:22:38Z",
-     "reach": 80,
+     "label": "Georgia Stanway joins The Official Arsenal Podcast!",
+     "posted_at": "2026-12-21T15:51:26Z",
+     "reach": 90,
      "type": "headline"
     }
    ],
    "window_days": 28
   },
-  "summary": "In the last 28 days, 24 stories were measured with an average reach of 69.2. Matchday preview stories reached the most people on average (76)."
+  "summary": "In the last 28 days, 28 stories were measured with an average reach of 69.8. Matchday preview stories reached the most people on average (76)."
  },
  "stories": {
   "17873659383661718": {
