@@ -182,6 +182,10 @@
      "total_interactions": 0,
      "views": 61
     },
+    "23h": {
+     "at": "2026-12-23T16:53:48Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
     "6h": {
      "at": "2026-12-23T02:52:15Z",
      "navigation": 73,
@@ -197,7 +201,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -515,6 +519,15 @@
    "status": "done",
    "team": "men",
    "type": "table",
+   "variant": "A"
+  },
+  "17998484001062979": {
+   "label": "Little and Russo up for WSL Player of the Month",
+   "posted_at": "2026-12-23T16:52:37Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
    "variant": "A"
   },
   "18000122505060761": {
@@ -1495,16 +1508,16 @@
   },
   "18126031333822528": {
    "final": {
-    "navigation": 74,
-    "reach": 71,
+    "navigation": 165,
+    "reach": 155,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 4,
-    "tap_back": 2,
-    "tap_exit": 3,
-    "tap_forward": 65,
+    "swipe_forward": 18,
+    "tap_back": 4,
+    "tap_exit": 17,
+    "tap_forward": 126,
     "total_interactions": 0,
-    "views": 82
+    "views": 178
    },
    "label": "Date confirmed for Women's FA Cup trip to Southampton",
    "posted_at": "2026-12-22T17:44:37Z",
@@ -1522,6 +1535,19 @@
      "total_interactions": 0,
      "views": 63
     },
+    "23h": {
+     "at": "2026-12-23T16:53:48Z",
+     "navigation": 165,
+     "reach": 155,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 18,
+     "tap_back": 4,
+     "tap_exit": 17,
+     "tap_forward": 126,
+     "total_interactions": 0,
+     "views": 178
+    },
     "6h": {
      "at": "2026-12-23T02:52:15Z",
      "navigation": 74,
@@ -1537,7 +1563,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -1725,6 +1751,15 @@
    "type": "headline",
    "variant": "A"
   },
+  "18141324574737345": {
+   "label": "Bukayo Saka should return to Arsenal training this week 'ahead' of schedule - Mikel Arteta",
+   "posted_at": "2026-12-23T16:50:56Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
   "18141617413636877": {
    "final": {
     "navigation": 72,
@@ -1847,6 +1882,10 @@
      "total_interactions": 0,
      "views": 58
     },
+    "23h": {
+     "at": "2026-12-23T16:53:48Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
     "6h": {
      "at": "2026-12-23T02:52:15Z",
      "navigation": 73,
@@ -1861,6 +1900,15 @@
      "views": 79
     }
    },
+   "source": "auto",
+   "status": "done",
+   "type": "headline",
+   "variant": "A"
+  },
+  "18156113242578640": {
+   "label": "Clarke-Reed nominated for WSL Manager of the Month",
+   "posted_at": "2026-12-23T16:53:47Z",
+   "snapshots": {},
    "source": "auto",
    "status": "collecting",
    "type": "headline",

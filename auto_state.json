@@ -379,7 +379,7 @@
     "day": "2026-12-23",
     "initialized": true,
     "pending": {},
-    "posted_today": 0,
+    "posted_today": 3,
     "recent": [
       {
         "at": "2026-12-22T17:44:05.185327+00:00",
@@ -430,6 +430,41 @@
         "source": "Arsenal FC",
         "title": "Bench Cam: Mikel celebrates milestone with win over United",
         "topics": []
+      },
+      {
+        "at": "2026-12-23T16:49:56.487512+00:00",
+        "people": [
+          "arteta",
+          "bukayo saka",
+          "mikel arteta",
+          "saka"
+        ],
+        "source": "Arsenal",
+        "title": "Bukayo Saka should return to Arsenal training this week 'ahead' of schedule - Mikel Arteta",
+        "topics": [
+          "comeback"
+        ]
+      },
+      {
+        "at": "2026-12-23T16:49:56.487512+00:00",
+        "people": [
+          "little",
+          "russo"
+        ],
+        "source": "Arsenal.com",
+        "title": "Little and Russo up for WSL Player of the Month",
+        "topics": [
+          "award"
+        ]
+      },
+      {
+        "at": "2026-12-23T16:49:56.487512+00:00",
+        "people": [],
+        "source": "Arsenal.com",
+        "title": "Clarke-Reed nominated for WSL Manager of the Month",
+        "topics": [
+          "award"
+        ]
       }
     ],
     "seen": [
@@ -970,7 +1005,12 @@
       "https://www.arsenal.com/news/bench-cam-mikel-celebrates-milestone-with-win-over-united-ad7B47s2gdFg",
       "https://www.arsenal.com/news/watch-every-minute-from-our-trip-to-charlton-az8dS9s2Smjb",
       "https://www.arsenal.com/feature/which-gunners-loved-scoring-at-christmas-most-aWLLg2s05sYY",
-      "https://www.arsenal.com/news/when-does-the-wsl-transfer-window-open-aEgYP4u5gCoF"
+      "https://www.arsenal.com/news/when-does-the-wsl-transfer-window-open-aEgYP4u5gCoF",
+      "https://www.nytimes.com/athletic/7885758/2026/12/23/bukayo-saka-arsenal-injury-update-arteta/",
+      "https://www.bbc.co.uk/sport/football/videos/c687707lq427o#0",
+      "https://www.bbc.co.uk/sport/football/articles/cmvgglgjeln3o#0",
+      "https://www.arsenal.com/news/little-and-russo-up-for-wsl-player-of-the-month-aGh5b8o2yAfX",
+      "https://www.arsenal.com/news/clarke-reed-nominated-for-wsl-manager-of-the-month-aXkdY2b1IpnL"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1450,6 +1490,36 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-23T16:50:56Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/b81dd37a1f93a4f30021ae4cd30ff5e80c1aea39/headline-https-www-nytimes-com-athletic-7885758-2026-12-23-bukayo-sak-1798044600.mp4",
+      "key": "https://www.nytimes.com/athletic/7885758/2026/12/23/bukayo-saka-arsenal-injury-update-arteta/",
+      "label": "Bukayo Saka should return to Arsenal training this week 'ahead' of schedule - Mikel Arteta",
+      "media_id": "18141324574737345",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-23T16:52:37Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/17cd708b90f6fd5d3d78c682a62dfd4afb1938ac/headline-https-www-arsenal-com-news-little-and-russo-up-for-wsl-playe-1798044656.mp4",
+      "key": "https://www.arsenal.com/news/little-and-russo-up-for-wsl-player-of-the-month-aGh5b8o2yAfX",
+      "label": "Little and Russo up for WSL Player of the Month",
+      "media_id": "17998484001062979",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-23T16:53:47Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/5a62855e96e9d09134d461b94cb5e5c389a48939/headline-https-www-arsenal-com-news-clarke-reed-nominated-for-wsl-man-1798044757.mp4",
+      "key": "https://www.arsenal.com/news/clarke-reed-nominated-for-wsl-manager-of-the-month-aXkdY2b1IpnL",
+      "label": "Clarke-Reed nominated for WSL Manager of the Month",
+      "media_id": "18156113242578640",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -1469,7 +1539,7 @@
       "B": 0
     },
     "headline": {
-      "A": 39,
+      "A": 42,
       "B": 0
     },
     "preview": {
