@@ -56,6 +56,8 @@ _SKIP_TITLE = [
                           r"\binterest(?:ed)? in\b|\bweigh(?:s|ing)? up\b|\bin talks\b|\bconsider(?:s|ing)\b|\bkeen on\b|\bwant(?:s|ed)?\b"),
     ("gossip", r"\bgossip\b|\brumou?rs?\b|\bpaper talk\b|\bpaper review\b|\btransfer news live\b"),
     ("a match report", r"\bmatch report\b|\breport:\s"),
+    ("a study or report", r"\breport finds\b|\bstudy (?:finds|shows|reveals)\b|\bresearch (?:finds|shows)\b|"
+                          r"\bdata (?:shows|reveals)\b|\bfigures show\b|\baccording to (?:a )?(?:new )?(?:study|report|data)\b"),
     ("a match moment", r"\b(?:last|late|\d{2,3}(?:st|nd|rd|th)?[- ]minute) (?:winner|equaliser)\b|\bstunner\b|"
                        r"\bscreamer\b|^\s*scenes\b|\bwatch:? .* goal\b"),
     ("a pundit's opinion", r"^\s*(?:gary )?neville\b|^\s*carragher\b|^\s*(?:roy )?keane\b|^\s*merson\b|"
@@ -117,6 +119,8 @@ def _words(title: str) -> set[str]:
 
 def is_club_update(it: dict) -> tuple[bool, str]:
     """(keep, reason it was left out)."""
+    global _NAMES
+    _NAMES = it.get("_names") or []
     title = it.get("title") or ""
     if not title.strip():
         return False, "no headline"
@@ -152,10 +156,18 @@ def people_in(title: str, names: list[str]) -> set[str]:
     return found
 
 
-def topics_in(title: str) -> list[str]:
-    """The story's main topic (first match in priority order), or an empty list."""
+PERSONAL = {"comeback", "injury"}  # these are only news about a named player ("Saka ruled out")
+_NAMES: list[str] = []            # set by is_club_update, used by topics_in
+
+
+def topics_in(title: str, names: list[str] | None = None) -> list[str]:
+    """The story's main topic (first match in priority order), or an empty list. Injuries and
+    returns need a named person: "won the title despite most injuries" isn't injury news."""
+    names = _NAMES if names is None else names
     for k, rx in _TOPICS.items():
         if rx.search(title):
+            if k in PERSONAL and not (people_in(title, names) or re.search(r"team news|injury update", title, re.I)):
+                continue
             return [k]
     return []
 

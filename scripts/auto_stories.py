@@ -1202,8 +1202,8 @@ def check() -> int:
             got = [i for i in items if i["feed"] in (src, src + CLUB_FEED_SUFFIX)]
             kept, dropped = [], []
             for i in got:
-                ok, why = news_filter.is_club_update({**i, "_names": names})
-                (kept if ok else dropped).append((i["title"], why))
+                keep, why = news_filter.is_club_update({**i, "_names": names})
+                (kept if keep else dropped).append((i["title"], why))
             log(f"   {src}: {len(got)} article(s), {len(kept)} club update(s)" + ("  ⚠️ nothing found" if not got else ""))
             for t, _ in kept[-3:]:
                 log(f"      ✓ {t}")
