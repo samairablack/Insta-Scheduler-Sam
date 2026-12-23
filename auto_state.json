@@ -376,10 +376,10 @@
     }
   },
   "news": {
-    "day": "2026-12-22",
+    "day": "2026-12-23",
     "initialized": true,
     "pending": {},
-    "posted_today": 6,
+    "posted_today": 0,
     "recent": [
       {
         "at": "2026-12-22T17:44:05.185327+00:00",
@@ -967,7 +967,8 @@
       "https://www.arsenal.com/ticket-information/ticket-information-southampton-v-arsenal-women-a2fgD8y385vq",
       "https://www.arsenal.com/feature/remembering-ian-ure-more-than-a-footballer-aWvhM5i7mV4V",
       "https://www.arsenal.com/news/access-all-areas-from-big-win-at-charlton-acEmq7A7neLT",
-      "https://www.arsenal.com/news/bench-cam-mikel-celebrates-milestone-with-win-over-united-ad7B47s2gdFg"
+      "https://www.arsenal.com/news/bench-cam-mikel-celebrates-milestone-with-win-over-united-ad7B47s2gdFg",
+      "https://www.arsenal.com/news/watch-every-minute-from-our-trip-to-charlton-az8dS9s2Smjb"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",

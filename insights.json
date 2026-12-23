@@ -155,16 +155,16 @@
   },
   "17897380293653463": {
    "final": {
-    "navigation": 55,
-    "reach": 54,
+    "navigation": 73,
+    "reach": 71,
     "replies": 0,
     "shares": 0,
     "swipe_forward": 3,
     "tap_back": 1,
-    "tap_exit": 1,
-    "tap_forward": 50,
+    "tap_exit": 3,
+    "tap_forward": 66,
     "total_interactions": 0,
-    "views": 61
+    "views": 81
    },
    "label": "Saka and Lewis-Skelly surprise lifelong Gunner",
    "posted_at": "2026-12-22T17:45:05Z",
@@ -181,6 +181,19 @@
      "tap_forward": 50,
      "total_interactions": 0,
      "views": 61
+    },
+    "6h": {
+     "at": "2026-12-23T02:52:15Z",
+     "navigation": 73,
+     "reach": 71,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 3,
+     "tap_back": 1,
+     "tap_exit": 3,
+     "tap_forward": 66,
+     "total_interactions": 0,
+     "views": 81
     }
    },
    "source": "auto",
@@ -410,9 +423,35 @@
    "variant": "A"
   },
   "17986254147163833": {
+   "final": {
+    "navigation": 44,
+    "reach": 44,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 1,
+    "tap_back": 1,
+    "tap_exit": 4,
+    "tap_forward": 38,
+    "total_interactions": 0,
+    "views": 51
+   },
    "label": "Arsenal and Palace last U21 sides to exit EFL Trophy",
    "posted_at": "2026-12-22T22:32:15Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-23T02:52:15Z",
+     "navigation": 44,
+     "reach": 44,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 1,
+     "tap_exit": 4,
+     "tap_forward": 38,
+     "total_interactions": 0,
+     "views": 51
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -1005,9 +1044,35 @@
    "variant": "A"
   },
   "18103714907660422": {
+   "final": {
+    "navigation": 41,
+    "reach": 41,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 1,
+    "tap_back": 1,
+    "tap_exit": 1,
+    "tap_forward": 38,
+    "total_interactions": 0,
+    "views": 47
+   },
    "label": "Access All Areas from big win at Charlton",
    "posted_at": "2026-12-22T22:32:30Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-23T02:52:15Z",
+     "navigation": 41,
+     "reach": 41,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 1,
+     "tap_exit": 1,
+     "tap_forward": 38,
+     "total_interactions": 0,
+     "views": 47
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -1404,16 +1469,16 @@
   },
   "18126031333822528": {
    "final": {
-    "navigation": 57,
-    "reach": 54,
+    "navigation": 74,
+    "reach": 71,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 3,
+    "swipe_forward": 4,
     "tap_back": 2,
-    "tap_exit": 2,
-    "tap_forward": 50,
+    "tap_exit": 3,
+    "tap_forward": 65,
     "total_interactions": 0,
-    "views": 63
+    "views": 82
    },
    "label": "Date confirmed for Women's FA Cup trip to Southampton",
    "posted_at": "2026-12-22T17:44:37Z",
@@ -1430,6 +1495,19 @@
      "tap_forward": 50,
      "total_interactions": 0,
      "views": 63
+    },
+    "6h": {
+     "at": "2026-12-23T02:52:15Z",
+     "navigation": 74,
+     "reach": 71,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 4,
+     "tap_back": 2,
+     "tap_exit": 3,
+     "tap_forward": 65,
+     "total_interactions": 0,
+     "views": 82
     }
    },
    "source": "auto",
@@ -1577,9 +1655,33 @@
    "variant": "A"
   },
   "18140415391663540": {
+   "final": {
+    "navigation": 40,
+    "reach": 40,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 2,
+    "tap_exit": 8,
+    "tap_forward": 30,
+    "total_interactions": 0,
+    "views": 45
+   },
    "label": "Bench Cam: Mikel celebrates milestone with win over United",
    "posted_at": "2026-12-22T22:32:40Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-23T02:52:15Z",
+     "navigation": 40,
+     "reach": 40,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_exit": 8,
+     "tap_forward": 30,
+     "total_interactions": 0,
+     "views": 45
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -1680,16 +1782,16 @@
   },
   "18151996381594909": {
    "final": {
-    "navigation": 53,
-    "reach": 52,
+    "navigation": 73,
+    "reach": 69,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 1,
-    "tap_back": 1,
+    "swipe_forward": 2,
+    "tap_back": 3,
     "tap_exit": 5,
-    "tap_forward": 46,
+    "tap_forward": 63,
     "total_interactions": 0,
-    "views": 58
+    "views": 79
    },
    "label": "AWFC's international Christmas traditions!",
    "posted_at": "2026-12-22T17:45:19Z",
@@ -1706,6 +1808,19 @@
      "tap_forward": 46,
      "total_interactions": 0,
      "views": 58
+    },
+    "6h": {
+     "at": "2026-12-23T02:52:15Z",
+     "navigation": 73,
+     "reach": 69,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 3,
+     "tap_exit": 5,
+     "tap_forward": 63,
+     "total_interactions": 0,
+     "views": 79
     }
    },
    "source": "auto",
