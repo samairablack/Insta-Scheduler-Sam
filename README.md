@@ -291,9 +291,46 @@ when the data includes it; otherwise the story posts when the first-half score a
 between 45 and 70 minutes after kick-off. Scores from both sources can be slightly
 delayed, which is why there's no "goal alert" story.
 
-**News:** headlines come from the sources in the repository **variable** `NEWS_FEEDS`.
-It defaults to The Athletic's Arsenal feed. A source can be an **RSS feed** or an
-**ordinary news web page**. For the club's own news, use:
+**News:** headlines come from the sources in the repository **variable** `NEWS_FEEDS`
+(comma-separated). If it isn't set, the bot reads arsenal.com plus the Arsenal feeds of
+BBC Sport and The Athletic:
+
+```
+https://www.arsenal.com/news,https://feeds.bbci.co.uk/sport/football/teams/arsenal/rss.xml,https://www.nytimes.com/athletic/rss/football/arsenal/
+```
+
+(Sky Sports' Arsenal page can't be read by the bot, and the Guardian refuses automated
+visits, so they aren't included.)
+
+Only **club updates** become stories: injuries and returns, team news, signings and
+departures, contracts, awards, tributes, the manager confirming something, and
+announcements. A headline has to be one of those to count, from news sites and arsenal.com
+alike, so features, analysis and club content (Bench Cam, Access All Areas, behind the
+scenes, Christmas traditions…) are left out. Also left out, from every source: galleries, match reports and results, player
+ratings, live blogs, videos, previews and predictions, betting, opinion and pundits,
+question headlines, quizzes, transfer rumours and gossip, features and reviews, and other
+clubs' news (`scripts/news_filter.py`). When
+several sites carry the same story, it's posted once. At most `MAX_NEWS_PER_DAY` (8)
+headline stories go out a day. **Actions → Check setup** lists, per site, a few headlines
+kept (✓) and left out (✗) with the reason.
+
+**Motion headlines (A/B test):** `templates/headline-b.json` is version B of the headline
+story: the same design, posted as an 8-second video. The photo slowly zooms in, the
+headline slides up and fades in, then the summary and the source ("via BBC Sport") fade
+in. While version B is switched on, headline stories alternate between A (photo) and B
+(motion), and the weekly insights compare them. In the dashboard's template editor, the
+**Motion** switch and its settings (seconds, zoom, text animation) work on any photo story
+template. To see one before it goes out, run **Actions → Test an auto story** with
+`headline` and version `B`.
+
+**Photos:** news sites' photos usually belong to agencies such as Getty or PA, which do
+chase Instagram reposts. So by default (`NEWS_PHOTOS` = `club`) a news site's story uses
+a recent arsenal.com photo of the player it's about, or the template's own background.
+`article` uses the site's photo instead (only if you have the rights); `none` always
+uses the template background. arsenal.com stories always use their own photo.
+
+A source can be an **RSS feed** or an **ordinary news web page**. For the club's own news,
+use:
 
 ```
 https://www.arsenal.com/news/all/1
@@ -392,6 +429,13 @@ free under the SIL Open Font License; the licences are in `fonts/`.
 | `CLUB_POSTS` | `on` | `off`: no club-post stories; half-time and full-time come from arsenal.com's data |
 | `CLUB_IG_MEN` / `CLUB_IG_WOMEN` | `arsenal` / `arsenalwfc` | Instagram accounts watched during matches |
 | `LIVE_LOOKAHEAD_HOURS` | `5` | Match day mode starts when a preview is due within this many hours |
+| `PLAYER_ACCOUNTS` | – | Players' Instagram usernames for player post stories, comma-separated |
+| `MAX_QUOTES_PER_DAY` | `4` | Most player post (quote) stories a day |
+| `PLAYER_CHECK_MINUTES` | `15` | How often players' accounts are checked |
+| `NEWS_PHOTOS` | `club` | Photo for news sites' headline stories: `club` (arsenal.com photo of the player, else template background), `article` or `none` |
+| `MAX_NEWS_PER_DAY` | `8` | Most headline stories a day |
+| `LIVE_SCORE_GOALS` | `on` | Also post goals from arsenal.com's live score (checked every minute during matches), for goals the club's caption doesn't make clear |
+| `CLUB_GOAL_WAIT_SECONDS` | `90` | After arsenal.com shows a goal, how long to wait for the club's post (which names the scorer and minute) before posting from the score alone. `0` is fastest |
 | `CLUB_APP_VERSION` | `2.10.1` | Website version sent to arsenal.com. Only change it if arsenal.com requests start failing after a site update. |
 
 ---
@@ -436,6 +480,11 @@ competition and venue from the fixture list.
 | Full-time | "FULL-TIME" / "FT" / "FINAL WHISTLE" and a score | `fulltime` / `fulltime-women` | as half-time, plus `{result}` |
 | Line-ups | "TEAM NEWS", "LINE-UP", "STARTING XI" | `lineup` / `lineup-women` | `{lineup}`, `{bench}`, `{player_1}`…`{player_11}`, `{lineup_or_teaser}` |
 
+* **Goals:** the bot reads the club's goal posts (`GOAL!`, `⚽`, or a score line like
+  `🔴 2-0 🔵 (32)`) and keeps a running score, so replays aren't posted twice. It also
+  checks arsenal.com's live score every minute: if Arsenal score and the club hasn't posted
+  within 90 seconds, it posts the goal anyway, with **GOAL** and the score in place of the
+  scorer and minute.
 * **When:** on match days the bot switches to *match day mode*: the first run that sees
   a preview due within 5 hours (`LIVE_LOOKAHEAD_HOURS`) stays awake, doing the bot's usual
   jobs every 5 minutes, so the preview, half-time and full-time stories go out on time
@@ -462,6 +511,35 @@ competition and venue from the fixture list.
   image. Tick *post* to publish it.
 * Needs a Unified Login (Facebook) token, which is what step 3 sets up. Set the variable
   `CLUB_POSTS` to `off` to go back to half-time and full-time from arsenal.com's data.
+
+## Player post stories
+
+When an Arsenal player posts on Instagram, the bot makes a story with their words: a recent
+arsenal.com photo of the player, with a card like the ones fans share (profile picture,
+name, tick, @handle and the caption, emoji included). The words are always exactly what
+the player wrote: the bot never writes, shortens or changes them.
+
+Left out: adverts and paid partnerships (#ad, discount codes…), posts with no words (only
+emoji or tags), captions too long for a card (over 280 characters), and posts more than
+12 hours old. Accounts are checked every 15 minutes, and quote stories share a limit of
+4 a day (`MAX_QUOTES_PER_DAY`).
+
+**Set up:**
+
+1. Run **Actions → Check player accounts**. It confirms each Instagram username, shows the
+   name and followers (to spot fan or fake accounts), and ranks them by how often they post
+   usable captions. Add any usernames you like to the list before running it.
+2. Copy the suggested list into a repository **variable** `PLAYER_ACCOUNTS`, e.g.
+   `kaihavertz29,bukayosaka87` (Settings → Secrets and variables → Actions → Variables).
+3. In the dashboard (**News** tab), check the **Player post** template. Its *Post card*
+   settings set the card's position, width, colours, text size, the blue tick and the
+   @handle. Then run **Actions → Test an auto story** with `playerpost` to see one.
+
+Only public professional (creator or business) accounts can be read, and reading other
+accounts needs a Unified Login token (the same as for @arsenal's posts). The first time the
+bot looks at an account it only notes the existing posts, so nothing old is posted.
+
+---
 
 ## Story tags (testing)
 

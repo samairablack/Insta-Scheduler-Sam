@@ -89,9 +89,9 @@ TEAM_ID = int(os.environ.get("TEAM_ID") or 57)
 DEFAULT_FEEDS = ",".join([
     "https://www.arsenal.com/news",
     "https://feeds.bbci.co.uk/sport/football/teams/arsenal/rss.xml",
-    "https://www.skysports.com/arsenal-news",
-    "https://www.theguardian.com/football/arsenal/rss",
     "https://www.nytimes.com/athletic/rss/football/arsenal/",
+    # Sky Sports' page can't be read (no article links) and the Guardian refuses automated
+    # visits (HTTP 403), so they're left out.
 ])
 NEWS_FEEDS = [u.strip() for u in (os.environ.get("NEWS_FEEDS") or DEFAULT_FEEDS).split(",") if u.strip()]
 NEWS_KEYWORD = (os.environ.get("NEWS_KEYWORD") or "").strip().lower()

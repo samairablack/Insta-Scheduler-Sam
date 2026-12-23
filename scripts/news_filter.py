@@ -44,7 +44,7 @@ _SKIP_TITLE = [
                     r"|\btransfer centre\b|\bfollow (?:it )?live\b"),
     ("a video or podcast", r"^\s*(?:watch|video|listen)\b|\bvideo:|\bhighlights\b|\bpodcast\b|\bin full\b|"
                            r"\bfull press conference\b|\bclips?\b"),
-    ("a preview or prediction", r"\bpreview\b|\bpredict(?:ion|ed|s)?\b|\bhow to watch\b|\btv channel\b|"
+    ("a preview or prediction", r"\bpreview\b|\bpredict\w*|\bkey players\b|\bmemories\b|\bhow to watch\b|\btv channel\b|"
                                 r"\blive stream\b|\bkick[- ]off time\b|\bwhat time\b|\bwhere to watch\b"),
     ("betting", r"\bodds\b|\bbetting\b|\bbet\b|\bbetting tips\b|\baccumulator\b|\bfree bets?\b"),
     ("opinion or analysis", r"\bopinion\b|\banalysis\b|\bverdict\b|\btalking points\b|\bthings we learned\b|"
@@ -52,6 +52,8 @@ _SKIP_TITLE = [
                             r"\btactical\b|\bwhat we learned\b|\bconclusions\b|\bwinners and losers\b"),
     ("a quiz or throwback", r"\bquiz\b|\bon this day\b|\bthrowback\b|\brewind\b|\bclassic match\b|\bremember when\b|"
                             r"\bwhere are they now\b|\bnumbers game\b"),
+    ("a transfer rumour", r"\beyes?\b|\beyeing\b|\btargets?\b|\btargeting\b|\blinked (?:with|to)\b|\bmonitor(?:s|ing)?\b|"
+                          r"\binterest(?:ed)? in\b|\bweigh(?:s|ing)? up\b|\bin talks\b|\bconsider(?:s|ing)\b|\bkeen on\b|\bwant(?:s|ed)?\b"),
     ("gossip", r"\bgossip\b|\brumou?rs?\b|\bpaper talk\b|\bpaper review\b|\btransfer news live\b"),
     ("a match report", r"\bmatch report\b|\breport:\s"),
     ("a match moment", r"\b(?:last|late|\d{2,3}(?:st|nd|rd|th)?[- ]minute) (?:winner|equaliser)\b|\bstunner\b|"
@@ -60,6 +62,12 @@ _SKIP_TITLE = [
                            r"^\s*shearer\b|^\s*souness\b|^\s*redknapp\b|^\s*lineker\b|^\s*sutton\b|"
                            r"^\s*(?:micah )?richards\b|^\s*(?:ian )?wright\b|\bpundit\b|\bsky sports' \w+"),
     ("a question or debate", r"\?\s*$|^\s*myth or reality\b|^\s*should\b|^\s*could\b|^\s*is it time\b"),
+    ("a feature or review", r"\bwhat history says\b|\bhistory (?:says|tells|shows)\b|\breview of (?:the )?(?:year|season|\d{4})\b|"
+                            r"\byear in review\b|\bseason review\b|\bcomfort zone\b|\bbenchmark\b|\bthe making of\b|"
+                            r"\bin focus\b|\bdeep dive\b|\bprofile:|\bfeature\b"),
+    ("club content", r"\baccess all areas\b|\bbench cam\b|\btunnel cam\b|\bin the dressing room\b|\btraditions\b|"
+                     r"\bsurprises?\b|\bmeet the\b|\bday in the life\b|\bunseen\b|\bthrough the lens\b|\bbehind the\b|"
+                     r"\bfan (?:of the|stories)\b|\bchristmas (?:jumper|message|video)\b|\bcompetition\b|\bwallpaper\b"),
     ("a feature or round-up", r"^\s*home truths\b|^\s*loan watch\b|\bepisode\b|\bbehind the scenes\b|"
                               r"\bthe big match\b|\bin numbers\b|\bmatchday programme\b|\btickets?\b|"
                               r"\bcompetition\b|^\s*win (?:a|an|signed)\b|\bwallpapers?\b|\bbest bits\b|"
@@ -74,18 +82,26 @@ _SKIP_URL = re.compile(r"/(?:live|gallery|galleries|pictures|in-pictures|photos?
 _OTHER_CLUB = re.compile(r"^\s*([A-Z][\w .'&-]{2,30}?) news:", re.I)
 _ARSENAL = re.compile(r"\barsenal\b|\bgunners\b|\barteta\b|\bemirates stadium\b|\blondon colney\b|\bthe arsenal\b", re.I)
 
+# News sites (not arsenal.com) only count when the headline is an actual update: an injury or
+# return, team news, a signing, departure or contract, an award, the manager confirming
+# something, or an official announcement. Features and analysis don't match any of these.
+_OFFICIAL = re.compile(r"\bconfirm|\bannounce|\bofficial(?:ly)?\b|\bstatement\b|\bappoint|\bsack|\bbanned?\b|"
+                       r"\bcharged?\b|\bfined?\b|\bsuspen|\bapolog|\bunveil|\blaunch|\bnamed\b|\bcaptain\b|\bcalled up\b", re.I)
+
 # What counts as the same story: the same person and the same kind of update
 # In priority order: a story's main topic is the first that matches ("back in training after
 # injury" is a comeback, not another injury story)
 _TOPICS = {
     "comeback": r"\bback in training\b|\breturns?\b|\bfit again\b|\bback from injury\b|\bin contention\b|"
-                r"\bclose to (?:a )?return\b|\bboost\b",
+                r"\bclose to (?:a )?return\b",
     "injury": r"injur|\bruled out\b|\bblow\b|\bsetback\b|hamstring|\bknee\b|ankle|\bgroin\b|\bcalf\b|"
               r"\bsidelined\b|\bfitness\b|\bscan\b|\bsurgery\b|\bout for\b|\bout until\b|\bmiss(?:es)?\b",
     "contract": r"contract|\bextension\b|\bnew deal\b|\bsigns new\b|\bcommits? future\b",
     "signing": r"\bsign(?:s|ing|ed)?\b|\bjoins?\b|\bcompletes?\b|\bagree(?:s|d)?\b|\bbid\b|\bmove\b|"
                r"\bloan\b|\btransfer\b|\bmedical\b|\bhere we go\b",
-    "departure": r"\bleaves?\b|\bexit\b|\bdepart|\bsold\b|\breleased\b|\bfarewell\b",
+    "departure": r"\bleaves?\b|\bexit (?:the club|arsenal)\b|\bdepart|\bsold\b|\breleased\b|\bfarewell\b|\bmoves? to\b",
+    # a former player or staff member has died ("Ian Ure: 1939-2026", "Arsenal pay tribute to …")
+    "tribute": r"^\s*[^:]{3,40}:\s*\d{4}\s*[-–]\s*\d{4}\s*$|\btribute\b|\bpassed away\b|\bdies\b|\bhas died\b|\brest in peace\b",
     "award": r"\baward\b|\bplayer of the month\b|\bgoal of the month\b|\bnominated\b|\bwins\b",
     "manager": r"\barteta\b.*\b(?:says|insists|reveals|admits|confirms|explains|on)\b|\bpress conference\b",
     "teamnews": r"\bteam news\b|\bsquad\b|\bcalled up\b|\bavailable\b|\bavailability\b",
@@ -110,14 +126,19 @@ def is_club_update(it: dict) -> tuple[bool, str]:
     if _SKIP_URL.search(it.get("link") or ""):
         return False, "not a news article (gallery, video, live blog, opinion or similar page)"
     if it.get("club"):
-        return True, ""  # arsenal.com: always about the club
+        # arsenal.com: always about the club, but most of it is content (videos, behind the
+        # scenes, features), so it needs the same sign of an actual update as news sites
+        if not (topics_in(title) or _OFFICIAL.search(title)):
+            return False, "club content, not an update (no injury, team news, transfer, contract or announcement)"
+        return True, ""
     other = _OTHER_CLUB.match(title)
     if other and "arsenal" not in other.group(1).lower():
         return False, f"{other.group(1)}'s news, not Arsenal's"
     names = it.get("_names") or []
-    text = f"{title} {it.get('summary', '')[:200]}"
-    if not (_ARSENAL.search(text) or people_in(title, names)):
+    if not (_ARSENAL.search(title) or people_in(title, names)):
         return False, "not about Arsenal"
+    if not (topics_in(title) or _OFFICIAL.search(title)):
+        return False, "not a club update (no injury, team news, transfer, contract or announcement)"
     return True, ""
 
 
