@@ -424,16 +424,16 @@
   },
   "17986254147163833": {
    "final": {
-    "navigation": 44,
-    "reach": 44,
+    "navigation": 66,
+    "reach": 66,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 1,
+    "swipe_forward": 2,
     "tap_back": 1,
-    "tap_exit": 4,
-    "tap_forward": 38,
+    "tap_exit": 5,
+    "tap_forward": 58,
     "total_interactions": 0,
-    "views": 51
+    "views": 75
    },
    "label": "Arsenal and Palace last U21 sides to exit EFL Trophy",
    "posted_at": "2026-12-22T22:32:15Z",
@@ -450,6 +450,19 @@
      "tap_forward": 38,
      "total_interactions": 0,
      "views": 51
+    },
+    "6h": {
+     "at": "2026-12-23T09:27:01Z",
+     "navigation": 66,
+     "reach": 66,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 1,
+     "tap_exit": 5,
+     "tap_forward": 58,
+     "total_interactions": 0,
+     "views": 75
     }
    },
    "source": "auto",
@@ -1045,16 +1058,16 @@
   },
   "18103714907660422": {
    "final": {
-    "navigation": 41,
-    "reach": 41,
+    "navigation": 61,
+    "reach": 61,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 1,
-    "tap_back": 1,
-    "tap_exit": 1,
-    "tap_forward": 38,
+    "swipe_forward": 3,
+    "tap_back": 2,
+    "tap_exit": 2,
+    "tap_forward": 54,
     "total_interactions": 0,
-    "views": 47
+    "views": 69
    },
    "label": "Access All Areas from big win at Charlton",
    "posted_at": "2026-12-22T22:32:30Z",
@@ -1071,6 +1084,19 @@
      "tap_forward": 38,
      "total_interactions": 0,
      "views": 47
+    },
+    "6h": {
+     "at": "2026-12-23T09:27:01Z",
+     "navigation": 61,
+     "reach": 61,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 3,
+     "tap_back": 2,
+     "tap_exit": 2,
+     "tap_forward": 54,
+     "total_interactions": 0,
+     "views": 69
     }
    },
    "source": "auto",
@@ -1656,15 +1682,15 @@
   },
   "18140415391663540": {
    "final": {
-    "navigation": 40,
-    "reach": 40,
+    "navigation": 60,
+    "reach": 61,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 2,
-    "tap_exit": 8,
-    "tap_forward": 30,
+    "swipe_forward": 5,
+    "tap_exit": 12,
+    "tap_forward": 43,
     "total_interactions": 0,
-    "views": 45
+    "views": 68
    },
    "label": "Bench Cam: Mikel celebrates milestone with win over United",
    "posted_at": "2026-12-22T22:32:40Z",
@@ -1680,6 +1706,18 @@
      "tap_forward": 30,
      "total_interactions": 0,
      "views": 45
+    },
+    "6h": {
+     "at": "2026-12-23T09:27:01Z",
+     "navigation": 60,
+     "reach": 61,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 5,
+     "tap_exit": 12,
+     "tap_forward": 43,
+     "total_interactions": 0,
+     "views": 68
     }
    },
    "source": "auto",
