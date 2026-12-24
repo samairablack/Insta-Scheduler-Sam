@@ -376,10 +376,10 @@
     }
   },
   "news": {
-    "day": "2026-12-23",
+    "day": "2026-12-24",
     "initialized": true,
     "pending": {},
-    "posted_today": 3,
+    "posted_today": 0,
     "recent": [
       {
         "at": "2026-12-22T17:44:05.185327+00:00",
@@ -1018,7 +1018,9 @@
       "https://www.arsenal.com/news/every-word-of-mikels-pre-crystal-palace-press-conference-aOCb90I2MhHw",
       "https://www.arsenal.com/news/arteta-offers-saka-injury-update-before-christmas-fixtures-ayfxA5V48pYD",
       "https://www.arsenal.com/news/mikel-expecting-tough-test-in-selhurst-park-return-aOTZT9c7AtcS",
-      "https://www.arsenal.com/news/kim-and-lotte-welcome-gunners-girls-to-charlton-aWUjG1s0ssBu"
+      "https://www.arsenal.com/news/kim-and-lotte-welcome-gunners-girls-to-charlton-aWUjG1s0ssBu",
+      "https://www.nytimes.com/athletic/interactive/english-premier-league-projections-2026/",
+      "https://www.nytimes.com/athletic/interactive/english-premier-league-projections-2026/scores-schedule-win-probabilities/"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",

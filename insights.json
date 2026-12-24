@@ -536,16 +536,16 @@
   },
   "17998484001062979": {
    "final": {
-    "navigation": 53,
-    "reach": 50,
+    "navigation": 82,
+    "reach": 76,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 3,
-    "tap_back": 3,
-    "tap_exit": 1,
-    "tap_forward": 46,
+    "swipe_forward": 4,
+    "tap_back": 5,
+    "tap_exit": 2,
+    "tap_forward": 71,
     "total_interactions": 0,
-    "views": 58
+    "views": 88
    },
    "label": "Little and Russo up for WSL Player of the Month",
    "posted_at": "2026-12-23T16:52:37Z",
@@ -562,6 +562,19 @@
      "tap_forward": 46,
      "total_interactions": 0,
      "views": 58
+    },
+    "6h": {
+     "at": "2026-12-24T01:56:54Z",
+     "navigation": 82,
+     "reach": 76,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 4,
+     "tap_back": 5,
+     "tap_exit": 2,
+     "tap_forward": 71,
+     "total_interactions": 0,
+     "views": 88
     }
    },
    "source": "auto",
@@ -1800,16 +1813,16 @@
   },
   "18141324574737345": {
    "final": {
-    "navigation": 57,
-    "reach": 55,
+    "navigation": 93,
+    "reach": 87,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 5,
+    "swipe_forward": 9,
     "tap_back": 1,
-    "tap_exit": 7,
-    "tap_forward": 44,
+    "tap_exit": 12,
+    "tap_forward": 71,
     "total_interactions": 0,
-    "views": 68
+    "views": 106
    },
    "label": "Bukayo Saka should return to Arsenal training this week 'ahead' of schedule - Mikel Arteta",
    "posted_at": "2026-12-23T16:50:56Z",
@@ -1826,6 +1839,19 @@
      "tap_forward": 44,
      "total_interactions": 0,
      "views": 68
+    },
+    "6h": {
+     "at": "2026-12-24T01:56:54Z",
+     "navigation": 93,
+     "reach": 87,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 9,
+     "tap_back": 1,
+     "tap_exit": 12,
+     "tap_forward": 71,
+     "total_interactions": 0,
+     "views": 106
     }
    },
    "source": "auto",
@@ -1980,16 +2006,16 @@
   },
   "18156113242578640": {
    "final": {
-    "navigation": 46,
-    "reach": 44,
+    "navigation": 75,
+    "reach": 70,
     "replies": 0,
     "shares": 0,
     "swipe_forward": 2,
     "tap_back": 2,
-    "tap_exit": 5,
-    "tap_forward": 37,
+    "tap_exit": 10,
+    "tap_forward": 61,
     "total_interactions": 0,
-    "views": 54
+    "views": 81
    },
    "label": "Clarke-Reed nominated for WSL Manager of the Month",
    "posted_at": "2026-12-23T16:53:47Z",
@@ -2006,6 +2032,19 @@
      "tap_forward": 37,
      "total_interactions": 0,
      "views": 54
+    },
+    "6h": {
+     "at": "2026-12-24T01:56:54Z",
+     "navigation": 75,
+     "reach": 70,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 2,
+     "tap_exit": 10,
+     "tap_forward": 61,
+     "total_interactions": 0,
+     "views": 81
     }
    },
    "source": "auto",
