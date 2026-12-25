@@ -247,6 +247,13 @@
         "variant": "A"
       }
     },
+    "men-2026-12-27": {
+      "fulltime": {},
+      "halftime": {},
+      "kickoff": "2026-12-27T19:00:00Z",
+      "preview": {},
+      "preview_hours": 3.0
+    },
     "women-2026-12-16": {
       "finished_seen_at": "2026-12-17T01:24:21Z",
       "fulltime": {
@@ -376,61 +383,11 @@
     }
   },
   "news": {
-    "day": "2026-12-24",
+    "day": "2026-12-25",
     "initialized": true,
     "pending": {},
-    "posted_today": 0,
+    "posted_today": 1,
     "recent": [
-      {
-        "at": "2026-12-22T17:44:05.185327+00:00",
-        "people": [],
-        "source": "Arsenal FC",
-        "title": "Date confirmed for Women's FA Cup trip to Southampton",
-        "topics": []
-      },
-      {
-        "at": "2026-12-22T17:44:05.185327+00:00",
-        "people": [],
-        "source": "Arsenal FC",
-        "title": "Saka and Lewis-Skelly surprise lifelong Gunner",
-        "topics": []
-      },
-      {
-        "at": "2026-12-22T17:44:05.185327+00:00",
-        "people": [],
-        "source": "Arsenal FC",
-        "title": "AWFC's international Christmas traditions!",
-        "topics": []
-      },
-      {
-        "at": "2026-12-22T22:31:42.488284+00:00",
-        "people": [
-          "efl trophy",
-          "trophy"
-        ],
-        "source": "BBC Sport",
-        "title": "Arsenal and Palace last U21 sides to exit EFL Trophy",
-        "topics": [
-          "departure"
-        ]
-      },
-      {
-        "at": "2026-12-22T22:31:42.488284+00:00",
-        "people": [
-          "access all areas",
-          "areas"
-        ],
-        "source": "Arsenal FC",
-        "title": "Access All Areas from big win at Charlton",
-        "topics": []
-      },
-      {
-        "at": "2026-12-22T22:31:42.488284+00:00",
-        "people": [],
-        "source": "Arsenal FC",
-        "title": "Bench Cam: Mikel celebrates milestone with win over United",
-        "topics": []
-      },
       {
         "at": "2026-12-23T16:49:56.487512+00:00",
         "people": [
@@ -462,6 +419,20 @@
         "people": [],
         "source": "Arsenal.com",
         "title": "Clarke-Reed nominated for WSL Manager of the Month",
+        "topics": [
+          "award"
+        ]
+      },
+      {
+        "at": "2026-12-25T01:16:24.248601+00:00",
+        "people": [
+          "crystal palace",
+          "from the vault",
+          "palace",
+          "vault"
+        ],
+        "source": "Arsenal FC",
+        "title": "From the vault: 7 classic wins at Crystal Palace",
         "topics": [
           "award"
         ]
@@ -1029,7 +1000,9 @@
       "https://www.arsenal.com/news/the-best-stats-from-stinas-100-wsl-matches-azAIQ0G5aEZ5",
       "https://www.arsenal.com/news/christmas-crackers-our-best-festive-goals-aPGdv9q26X0D",
       "https://www.arsenal.com/quiz/arsenal-christmas-quiz-try-our-21-festive-teasers-a0fjf9I1yGtH",
-      "https://www.arsenal.com/news/match-of-the-week-rampant-at-riverside-aCu6b2w9vUVJ"
+      "https://www.arsenal.com/news/match-of-the-week-rampant-at-riverside-aCu6b2w9vUVJ",
+      "https://www.arsenal.com/feature/from-the-vault-7-classic-wins-at-crystal-palace-aPYjN2S3kpuH",
+      "https://www.arsenal.com/feature/the-christmas-day-myth-surrounding-our-1886-formation-aZjYl5y2ZWkn"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1539,6 +1512,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-25T01:17:31Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/5ef826d0d77123ec61a2b80cd5a537159cc031e7/headline-https-www-arsenal-com-feature-from-the-vault-7-classic-wins--1798161390.mp4",
+      "key": "https://www.arsenal.com/feature/from-the-vault-7-classic-wins-at-crystal-palace-aPYjN2S3kpuH",
+      "label": "From the vault: 7 classic wins at Crystal Palace",
+      "media_id": "17873956179660837",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -1558,7 +1541,7 @@
       "B": 0
     },
     "headline": {
-      "A": 42,
+      "A": 43,
       "B": 0
     },
     "preview": {
