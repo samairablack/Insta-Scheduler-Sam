@@ -136,9 +136,35 @@
    "variant": "A"
   },
   "17873956179660837": {
+   "final": {
+    "navigation": 101,
+    "reach": 100,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 18,
+    "tap_back": 1,
+    "tap_exit": 16,
+    "tap_forward": 66,
+    "total_interactions": 0,
+    "views": 112
+   },
    "label": "From the vault: 7 classic wins at Crystal Palace",
    "posted_at": "2026-12-25T01:17:31Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-25T07:45:12Z",
+     "navigation": 101,
+     "reach": 100,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 18,
+     "tap_back": 1,
+     "tap_exit": 16,
+     "tap_forward": 66,
+     "total_interactions": 0,
+     "views": 112
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
