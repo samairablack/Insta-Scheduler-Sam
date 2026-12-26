@@ -386,43 +386,8 @@
     "day": "2026-12-26",
     "initialized": true,
     "pending": {},
-    "posted_today": 0,
+    "posted_today": 1,
     "recent": [
-      {
-        "at": "2026-12-23T16:49:56.487512+00:00",
-        "people": [
-          "arteta",
-          "bukayo saka",
-          "mikel arteta",
-          "saka"
-        ],
-        "source": "Arsenal",
-        "title": "Bukayo Saka should return to Arsenal training this week 'ahead' of schedule - Mikel Arteta",
-        "topics": [
-          "comeback"
-        ]
-      },
-      {
-        "at": "2026-12-23T16:49:56.487512+00:00",
-        "people": [
-          "little",
-          "russo"
-        ],
-        "source": "Arsenal.com",
-        "title": "Little and Russo up for WSL Player of the Month",
-        "topics": [
-          "award"
-        ]
-      },
-      {
-        "at": "2026-12-23T16:49:56.487512+00:00",
-        "people": [],
-        "source": "Arsenal.com",
-        "title": "Clarke-Reed nominated for WSL Manager of the Month",
-        "topics": [
-          "award"
-        ]
-      },
       {
         "at": "2026-12-25T01:16:24.248601+00:00",
         "people": [
@@ -435,6 +400,15 @@
         "title": "From the vault: 7 classic wins at Crystal Palace",
         "topics": [
           "award"
+        ]
+      },
+      {
+        "at": "2026-12-26T06:39:08.428530+00:00",
+        "people": [],
+        "source": "Arsenal FC",
+        "title": "Allen for Sansom: 1980's bizarre transfer saga",
+        "topics": [
+          "signing"
         ]
       }
     ],
@@ -1006,7 +980,13 @@
       "https://www.nytimes.com/athletic/7886275/2026/12/25/football-soccer-2026-review/",
       "https://www.nytimes.com/athletic/7873923/2026/12/25/premier-league-predictions-gw17/",
       "https://www.arsenal.com/news/watch-when-other-teams-gift-arsenal-a-goal-aiTbI2i8jafz",
-      "https://www.bbc.co.uk/sport/football/articles/cm4gny51z92yo#0"
+      "https://www.bbc.co.uk/sport/football/articles/cm4gny51z92yo#0",
+      "https://www.nytimes.com/athletic/7884943/2026/12/26/manchester-united-hojlund-chelsea-jackson-delap/",
+      "https://www.arsenal.com/news/preview-crystal-palace-v-arsenal-aCR755K7hsl8",
+      "https://www.arsenal.com/quiz/quiz-10-tricky-teasers-involving-us-and-palace-aSiub3O7MuWd",
+      "https://www.arsenal.com/news/watch-all-our-premier-league-boxing-day-goals-a1b3z2X9ZDkW",
+      "https://www.arsenal.com/feature/allen-for-sansom-1980s-bizarre-transfer-saga-ahqyr3H5qaKE",
+      "https://www.arsenal.com/feature/ranked-our-top-five-boxing-day-goals-since-2000-aJf6j6C94FmF"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1526,6 +1506,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-26T06:40:06Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/9e603b688f6a14d74fa8b320d79dc2643586d6db/headline-https-www-arsenal-com-feature-allen-for-sansom-1980s-bizarre-1798267152.mp4",
+      "key": "https://www.arsenal.com/feature/allen-for-sansom-1980s-bizarre-transfer-saga-ahqyr3H5qaKE",
+      "label": "Allen for Sansom: 1980's bizarre transfer saga",
+      "media_id": "17960004150036203",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -1545,7 +1535,7 @@
       "B": 0
     },
     "headline": {
-      "A": 43,
+      "A": 44,
       "B": 0
     },
     "preview": {
