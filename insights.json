@@ -436,6 +436,10 @@
      "tap_forward": 32,
      "total_interactions": 0,
      "views": 61
+    },
+    "6h": {
+     "at": "2026-12-26T18:28:44Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },
    "source": "auto",
