@@ -4,8 +4,8 @@
   "boxes": [
     {
       "text": "{competition}",
-      "x": 83,
-      "y": 534,
+      "x": 75,
+      "y": 1787,
       "w": 900,
       "h": 80,
       "font": "Oswald",
@@ -19,8 +19,8 @@
     },
     {
       "text": "{home_short}",
-      "x": 90,
-      "y": 720,
+      "x": 78,
+      "y": 1022,
       "w": 900,
       "h": 140,
       "font": "Anton",
@@ -34,8 +34,8 @@
     },
     {
       "text": "{home_score} – {away_score}",
-      "x": 90,
-      "y": 870,
+      "x": 84,
+      "y": 1207,
       "w": 900,
       "h": 330,
       "font": "Anton",
@@ -49,8 +49,8 @@
     },
     {
       "text": "{away_short}",
-      "x": 90,
-      "y": 1210,
+      "x": 78,
+      "y": 1608,
       "w": 900,
       "h": 140,
       "font": "Anton",
@@ -64,5 +64,6 @@
     }
   ],
   "background": "templates/halftime-women-1797426844173.jpg",
-  "updated": "2026-12-16T13:14:06.791Z"
+  "updated": "2026-12-26T18:12:25.809Z",
+  "video": "templates/halftime-women-video-1798308743385.mp4"
 }
