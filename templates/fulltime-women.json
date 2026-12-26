@@ -3,24 +3,9 @@
   "enabled": true,
   "boxes": [
     {
-      "text": "{competition}",
-      "x": 86,
-      "y": 534,
-      "w": 900,
-      "h": 80,
-      "font": "Oswald",
-      "weight": 600,
-      "size": 54,
-      "color": "#000000",
-      "align": "center",
-      "valign": "middle",
-      "wrap": false,
-      "upper": true
-    },
-    {
       "text": "{home_short}",
-      "x": 90,
-      "y": 720,
+      "x": 83,
+      "y": 1023,
       "w": 900,
       "h": 140,
       "font": "Anton",
@@ -34,8 +19,8 @@
     },
     {
       "text": "{home_score} – {away_score}",
-      "x": 90,
-      "y": 870,
+      "x": 84,
+      "y": 1168,
       "w": 900,
       "h": 330,
       "font": "Anton",
@@ -49,8 +34,8 @@
     },
     {
       "text": "{away_short}",
-      "x": 90,
-      "y": 1210,
+      "x": 81,
+      "y": 1494,
       "w": 900,
       "h": 140,
       "font": "Anton",
@@ -63,24 +48,9 @@
       "upper": true
     },
     {
-      "text": "{penalties}",
-      "x": 90,
-      "y": 1370,
-      "w": 900,
-      "h": 80,
-      "font": "Oswald",
-      "weight": 500,
-      "size": 56,
-      "color": "#FFD3D3",
-      "align": "center",
-      "valign": "middle",
-      "wrap": false,
-      "upper": false
-    },
-    {
       "text": "{home_scorers}",
-      "x": 90,
-      "y": 1480,
+      "x": 79,
+      "y": 1662,
       "w": 430,
       "h": 200,
       "font": "Inter",
@@ -94,8 +64,8 @@
     },
     {
       "text": "{away_scorers}",
-      "x": 560,
-      "y": 1480,
+      "x": 569,
+      "y": 1658,
       "w": 430,
       "h": 200,
       "font": "Inter",
@@ -109,5 +79,6 @@
     }
   ],
   "background": "templates/fulltime-women-1797426878138.jpg",
-  "updated": "2026-12-16T13:14:40.866Z"
+  "updated": "2026-12-26T18:13:07.336Z",
+  "video": "templates/fulltime-women-video-1798308785193.mp4"
 }
