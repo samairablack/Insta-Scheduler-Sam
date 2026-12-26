@@ -3,24 +3,9 @@
   "enabled": true,
   "boxes": [
     {
-      "text": "HALF-TIME",
-      "x": 90,
-      "y": 250,
-      "w": 900,
-      "h": 200,
-      "font": "Anton",
-      "weight": 400,
-      "size": 170,
-      "color": "#FFFFFF",
-      "align": "center",
-      "valign": "middle",
-      "wrap": false,
-      "upper": false
-    },
-    {
       "text": "{competition}",
-      "x": 90,
-      "y": 470,
+      "x": 68,
+      "y": 1753,
       "w": 900,
       "h": 80,
       "font": "Oswald",
@@ -34,8 +19,8 @@
     },
     {
       "text": "{home_short}",
-      "x": 90,
-      "y": 720,
+      "x": 81,
+      "y": 972,
       "w": 900,
       "h": 140,
       "font": "Anton",
@@ -49,8 +34,8 @@
     },
     {
       "text": "{home_score} – {away_score}",
-      "x": 90,
-      "y": 870,
+      "x": 78,
+      "y": 1162,
       "w": 900,
       "h": 330,
       "font": "Anton",
@@ -64,8 +49,8 @@
     },
     {
       "text": "{away_short}",
-      "x": 90,
-      "y": 1210,
+      "x": 74,
+      "y": 1544,
       "w": 900,
       "h": 140,
       "font": "Anton",
@@ -78,5 +63,7 @@
       "upper": true
     }
   ],
-  "background": "templates/halftime.jpg"
+  "background": "templates/halftime.jpg",
+  "video": "templates/halftime-video-1798308638652.mp4",
+  "updated": "2026-12-26T18:10:41.563Z"
 }
