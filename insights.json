@@ -409,9 +409,35 @@
    "variant": "A"
   },
   "17960004150036203": {
+   "final": {
+    "navigation": 46,
+    "reach": 44,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 5,
+    "tap_back": 2,
+    "tap_exit": 7,
+    "tap_forward": 32,
+    "total_interactions": 0,
+    "views": 61
+   },
    "label": "Allen for Sansom: 1980's bizarre transfer saga",
    "posted_at": "2026-12-26T06:40:06Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-26T13:45:44Z",
+     "navigation": 46,
+     "reach": 44,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 5,
+     "tap_back": 2,
+     "tap_exit": 7,
+     "tap_forward": 32,
+     "total_interactions": 0,
+     "views": 61
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
