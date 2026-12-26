@@ -3,39 +3,9 @@
   "enabled": true,
   "boxes": [
     {
-      "text": "FULL-TIME",
-      "x": 90,
-      "y": 250,
-      "w": 900,
-      "h": 200,
-      "font": "Anton",
-      "weight": 400,
-      "size": 170,
-      "color": "#FFFFFF",
-      "align": "center",
-      "valign": "middle",
-      "wrap": false,
-      "upper": false
-    },
-    {
-      "text": "{competition}",
-      "x": 90,
-      "y": 470,
-      "w": 900,
-      "h": 80,
-      "font": "Oswald",
-      "weight": 600,
-      "size": 54,
-      "color": "#FFD3D3",
-      "align": "center",
-      "valign": "middle",
-      "wrap": false,
-      "upper": true
-    },
-    {
       "text": "{home_short}",
-      "x": 90,
-      "y": 720,
+      "x": 85,
+      "y": 966,
       "w": 900,
       "h": 140,
       "font": "Anton",
@@ -49,8 +19,8 @@
     },
     {
       "text": "{home_score} – {away_score}",
-      "x": 90,
-      "y": 870,
+      "x": 85,
+      "y": 1117,
       "w": 900,
       "h": 330,
       "font": "Anton",
@@ -64,8 +34,8 @@
     },
     {
       "text": "{away_short}",
-      "x": 90,
-      "y": 1210,
+      "x": 79,
+      "y": 1465,
       "w": 900,
       "h": 140,
       "font": "Anton",
@@ -78,24 +48,9 @@
       "upper": true
     },
     {
-      "text": "{penalties}",
-      "x": 90,
-      "y": 1370,
-      "w": 900,
-      "h": 80,
-      "font": "Oswald",
-      "weight": 500,
-      "size": 56,
-      "color": "#FFD3D3",
-      "align": "center",
-      "valign": "middle",
-      "wrap": false,
-      "upper": false
-    },
-    {
       "text": "{home_scorers}",
-      "x": 90,
-      "y": 1480,
+      "x": 77,
+      "y": 1665,
       "w": 430,
       "h": 200,
       "font": "Inter",
@@ -109,8 +64,8 @@
     },
     {
       "text": "{away_scorers}",
-      "x": 560,
-      "y": 1480,
+      "x": 552,
+      "y": 1663,
       "w": 430,
       "h": 200,
       "font": "Inter",
@@ -123,5 +78,7 @@
       "upper": false
     }
   ],
-  "background": "templates/fulltime.jpg"
+  "background": "templates/fulltime.jpg",
+  "video": "templates/fulltime-video-1798308685234.mp4",
+  "updated": "2026-12-26T18:11:27.332Z"
 }
