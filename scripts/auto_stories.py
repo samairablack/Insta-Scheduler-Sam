@@ -1251,7 +1251,11 @@ def test(kind: str, post: bool) -> int:
             log("No articles found.")
             return 1
         names, club_arts = news_context()
-        keep = [i for i in items if news_filter.is_club_update({**i, "_names": names})[0]] or items
+        keep = [i for i in items if news_filter.is_club_update({**i, "_names": names})[0]]
+        if not keep:
+            log(f"None of the {len(items)} latest articles is a news update, so there's nothing to test with. "
+                "Try again after the next Arsenal news.")
+            return 1
         it = keep[-1]  # the newest club update
         add_page_details(it)
         if not it.get("club") and news_filter.NEWS_PHOTOS != "article":

@@ -11,6 +11,10 @@ press conferences, awards and official announcements. Left out:
     quizzes and nostalgia, gossip and rumour round-ups, and other clubs' news that only
     mentions Arsenal.
 
+arsenal.com gets a stricter check, because most of what the club publishes is content rather
+than news: only pages under arsenal.com/news/ count, and the headline must state a piece of
+news (_CLUB_NEWS). Anything the bot doesn't recognise as news is left out.
+
 The same story from several sites ("Saka out for six weeks" on BBC, Sky and the Guardian)
 is posted once: the first one seen wins.
 
@@ -80,6 +84,7 @@ _SKIP_TITLE = [(why, re.compile(rx, re.I)) for why, rx in _SKIP_TITLE]
 _SKIP_URL = re.compile(r"/(?:live|gallery|galleries|pictures|in-pictures|photos?|video|videos|av|audio|"
                        r"podcasts?|quiz|quizzes|player-ratings|ratings|match-report|betting|tips|opinion|"
                        r"comment|commentisfree|blogs?|features)(?:/|-|$)", re.I)
+_CLUB_SECTION = re.compile(r"^https?://(?:www\.)?arsenal\.com/([^/?#]+)", re.I)
 # BBC titles other clubs' stories "Brighton news: …" even when they mention Arsenal
 _OTHER_CLUB = re.compile(r"^\s*([A-Z][\w .'&-]{2,30}?) news:", re.I)
 _ARSENAL = re.compile(r"\barsenal\b|\bgunners\b|\barteta\b|\bemirates stadium\b|\blondon colney\b|\bthe arsenal\b", re.I)
@@ -89,6 +94,36 @@ _ARSENAL = re.compile(r"\barsenal\b|\bgunners\b|\barteta\b|\bemirates stadium\b|
 # something, or an official announcement. Features and analysis don't match any of these.
 _OFFICIAL = re.compile(r"\bconfirm|\bannounce|\bofficial(?:ly)?\b|\bstatement\b|\bappoint|\bsack|\bbanned?\b|"
                        r"\bcharged?\b|\bfined?\b|\bsuspen|\bapolog|\bunveil|\blaunch|\bnamed\b|\bcaptain\b|\bcalled up\b", re.I)
+
+# arsenal.com only: the kinds of headline that are news. A headline matching none is left out.
+_CLUB_NEWS = [
+    r"\bteam news\b|\bsquad (?:news|update|named|announced|confirmed|revealed)\b|\bcalled up\b|\bcall-ups?\b",
+    r"\bsigns\b|\bsigned (?:for|from|by)\b|\bnew signing\b|\bsigning of\b|\bcontract\b|\bnew (?:long-term )?deal\b|\bextension\b",
+    r"\bjoins\b|\bcompletes? (?:move|transfer|loan|switch)\b|\bagree(?:s|d)\b|\b(?:on|season-long|new) loan\b|\bloan (?:move|deal|spell)\b|"
+    r"\brecalled\b|\bleaves\b|\bto leave\b|\bdeparts?\b|\bdeparture\b|\breleased\b|\bretires?\b|\bretirement\b",
+    r"\bappoint(?:s|ed|ment)\b|\bsteps? down\b|\bconfirm(?:s|ed)?\b|\bannounce[sd]?\b|\bannouncement\b|\bstatement\b",
+    r"\bpostponed\b|\brescheduled\b|\brearranged\b|\bnew date\b|\bdate change\b|\bdates? set\b|\bdraw made\b|\bdrawn (?:against|away|at home)\b|"
+    r"\bsuspended\b|\bsuspension\b|\bbanned\b|\bcharged\b",
+    r"\b(?:player|manager|coach|goal|save|team) of the (?:month|season|year)\b|\bnominat(?:ed|ions?)\b|\bnominees?\b|"
+    r"\bshortlist(?:ed)?\b|\baward\b|\bnamed (?:as )?(?:new )?(?:captain|in)\b",
+    r"^\s*[^:]{3,40}:?\s*\(?\d{4}\s*[-–]\s*\d{4}\)?\s*$|\btributes? to\b|\bpass(?:ed|es) away\b|\bhas died\b|\brest in peace\b",
+]
+_CLUB_INJURY = (r"\binjur(?:y|ies|ed)\b|\bfitness (?:update|news|boost|blow)\b|\bruled out\b|\bsidelined\b|\bsurgery\b|"
+                r"\bback in training\b|\breturns? to (?:full )?training\b|\bhamstring\b|\bconcussion\b|"
+                r"\bout (?:for|until|with)\b|\b(?:set to|will|to) miss\b")
+_CLUB_NEWS = re.compile("|".join(_CLUB_NEWS + [_CLUB_INJURY]), re.I)
+_CLUB_INJURY = re.compile(_CLUB_INJURY, re.I)
+# arsenal.com only: content that can still contain a news word ("behind Hincapie's new contract")
+_CLUB_CONTENT = re.compile(
+    r"\bevery (?:word|minute|goal|touch|angle)\b|\bpress conference\b|\bfull[- ]match\b|\breplay\b|\bstream\b|\btune in|"
+    r"\binside training\b|\btraining (?:shots|snaps)\b|\bfrom the vault\b|\bsaga\b|\bbest (?:moments|stats|goals|bits|saves|wins)\b|"
+    r"\bstats\b|\ball of\b|\breflects?\b|\breacts?\b|\breaction\b|\bsit[- ]down\b|\binterview\b|\blong read\b|"
+    r"\bchristmas (?:quiz|crackers|cracker|goals)\b|\bfestive\b|\bfpl\b|\bmatch of the week\b|\bguess the\b|"
+    r"\banalysed\b|\branked\b|\bremembering\b|\bstory of\b|\bvote\b|\bpick your\b|\bpoll\b|\bstar signs\b|"
+    r"\beverything you need to know\b|\bguide\b|\breveal video\b|\bsigned (?:shirts?|balls?|boots)\b|"
+    r"^\s*(?:how|why|what|when|where|which|who|behind|inside|do|does|did|can|from|go|\d+|five|seven|ten) ", re.I)
+# 'Raya: "We expect a very difficult game"': a player's quote, not news (unless it's about an injury)
+_QUOTE = re.compile(r"^[^:]{2,40}:\s*[\"“‘']")
 
 # What counts as the same story: the same person and the same kind of update
 # In priority order: a story's main topic is the first that matches ("back in training after
@@ -131,8 +166,15 @@ def is_club_update(it: dict) -> tuple[bool, str]:
         return False, "not a news article (gallery, video, live blog, opinion or similar page)"
     if it.get("club"):
         # arsenal.com: always about the club, but most of it is content (videos, behind the
-        # scenes, features), so it needs the same sign of an actual update as news sites
-        if not (topics_in(title) or _OFFICIAL.search(title)):
+        # scenes, features), so only its news pages with an actual news headline count
+        section = _CLUB_SECTION.search(it.get("link") or "")
+        if section and section.group(1).lower() != "news":
+            return False, f"club content (arsenal.com/{section.group(1)} page, not news)"
+        if _CLUB_CONTENT.search(title):
+            return False, "club content, not news"
+        if _QUOTE.search(title) and not _CLUB_INJURY.search(title):
+            return False, "a quote, not news"
+        if not _CLUB_NEWS.search(title):
             return False, "club content, not an update (no injury, team news, transfer, contract or announcement)"
         return True, ""
     other = _OTHER_CLUB.match(title)
