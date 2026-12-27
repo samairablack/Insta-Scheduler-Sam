@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-27T20:27:21Z",
+    "last_ok": "2026-12-27T20:32:46Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -140,6 +140,28 @@
         "posted": "2026-12-27T19:47:04+0000",
         "result": "skipped: not a goal, half-time, full-time or line-up post",
         "state": "skipped"
+      },
+      {
+        "account": "arsenal.com",
+        "at": "2026-12-27T20:28:26Z",
+        "result": "Arsenal scored (1-0): waiting up to 90s for the club's post with the scorer",
+        "state": "info"
+      },
+      {
+        "account": "arsenal.com",
+        "at": "2026-12-27T20:31:43Z",
+        "kind": "goal",
+        "result": "posted as Goal from the live score (1-0)",
+        "state": "posted"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-27T20:31:44Z",
+        "caption": "THE BREAKTHROUGH! 🔓⁣\n⁣\nOdegaard with a superb pass to find Havertz who slots it in! ⁣\n⁣\n⚪ 0-1 🔴 (71)",
+        "link": "https://www.instagram.com/p/DhdyjwgD99m/",
+        "posted": "2026-12-27T20:30:43+0000",
+        "result": "skipped: Arsenal's score is still 1, so this looks like a replay of a goal already posted",
+        "state": "skipped"
       }
     ],
     "pending": {},
@@ -176,7 +198,8 @@
         "18185084557450475",
         "18148744687720187",
         "18085372700568564",
-        "18116891087235101"
+        "18116891087235101",
+        "18009463242041144"
       ],
       "arsenalwfc": [
         "18122987062789942",
@@ -318,10 +341,21 @@
     },
     "men-2026-12-27": {
       "club_score": {
-        "ours": 0,
+        "ours": 1,
         "theirs": 0
       },
       "fulltime": {},
+      "goals": {
+        "live-1-0": {
+          "error": null,
+          "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/3bfad1e9d70ff06c398528709219899acea9bcc6/goal-men-2026-12-27-goal-live-1-0-1798403429.mp4",
+          "media_id": "17937018885165106",
+          "posted_at": "2026-12-27T20:31:43Z",
+          "source": "arsenal.com",
+          "state": "posted",
+          "variant": "A"
+        }
+      },
       "halftime": {},
       "kickoff": "2026-12-27T19:00:00Z",
       "opponent": {},
@@ -1626,6 +1660,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-27T20:31:43Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/3bfad1e9d70ff06c398528709219899acea9bcc6/goal-men-2026-12-27-goal-live-1-0-1798403429.mp4",
+      "key": "men-2026-12-27-goal-live-1-0",
+      "label": "Goal, Crystal Palace vs Arsenal (Premier League)",
+      "media_id": "17937018885165106",
+      "state": "posted",
+      "type": "goal",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -1641,7 +1685,7 @@
       "B": 0
     },
     "goal": {
-      "A": 1,
+      "A": 2,
       "B": 0
     },
     "headline": {

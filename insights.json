@@ -314,6 +314,18 @@
    "type": "headline",
    "variant": "A"
   },
+  "17937018885165106": {
+   "competition": "Premier League",
+   "label": "Goal, Crystal Palace vs Arsenal (Premier League)",
+   "match_id": "men-2026-12-27",
+   "posted_at": "2026-12-27T20:31:43Z",
+   "snapshots": {},
+   "source": "live score",
+   "status": "collecting",
+   "team": "men",
+   "type": "goal",
+   "variant": "A"
+  },
   "17950117029361318": {
    "final": {
     "navigation": 93,
