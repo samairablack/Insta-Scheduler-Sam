@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-27T17:44:04Z",
+    "last_ok": "2026-12-27T17:49:14Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -95,6 +95,15 @@
         "posted": "2026-12-27T17:00:52+0000",
         "result": "skipped: not a goal, half-time, full-time or line-up post",
         "state": "skipped"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-27T17:46:12Z",
+        "caption": "🔴 𝗧𝗘𝗔𝗠𝙉𝙀𝙒𝙎 ⚪️⁣\n⁣\nReady to represent The Arsenal.⁣\n⁣\nPresented by GetDeel 🤝",
+        "link": "https://www.instagram.com/p/Dhdfpk3D_bT/",
+        "posted": "2026-12-27T17:45:24+0000",
+        "result": "skipped: not a goal, half-time, full-time or line-up post",
+        "state": "skipped"
       }
     ],
     "pending": {},
@@ -126,7 +135,8 @@
         "18086465105742819",
         "17974379436216853",
         "17942873925412378",
-        "17927144061459807"
+        "17927144061459807",
+        "17971470548983026"
       ],
       "arsenalwfc": [
         "18122987062789942",
