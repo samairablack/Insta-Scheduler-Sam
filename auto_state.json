@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-20T19:14:13Z",
+    "last_ok": "2026-12-27T17:33:44Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -86,6 +86,15 @@
         "posted": "2026-12-20T19:05:18+0000",
         "result": "skipped: not a goal, half-time, full-time or line-up post",
         "state": "skipped"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-27T17:30:42Z",
+        "caption": "Back where we became champions. ⁣\n⁣\n📍 Selhurst Park",
+        "link": "https://www.instagram.com/reel/DhdafJWMIVt/",
+        "posted": "2026-12-27T17:00:52+0000",
+        "result": "skipped: not a goal, half-time, full-time or line-up post",
+        "state": "skipped"
       }
     ],
     "pending": {},
@@ -107,7 +116,17 @@
         "18081176084439512",
         "18110031428550595",
         "17934356007430934",
-        "18118358474231285"
+        "18118358474231285",
+        "18120764531165466",
+        "18083716022758638",
+        "18033748823923687",
+        "18090269696569125",
+        "18184677847376820",
+        "18005949558050627",
+        "18086465105742819",
+        "17974379436216853",
+        "17942873925412378",
+        "17927144061459807"
       ],
       "arsenalwfc": [
         "18122987062789942",
