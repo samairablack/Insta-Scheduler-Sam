@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-27T20:53:33Z",
+    "last_ok": "2026-12-27T20:54:41Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -162,6 +162,16 @@
         "posted": "2026-12-27T20:30:43+0000",
         "result": "skipped: Arsenal's score is still 1, so this looks like a replay of a goal already posted",
         "state": "skipped"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-27T20:54:41Z",
+        "caption": "The points are shared in south London.",
+        "kind": "fulltime",
+        "link": "https://www.instagram.com/p/Dhd1OmND7oJ/",
+        "posted": "2026-12-27T20:54:01+0000",
+        "result": "looks like the full-time post: the full-time story goes out with arsenal.com's score as soon as the result is in",
+        "state": "info"
       }
     ],
     "pending": {},
@@ -199,7 +209,8 @@
         "18148744687720187",
         "18085372700568564",
         "18116891087235101",
-        "18009463242041144"
+        "18009463242041144",
+        "18439692274178752"
       ],
       "arsenalwfc": [
         "18122987062789942",
@@ -368,7 +379,8 @@
         "state": "posted",
         "variant": "A"
       },
-      "preview_hours": 3.0
+      "preview_hours": 3.0,
+      "result_post_seen_at": "2026-12-27T20:54:01Z"
     },
     "women-2026-12-16": {
       "finished_seen_at": "2026-12-17T01:24:21Z",
