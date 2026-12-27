@@ -423,22 +423,8 @@
     "day": "2026-12-27",
     "initialized": true,
     "pending": {},
-    "posted_today": 0,
+    "posted_today": 1,
     "recent": [
-      {
-        "at": "2026-12-25T01:16:24.248601+00:00",
-        "people": [
-          "crystal palace",
-          "from the vault",
-          "palace",
-          "vault"
-        ],
-        "source": "Arsenal FC",
-        "title": "From the vault: 7 classic wins at Crystal Palace",
-        "topics": [
-          "award"
-        ]
-      },
       {
         "at": "2026-12-26T06:39:08.428530+00:00",
         "people": [],
@@ -446,6 +432,17 @@
         "title": "Allen for Sansom: 1980's bizarre transfer saga",
         "topics": [
           "signing"
+        ]
+      },
+      {
+        "at": "2026-12-27T17:49:15.883617+00:00",
+        "people": [
+          "palace"
+        ],
+        "source": "Arsenal FC",
+        "title": "Team news: Dowman one of four changes for Palace trip",
+        "topics": [
+          "teamnews"
         ]
       }
     ],
@@ -1032,7 +1029,8 @@
       "https://www.nytimes.com/athletic/7880952/2026/12/27/transfer-tiers-goalkeepers-winter-window-latest-news/",
       "https://www.arsenal.com/news/every-premier-league-goal-scored-on-december-27-a5iqR1h286dr",
       "https://www.arsenal.com/feature/stuart-macfarlane-selects-his-favourite-photos-of-2026-aMs3I0b3o7V6",
-      "https://www.bbc.co.uk/sport/football/videos/cqd00eml9jg4o#0"
+      "https://www.bbc.co.uk/sport/football/videos/cqd00eml9jg4o#0",
+      "https://www.arsenal.com/news/team-news-dowman-one-of-four-changes-for-palace-trip-agjbH7m2SBqp"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1572,6 +1570,16 @@
       "state": "posted",
       "type": "preview",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-27T17:50:17Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/cf0dd273b9675eaba5e28e0e289ef718823e1f28/headline-https-www-arsenal-com-news-team-news-dowman-one-of-four-chan-1798393761.mp4",
+      "key": "https://www.arsenal.com/news/team-news-dowman-one-of-four-changes-for-palace-trip-agjbH7m2SBqp",
+      "label": "Team news: Dowman one of four changes for Palace trip",
+      "media_id": "18138564514764409",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -1591,7 +1599,7 @@
       "B": 0
     },
     "headline": {
-      "A": 44,
+      "A": 45,
       "B": 0
     },
     "preview": {
