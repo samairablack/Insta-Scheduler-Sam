@@ -27,7 +27,22 @@
       "font": "Oswald",
       "weight": 600,
       "size": 80,
-      "color": "#FFD3D3",
+      "color": "#FFFFFF",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": false
+    },
+    {
+      "text": "New text{away_team}",
+      "x": 580,
+      "y": 407,
+      "w": 427,
+      "h": 52,
+      "font": "Anton",
+      "weight": 400,
+      "size": 120,
+      "color": "#FFFFFF",
       "align": "center",
       "valign": "middle",
       "wrap": false,
@@ -35,5 +50,5 @@
     }
   ],
   "video": "templates/goal-video-1798338874921.mp4",
-  "updated": "2026-12-27T02:34:37.459Z"
+  "updated": "2026-12-27T02:36:57.633Z"
 }
