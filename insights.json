@@ -914,6 +914,15 @@
    "type": "fulltime-women",
    "variant": "A"
   },
+  "18028780337714839": {
+   "label": "s20261227-1000-z4nh",
+   "posted_at": "2026-12-27T15:00:50Z",
+   "snapshots": {},
+   "source": "scheduled",
+   "status": "collecting",
+   "type": "scheduled",
+   "variant": "A"
+  },
   "18032704358863078": {
    "competition": "UEFA Women's Champions League",
    "label": "Women: Internazionale vs Arsenal (UEFA Women's Champions League)",
@@ -1752,6 +1761,15 @@
    "source": "auto",
    "status": "missed",
    "type": "headline",
+   "variant": "A"
+  },
+  "18134187038478266": {
+   "label": "s20261230-1000-ejn5",
+   "posted_at": "2026-12-27T15:00:58Z",
+   "snapshots": {},
+   "source": "scheduled",
+   "status": "collecting",
+   "type": "scheduled",
    "variant": "A"
   },
   "18136328035702150": {

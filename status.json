@@ -1,10 +1,16 @@
 {
   "s20261227-1000-z4nh": {
     "attempts": 0,
-    "state": "pending"
+    "error": null,
+    "media_id": "18028780337714839",
+    "posted_at": "2026-12-27T15:00:50Z",
+    "state": "posted"
   },
   "s20261230-1000-ejn5": {
     "attempts": 0,
-    "state": "pending"
+    "error": null,
+    "media_id": "18134187038478266",
+    "posted_at": "2026-12-27T15:00:58Z",
+    "state": "posted"
   }
 }
