@@ -8,8 +8,8 @@ team's matches from Monday to Sunday, e.g. "DEC 16: INTER WOMEN (A)". A team wit
 matches that week gets no slide; with only one slide it's a normal single-image post.
 
 Each slide is drawn from its template (templates/feed-men.json, feed-women.json):
-a photo from the newest suitable arsenal.com article for that team, a light wash over
-it, your frame (a transparent PNG) and the live text. Fixtures come from arsenal.com's
+an Arsenal training or player photo from arsenal.com (never a match photo, which would
+show another opponent), cropped to keep the face in view, a light wash over it, your frame (a transparent PNG) and the live text. Fixtures come from arsenal.com's
 match data (football-data.org is the back-up for the men's team).
 
 The caption and the short team names live in settings.json (edited in the dashboard).
@@ -24,8 +24,7 @@ Usage:
 Environment variables (besides the Instagram/GitHub ones the other scripts use):
     FEED_WEEKDAY   day to post, 0 = Monday ... 6 = Sunday (default 0)
     FEED_TIME      UK time to post, HH:MM (default 09:00)
-    FEED_PHOTOS    "club" (default): each slide uses the photo of the newest arsenal.com article tagged
-                   for that team; "off": each slide uses the photo set in its template
+    FEED_PHOTOS    "club" (default): each slide uses a training or player photo from arsenal.com; "off": each slide uses the photo set in its template
 """
 from __future__ import annotations
 
@@ -45,6 +44,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arsenal_api  # noqa: E402
 import auto_stories as auto  # noqa: E402  (image hosting, football-data.org helpers)
 import insights  # noqa: E402  (settings.json)
+import photo_crop  # noqa: E402  (keeps faces in the picture)
 import post_stories as ig  # noqa: E402
 import render  # noqa: E402
 import webpage_news  # noqa: E402
@@ -56,7 +56,7 @@ SLIDES = (("men", "feed-men"), ("women", "feed-women"))
 FEED_WEEKDAY = int(os.environ.get("FEED_WEEKDAY") or 0)
 FEED_TIME = (os.environ.get("FEED_TIME") or "09:00").strip()
 PHOTOS = (os.environ.get("FEED_PHOTOS") or "club").strip().lower()
-# Best photo sizes to try, in order (portrait ones crop best to 4:5)
+# Photo sizes to try, in order, until one shows a face (portrait ones crop best to 4:5)
 RENDITIONS = ("portrait_large", "portrait", "large_9_16", "xxl_landscape", "landscape_1920_1080", "xl_landscape")
 MAX_ATTEMPTS = 3
 MAX_LINES = 4
@@ -75,6 +75,19 @@ DEFAULT_NAMES = {
 GRAPHIC_WORDS = re.compile(r"fixture|graphic|16x9|9x16|1x1|lineup|line-up|teamnews|team-news|matchday|crest|logo|"
                            r"badge|kit-|poster|ticket|sponsor|wallpaper|template|stats|score|result|motm|vote|"
                            r"quiz|predict|banner|promo|countdown|calendar|map|icon|placeholder", re.I)
+
+
+# Which articles have a suitable photo, judged by headline (and tags)
+MAX_PHOTO_TRIES = 8
+TRAINING = re.compile(r"\btrain(?:ing|s|ed)?\b|\bcolney\b|\bput through (?:their|its) paces\b", re.I)
+GALLERY_WORDS = re.compile(r"\bgaller(?:y|ies)\b|\b(?:shots|snaps|photos|pictures|images|pics)\b", re.I)
+NOT_TRAINING = re.compile(r"\btraining (?:wear|kit|top|range|collection|jacket)\b|\bshop\b|\bopen training tickets?\b|\bcoaching\b", re.I)
+PLAYER_PIECE = re.compile(r"\bsigns\b|\bcontract\b|\bnew deal\b|\bsit[- ]down\b|\binterview\b|\blong read\b", re.I)
+MATCH_WORDS = re.compile(
+    r"\d\s?[-–]\s?\d|\breport\b|\bhighlights\b|\bfull[- ]match\b|\breplay\b|\breact(?:s|ion)?\b|\breflects?\b|\bpreview\b|"
+    r"\bwins?\b(?! (?:award|player))|\bvictory\b|\bdefeat\b|\bbeat(?:ing)?\b|\bdraw(?:n)?\b|\bgoals?\b|\bteam news\b|\bbench cam\b|\baccess all areas\b|"
+    r"\bsupporters?\b|\bfans?\b|\btickets?\b|\bfpl\b|\bquiz\b|\bvault\b|\banalysed\b|\bhow to watch\b|\bpress conference\b|"
+    r"\bpodcast\b|\bpost-|\bu(?:18|21)s?\b", re.I)
 
 
 def log(msg: str) -> None:
@@ -103,6 +116,11 @@ def save_state(s: dict) -> None:
     s["weeks"] = {k: s["weeks"][k] for k in keep}
     s["posts"] = s["posts"][-40:]
     STATE_FILE.write_text(json.dumps(s, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def recent_photos(s: dict) -> set[str]:
+    """Photos used in the last weeks' posts, so they aren't repeated."""
+    return {p for w in s["weeks"].values() for p in w.get("photos") or []}
 
 
 def feed_settings() -> tuple[str, dict]:
@@ -195,39 +213,93 @@ def download_photo(url: str):
     return im if im.width >= 600 and im.height >= 600 else None
 
 
-def find_photos(teams: list[str], max_articles: int = 50) -> dict:
-    """{team: (PIL image, source url)}: the main photo of the newest arsenal.com article
-    tagged for each team, skipping designed graphics. Best effort."""
+def photo_rank(a: dict) -> int | None:
+    """How well an article's main photo suits a fixtures slide: 0 a training gallery, 1 other
+    training, 2 a player piece (new contract, interview). None: not suitable. Match articles are
+    never used, because their photos show whoever Arsenal played last."""
+    title = a.get("title") or ""
+    if MATCH_WORDS.search(title) or NOT_TRAINING.search(title):
+        return None
+    tags = " ".join(a.get("tags") or [])
+    if TRAINING.search(f"{title} {tags}"):
+        return 0 if GALLERY_WORDS.search(f"{title} {tags}") else 1
+    if PLAYER_PIECE.search(title) or "/long-read/" in (a.get("link") or ""):
+        return 2
+    return None
+
+
+def photo_key(url: str) -> str:
+    return (url or "").split("?")[0].rsplit("/", 1)[-1]
+
+
+def latest_articles() -> list[dict]:
+    """About a week of arsenal.com articles, newest first."""
+    try:
+        arts = arsenal_api.articles(150)
+        if arts:
+            return arts
+    except arsenal_api.ClubError:
+        pass
+    return arsenal_api.articles(50)  # the number the website itself asks for
+
+
+def best_version(a: dict, w: int, h: int):
+    """The article's main photo cropped to the slide: (picture, face visible, url), or None.
+    The club's own crops sometimes cut heads off, so other versions are tried until a face shows."""
+    first, tried = None, set()
+    for kind in RENDITIONS + ("promo",):
+        src = a["image"] if kind == "promo" else a["renditions"].get(kind)
+        if not src or src in tried or len(tried) >= 5:
+            continue
+        tried.add(src)
+        im = download_photo(src)
+        if im is None:
+            continue
+        pic, face = photo_crop.crop(im, w, h)
+        if face:
+            return pic, True, src
+        first = first or (pic, False, src)
+    return first
+
+
+def find_photos(teams: list[str], sizes: dict | None = None, avoid: set[str] | None = None) -> dict:
+    """{team: (picture, source url)}: an Arsenal training or player photo for each team, with a
+    face in view if possible, and not one used in recent weeks (avoid). Best effort."""
     found: dict = {}
     if PHOTOS != "club":
         log("   club photos are off (FEED_PHOTOS); each slide uses the photo set in its template")
         return found
     try:
-        arts = arsenal_api.articles(max_articles)
+        arts = latest_articles()
     except arsenal_api.ClubError as e:
         log(f"⚠️  Couldn't read arsenal.com's articles for photos ({e}); using the templates' own photos")
         return found
-    used: set[str] = set()
-    for a in arts:
-        team = a["team"]
-        if team not in teams or team in found or not a["image"] or is_graphic(a["image"]):
-            continue
-        key = a["image"].rsplit("/", 1)[-1]
-        if key in used:
-            continue
-        for kind in RENDITIONS + ("promo",):
-            src = a["image"] if kind == "promo" else a["renditions"].get(kind)
-            im = download_photo(src) if src else None
-            if im is not None:
-                found[team] = (im, src)
-                used.add(key)
-                log(f"   photo for the {team}'s slide: {src} (from \"{a['title']}\")")
+    used = set(avoid or ())
+    for team in teams:
+        w, h = (sizes or {}).get(team) or (1080, 1350)
+        options = []
+        for a in arts:
+            rank = photo_rank(a) if a["team"] == team and a["image"] and not is_graphic(a["image"]) else None
+            if rank is not None and photo_key(a["image"]) not in used:
+                options.append((rank, a))
+        options.sort(key=lambda o: o[0])  # keeps newest first within each kind
+        log(f"   {team}: {len(options)} training or player photo(s) among {len(arts)} arsenal.com articles")
+        best = None
+        for rank, a in options[:MAX_PHOTO_TRIES]:
+            v = best_version(a, w, h)
+            if v is None:
+                continue
+            if v[1]:
+                best = (v, a)
                 break
-        if all(t in found for t in teams):
-            break
-    for t in teams:
-        if t not in found:
-            log(f"   no suitable arsenal.com photo found for the {t}'s slide; using its template's photo")
+            best = best or (v, a)
+        if not best:
+            log(f"   no suitable arsenal.com photo found for the {team}'s slide; using its template's photo")
+            continue
+        (pic, face, src), a = best
+        found[team] = (pic, src, photo_key(a["image"]))
+        used.add(photo_key(a["image"]))
+        log(f"   photo for the {team}'s slide: {src} (from \"{a['title']}\"{'' if face else '; no clear face found'})")
     return found
 
 
@@ -244,7 +316,8 @@ def enabled_slides(include_off: bool = False) -> list[tuple[str, str, dict]]:
 
 
 def build(monday: date, sunday: date, include_off: bool = False,
-          allow_partial: bool = False) -> tuple[list[tuple[str, bytes]], str, str]:
+          allow_partial: bool = False, avoid: set[str] | None = None,
+          photos_used: list[str] | None = None) -> tuple[list[tuple[str, bytes]], str, str]:
     """Render this week's slides. Returns ([(file name, jpeg)], caption, label).
     allow_partial: if one team's fixtures can't be read, post the other team's slide anyway."""
     caption_tpl, names = feed_settings()
@@ -263,11 +336,13 @@ def build(monday: date, sunday: date, include_off: bool = False,
         slides.append((team, key, tpl, slide_data(team, ms, monday, sunday, names)))
     if not slides:
         return [], "", ""
-    photos = find_photos([t for t, *_ in slides])
+    photos = find_photos([t for t, *_ in slides], {t: render.size_of(tpl) for t, _, tpl, _ in slides}, avoid)
+    if photos_used is not None:
+        photos_used.extend(p[2] for p in photos.values())
     images = []
     for team, key, tpl, data in slides:
         log(f"   {team}'s slide: " + " | ".join(data["fixture_lines"].split("\n")))
-        photo = (photos.get(team) or (None, None))[0]
+        photo = (photos.get(team) or (None,))[0]
         images.append((f"{key}-{monday.isoformat()}-{int(time.time())}.jpg", render.render_jpeg(tpl, data, photo=photo)))
     caption = caption_text(caption_tpl, [(t, d) for t, _, _, d in slides], monday, sunday)
     label = f"Fixtures this week ({slides[0][3]['week']}): " + ", ".join(
@@ -325,13 +400,15 @@ def run() -> int:
             images, caption, label = [], rec["caption"], rec["label"]
         else:
             # after 3 hours of trying, post whatever slides can be made
-            images, caption, label = build(monday, sunday, allow_partial=now >= start + timedelta(hours=3))
+            used: list[str] = []
+            images, caption, label = build(monday, sunday, allow_partial=now >= start + timedelta(hours=3),
+                                           avoid=recent_photos(state), photos_used=used)
             if not images:
                 rec["state"] = "nothing"
                 log("   no matches this week for the slides that are turned on; nothing to post")
                 save_state(state)
                 return 0
-            rec.update(caption=caption, label=label)
+            rec.update(caption=caption, label=label, photos=used)
         publish(images, caption, rec)
     except (arsenal_api.ClubError, auto.DataError) as e:
         log(f"   ⚠️  {e}; will try again next run")
@@ -367,7 +444,7 @@ def test(next_week: bool, post: bool) -> int:
     log(f"Test feed post for {monday:%a %d %b} – {sunday:%a %d %b} "
         f"(templates that are off are included in the test)")
     try:
-        images, caption, label = build(monday, sunday, include_off=True)
+        images, caption, label = build(monday, sunday, include_off=True, avoid=recent_photos(load_state()))
     except (arsenal_api.ClubError, auto.DataError) as e:
         log(f"❌ {e}")
         return 1

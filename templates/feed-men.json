@@ -9,7 +9,7 @@
     "opacity": 0.35
   },
   "overlay": "templates/feed-frame.png",
-  "background": "templates/feed-men.jpg",
+  "background": "templates/feed-backup.jpg",
   "boxes": [
     {
       "kind": "rect",
