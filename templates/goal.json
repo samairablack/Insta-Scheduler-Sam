@@ -35,20 +35,20 @@
     },
     {
       "text": "New text{away_team}",
-      "x": 580,
-      "y": 407,
-      "w": 427,
-      "h": 52,
-      "font": "Anton",
-      "weight": 400,
-      "size": 120,
-      "color": "#FFFFFF",
-      "align": "center",
+      "x": 584,
+      "y": 400,
+      "w": 442,
+      "h": 70,
+      "font": "Inter",
+      "weight": 700,
+      "size": 128,
+      "color": "#FA3234",
+      "align": "left",
       "valign": "middle",
       "wrap": false,
       "upper": false
     }
   ],
   "video": "templates/goal-video-1798338874921.mp4",
-  "updated": "2026-12-27T02:36:57.633Z"
+  "updated": "2026-12-27T02:38:22.310Z"
 }
