@@ -1,0 +1,58 @@
+name: Test a birthday or milestone post
+
+on:
+  workflow_dispatch:
+    inputs:
+      player:
+        description: "Player's name, as in birthdays.csv (empty = the next 5 birthdays)"
+        type: string
+        default: ""
+      milestone:
+        description: "For a milestone post: what they reached, e.g. 200 appearances (empty = birthday post)"
+        type: string
+        default: ""
+      post:
+        description: "Actually post it to Instagram? Needs a player. (unticked = only make the images and print their links)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-stories
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Make the post
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNT: ${{ vars.IG_ACCOUNT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TIMEZONE: ${{ vars.TIMEZONE }}
+          CLUB_APP_VERSION: ${{ vars.CLUB_APP_VERSION }}
+          PLAYER: ${{ inputs.player }}
+          MILESTONE: ${{ inputs.milestone }}
+          POST: ${{ inputs.post && '--post' || '' }}
+        run: |
+          if [ -n "$PLAYER" ] && [ -n "$MILESTONE" ]; then
+            python scripts/birthday_posts.py --test-milestone "$PLAYER" "$MILESTONE" $POST
+          else
+            python scripts/birthday_posts.py --test "$PLAYER" $POST
+          fi
+      - name: Save the history (only when posted)
+        if: inputs.post
+        run: |
+          if git diff --quiet -- feed_state.json; then exit 0; fi
+          git config user.name "story-scheduler[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed_state.json && git commit -m "Birthday post test" && git pull --rebase --quiet && git push --quiet

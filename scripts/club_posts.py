@@ -69,7 +69,7 @@ RESULT_POST_AFTER = timedelta(minutes=100)
 # half 👊"). Once the match data says it's half-time, wait this long for a post, then use the data.
 HALFTIME_WAIT = timedelta(minutes=2)
 HALFTIME_LATEST = timedelta(minutes=75)   # after kick-off: too late for a half-time story
-GOAL_WAIT = timedelta(seconds=float(os.environ.get("CLUB_GOAL_WAIT_SECONDS") or 90))
+GOAL_WAIT = timedelta(seconds=float(os.environ.get("CLUB_GOAL_WAIT_SECONDS") or 300))
 LIVE_SCORE_ON = (os.environ.get("LIVE_SCORE_GOALS") or "on").strip().lower() not in ("off", "0", "false", "no")
 CHECK_EVERY = 60          # seconds between Instagram checks in live mode
 FULL_PASS_EVERY = 300     # seconds between the bot's normal jobs in live mode
@@ -129,7 +129,7 @@ STOP = {"Goal", "Goals", "Arsenal", "Gunners", "Gooners", "Half", "Time", "Full"
         "We", "Our", "The", "It", "Its", "Get", "Come", "On", "Let", "Lets", "Yes", "Wow", "Into", "Over", "Back",
         "Subs", "Substitutes", "Bench", "Starting", "Line", "Up", "Lineup", "Coyg", "Women", "Men", "Champions",
         "League", "Premier", "Cup", "Super", "And", "For", "With", "Is", "Are", "That", "This", "From", "Kick",
-        "Off", "Two", "One", "Three", "Him", "Her", "She", "He", "Game", "Match", "Today", "Tonight", "Final"}
+        "Off", "Captain", "Skipper", "What", "Two", "One", "Three", "Him", "Her", "She", "He", "Game", "Match", "Today", "Tonight", "Final"}
 
 
 def known_names() -> list[str]:
@@ -151,23 +151,88 @@ def known_names() -> list[str]:
     return list(dict.fromkeys(out))
 
 
+# Who scored, from sentences like "Odegaard with a superb pass to find Havertz who slots it in!":
+# the words around each name say whether that player scored or made the goal.
+_ADJ = r"(?:[\w-]+ ){0,3}"
+_BEFORE = [  # text just before the name -> points
+    (re.compile(r"(?:finish|header|strike|goal|effort|volley|penalty|scored|headed (?:in|home)|slotted (?:in|home)|converted|finished(?: off)?)"
+                r"\s+(?:by|from|for)\s+$", re.I), 3),
+    (re.compile(r"(?:\bfinds?|\bfound|\bfeeds?|\bfed|\bto|\bfor|\bsets? up|\bpick(?:s|ed)? out|\breleases?d?|\bteed? up|\btees up|"
+                r"\bplay(?:s|ed)? in)\s+$", re.I), 2),
+    (re.compile(r"(?:assist\w*|set up|teed up|created|supplied|provided|cross|pass|corner|ball|delivery|work)\s*(?:by|from|:|-)?\s*$|"
+                r"\b(?:thanks to|courtesy of|from|after)\s+$|🅰️?\s*:?\s*$", re.I), -4),
+]
+_AFTER = [  # text just after the name -> points
+    (re.compile(rf"[ ,]{{0,3}}(?:who |then |and )?(?:deliver|cross|finds?\b|found|feeds?\b|sets? up|tees? up|pick(?:s|ed)? out|squares?\b|"
+                rf"releases?\b|plays?\b|pass|assists|assisted|turns? provider|cuts? it back|slides? (?:in|it to)|whips? in|"
+                rf"with (?:a|an|the|his|her|another) {_ADJ}(?:pass|cross|assist|ball|corner|delivery|cut-?back|flick-?on))", re.I), -4),
+    (re.compile(rf"\W{{0,3}}(?:who |to |then |and |\w+ly |is there to |rises to |steps up to )*(?:scor|slot|finish|heads?\b|nods?\b|nets?\b|strikes?\b|"
+                rf"fires?\b|taps?\b|convert|restor|doubl|makes? (?:it|no mistake)|thump|rifl|curl|smash|volley|power|bur(?:y|ies)|puts?\b|"
+                rf"gives?\b|gets?\b|grabs?\b|bags?\b|pok(?:e|es)\b|prod|sweep|drill|lash|steer|guid|strok|rolls?\b|blast|dink|chip|lifts?\b|"
+                rf"turns? (?:it|home|in)|equalis|levels?\b|seals?\b|adds?\b|opens?\b|breaks?\b|extends?\b|wins? it|pounc|is on target|"
+                rf"with (?:a|an|the|his|her|another) {_ADJ}(?:finish|header|strike|goal|volley|penalty|free[- ]kick|effort|shot|opener|winner|equaliser))",
+                re.I), 3),
+    (re.compile(r"\s*(?:!|\(\d|\d{1,3}['’′]|$|\n|⚽)"), 1),
+]
+_OWN_MAKING = re.compile(r"\s+(?:cross|pass|ball|corner|delivery|assist|flick|lay-?off|cut-?back|through ball|knock-?down)", re.I)
+_OWN_GOAL = re.compile(r"\bown[- ]goal\b", re.I)
+
+
+def fold(text: str) -> str:
+    """'Ødegaard', 'Gyökeres' -> 'Odegaard', 'Gyokeres', so a name matches however it's typed."""
+    text = text.translate(str.maketrans("ØøĐđŁłß", "OoDdLls")).replace("’", "'")
+    return "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c))
+
+
 def find_scorer(caption: str, names: list[str]) -> str:
-    up = caption.upper()
-    for n in names:  # full name, then surname
-        if n.upper() in up:
-            return n
+    """The goalscorer named in a caption, or "" when it isn't clear (better no name than the wrong one)."""
+    text = fold(plain(caption))
+    if _OWN_GOAL.search(text):
+        return "Own goal"
+    capitals = not any(c.islower() for c in text)                    # "SAKA MAKES IT TWO!"
+    if capitals:
+        text = re.sub(r"^(\W*)(\w)(.*)", lambda m: m[1] + m[2] + m[3].lower(), text, count=1, flags=re.S)
+    by_surname = {}
     for n in names:
-        last = n.split()[-1]
-        if len(last) > 2 and re.search(rf"\b{re.escape(last.upper())}\b", up):
-            return n
-    text = caption if any(c.islower() for c in caption) else caption.title()
-    after = re.split(RX["goal"].pattern, text, maxsplit=1, flags=re.I)
-    for chunk in ([after[1]] if len(after) > 1 else []) + [text]:
-        for m in NAME.finditer(chunk):
-            words = [w for w in re.split(r"[ -]", m.group(0)) if w]
-            if words and words[0].strip("'’.") not in STOP:
-                return m.group(0).strip("'’.-")
-    return ""
+        by_surname.setdefault(fold(n).split()[-1].lower(), n)
+    found: list[tuple[int, int, str]] = []          # start, end, name
+    for m in NAME.finditer(text):
+        name, start = re.sub(r"['’.-]+$", "", re.sub(r"'s\b.*$", "", m.group(0))), m.start()
+        while name and name.split()[0].split("-")[0] in STOP:       # "Captain Odegaard", "The White"
+            first = name.split()[0]
+            name, start = name[len(first):].lstrip(), start + len(first) + 1
+        if name:
+            found.append((start, start + len(name), name))
+    for surname in by_surname:                                       # known players, also in CAPITALS
+        for m in re.finditer(rf"\b{re.escape(surname)}\b", text, re.I) if len(surname) > 2 else ():
+            if ((capitals or m.group(0)[0].isupper()) and not any(a <= m.start() < b for a, b, _ in found)):
+                found.append((m.start(), m.end(), m.group(0).title()))
+    points: dict[str, int] = {}
+    shown: dict[str, str] = {}
+    for start, end, name in sorted(found):
+        before, after = text[max(0, start - 45):start], text[end:end + 70]
+        key = name.split()[-1].lower()
+        if after.startswith("'s"):
+            rest = after[2:]
+            if _OWN_MAKING.match(rest) or re.search(r"\b(?:home|from|onto|after|to|meets?|converts?|in)\s+$", before, re.I):
+                p = -4
+            else:
+                p = 2
+        else:
+            p = next((v for rx, v in _BEFORE if rx.search(before)), 0) + next((v for rx, v in _AFTER if rx.match(after)), 0)
+            if RX["goal"].search(before[-12:]):
+                p += 1                                               # "GOAL! Saka ..."
+        points[key] = points.get(key, 0) + p
+        if len(name) > len(shown.get(key, "")):
+            shown[key] = name
+    best = sorted(points.items(), key=lambda x: -x[1])
+    if best and best[0][1] <= 0:                                     # nothing says who scored: only a known,
+        best = [b for b in best if b[0] in by_surname and b[1] == 0]  # lone player is safe to name
+        if len(best) != 1 or len([k for k in points if k in by_surname]) != 1:
+            return ""
+    if not best or (len(best) > 1 and best[0][1] == best[1][1]):
+        return ""
+    return by_surname.get(best[0][0]) or shown[best[0][0]]
 
 
 def find_lineup(caption: str, names: list[str]) -> tuple[list[str], list[str]]:
@@ -252,7 +317,8 @@ def story_data(m: dict, kind: str, fields: dict, caption: str, names: list[str])
     d["minute"] = fields.get("minute", "")
     if kind == "goal":
         scorer = find_scorer(caption, names)
-        d.update(scorer=scorer, scorer_surname=scorer.split()[-1] if scorer else "")
+        surname = scorer if scorer == "Own goal" else (scorer.split() or [""])[-1]
+        d.update(scorer=scorer or "GOAL", scorer_surname=surname)
         d["score_line"] = f"{d['home_short']} {d['score']} {d['away_short']}" if d.get("score") else ""
     if kind == "lineup":
         xi, bench = find_lineup(caption, names)
@@ -458,7 +524,7 @@ def check_club_posts(state: dict, matches: list[dict], names: list[str] | None =
             rec["source"] = f"@{account}"
             label = auto.match_label(m, data, "fulltime" if kind in ("halftime", "fulltime") else "preview")
             if kind == "goal":
-                label = f"Goal{': ' + data['scorer'] if data.get('scorer') else ''}{' ' + data['minute'] if data.get('minute') else ''}, {label}"
+                label = f"Goal{': ' + data['scorer'] if data.get('scorer_surname') else ''}{' ' + data['minute'] if data.get('minute') else ''}, {label}"
             elif kind == "lineup":
                 label = f"Team line-up: {label}"
             meta = {"match_id": mid, "competition": data["competition"], "team": team, "source": "instagram"}
@@ -519,9 +585,10 @@ def _live_club_match(m: dict) -> dict | None:
     return None
 
 
-def check_live_score(state: dict, matches: list[dict], names: list[str] | None = None) -> bool:
+def check_live_score(state: dict, matches: list[dict], names: list[str] | None = None, post: bool = True) -> bool:
     """Post a goal story when arsenal.com's live score shows Arsenal scoring, unless the club's
-    own post covers it first. Returns True if a final error happened."""
+    own post covers it first. post=False only notes the score, so the club's posts can be read
+    before deciding. Returns True if a final error happened."""
     had_final_error = False
     if not LIVE_SCORE_ON:
         return False
@@ -565,7 +632,7 @@ def check_live_score(state: dict, matches: list[dict], names: list[str] | None =
                                 "result": f"Arsenal scored ({ours}-{theirs}): waiting up to "
                                           f"{int(GOAL_WAIT.total_seconds())}s for the club's post with the scorer"})
                 continue
-        if not pending or now < auto.parse_utc(pending["seen_at"]) + GOAL_WAIT:
+        if not post or not pending or now < auto.parse_utc(pending["seen_at"]) + GOAL_WAIT:
             continue
         # the club hasn't posted (or the bot can't read it): post from the score alone
         ours, theirs = max(ours, pending["ours"]), theirs
@@ -659,10 +726,12 @@ def save_and_sync() -> None:
 
 def full_pass() -> None:
     """The bot's normal 5-minute jobs."""
+    import birthday_posts
     import feed_posts
     import insights
     import player_posts
     for name, fn in (("auto stories", auto.run), ("player posts", player_posts.run), ("feed post", feed_posts.run),
+                     ("birthday posts", birthday_posts.run),
                      ("scheduled stories", ig.run), ("insights", insights.collect)):
         try:
             fn()
@@ -702,7 +771,7 @@ def live() -> int:
             if names is None:
                 names = known_names()
             state = auto.load_state()
-            check_live_score(state, watching, names)   # first: sets the starting score if we joined mid-match
+            check_live_score(state, watching, names, post=False)   # first: notes the score (and where we joined)
             check_club_posts(state, watching, names)
             check_live_score(state, watching, names)   # again: posts from the score if the club hasn't
             check_half_time(state, watching)           # the same for half-time

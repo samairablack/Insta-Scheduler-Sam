@@ -1,0 +1,63 @@
+{
+  "name": "Career milestone post",
+  "enabled": false,
+  "width": 1080,
+  "height": 1080,
+  "photo": "player",
+  "photo_area": {
+    "x": 235,
+    "y": 83,
+    "w": 675,
+    "h": 600
+  },
+  "background": "templates/birthday.jpg",
+  "overlay": "templates/birthday-frame.png",
+  "boxes": [
+    {
+      "text": "{milestone}",
+      "x": 75,
+      "y": 690,
+      "w": 442,
+      "h": 92,
+      "font": "Gunner Grunge",
+      "weight": 400,
+      "size": 78,
+      "color": "#A00000",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": true
+    },
+    {
+      "text": "{name}",
+      "x": 594,
+      "y": 757,
+      "w": 456,
+      "h": 104,
+      "font": "Gunner Grunge",
+      "weight": 400,
+      "size": 90,
+      "color": "#FFFFFF",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": true,
+      "rotate": -6.3
+    },
+    {
+      "text": "{message}",
+      "x": 64,
+      "y": 893,
+      "w": 800,
+      "h": 166,
+      "font": "Poppins",
+      "weight": 400,
+      "size": 36,
+      "color": "#FFFFFF",
+      "align": "left",
+      "valign": "top",
+      "wrap": true,
+      "upper": false
+    }
+  ]
+}

@@ -9,6 +9,7 @@ Every run (every ~5 minutes in GitHub Actions) this checks:
         (also covers the men's league matches if football-data.org is unavailable)
       - opponent : club logos and match details, from noon the day before
       - preview  : posted PREVIEW_HOURS (default 3) before kick-off
+      - branches1, branches2 : the Branch List, 2 hours before every men's match, all competitions
       - halftime : posted while the match is paused at half-time
       - fulltime : posted once the match is officially finished
       - table    : league table around Arsenal, once the table includes the result
@@ -71,7 +72,8 @@ ROOT = Path(__file__).resolve().parent.parent
 STATE_FILE = ROOT / "auto_state.json"
 MATCH_TYPES = ("opponent", "preview", "halftime", "fulltime")
 CLUB_TYPES = ("goal", "lineup")  # made from the club's own Instagram posts (scripts/club_posts.py)
-MEN_TYPES = MATCH_TYPES + ("headline", "playerpost") + ("table",) + CLUB_TYPES
+BRANCH_TYPES = ("branches1", "branches2")   # the Branch List pictures, before every men's match
+MEN_TYPES = BRANCH_TYPES + MATCH_TYPES + ("headline", "playerpost") + ("table",) + CLUB_TYPES
 # playerpost: a player's own Instagram post as a story card (scripts/player_posts.py)
 WOMEN_SUFFIX = "-women"
 WOMEN_TYPES = tuple(k + WOMEN_SUFFIX for k in MATCH_TYPES + ("table",) + CLUB_TYPES)
@@ -99,6 +101,7 @@ TZ = ZoneInfo(os.environ.get("TIMEZONE") or "America/Toronto")
 UK = ZoneInfo("Europe/London")
 EASTERN = ZoneInfo("America/New_York")
 PREVIEW_HOURS = float(os.environ.get("PREVIEW_HOURS") or 3)
+BRANCH_HOURS = 2     # the Branch List goes out this many hours before kick-off ("branch_hours" in settings.json)
 OPPONENT_HOUR = 12   # the opponent preview goes out from this hour (TIMEZONE) the day before the match;
                      # change it with "opponent_hour" in settings.json
 MAX_NEWS_PER_RUN = int(os.environ.get("MAX_NEWS_PER_RUN") or 3)
@@ -287,7 +290,7 @@ def match_data(m: dict, kind: str) -> dict:
     ko = parse_utc(m["utcDate"])
     ko_local, ko_uk, ko_et = ko.astimezone(TZ), ko.astimezone(UK), ko.astimezone(EASTERN)
     comp = m.get("competition") or {}
-    h, a, pens = match_scores(m, kind) if kind not in ("preview", "opponent") else (None, None, "")
+    h, a, pens = match_scores(m, kind) if kind not in ("preview", "opponent") + BRANCH_TYPES else (None, None, "")
     d = {
         "competition": comp.get("name", ""),
         "home_team": home.get("name", ""), "away_team": away.get("name", ""),
@@ -334,6 +337,14 @@ def table_label(m: dict, tdata: dict) -> str:
     return f"Women: {label}" if team_of(m) == "women" else label
 
 
+def branch_lead() -> timedelta:
+    try:
+        hours = float(insights.load_settings().get("branch_hours") or BRANCH_HOURS)
+    except (TypeError, ValueError):
+        hours = BRANCH_HOURS
+    return timedelta(hours=max(0.25, min(24, hours)))
+
+
 def opponent_window(ko: datetime) -> tuple[datetime, datetime]:
     """When the opponent preview may go out: from OPPONENT_HOUR to midnight, the day before the match."""
     try:
@@ -351,6 +362,8 @@ def due_match_story(m: dict, kind: str, now: datetime, preview_hours: float = PR
     if kind == "opponent":
         start, end = opponent_window(ko)
         return status in ("SCHEDULED", "TIMED") and start <= now < min(end, ko)
+    if kind in BRANCH_TYPES:
+        return status in ("SCHEDULED", "TIMED") and ko - branch_lead() <= now < ko
     if kind == "preview":
         return status in ("SCHEDULED", "TIMED") and ko - timedelta(hours=preview_hours) <= now < ko
     if kind == "halftime":
@@ -951,7 +964,7 @@ def run() -> int:
 
     # ---- matches (men's and women's teams) ----
     for team in TEAMS:
-        match_kinds = [b for b in MATCH_TYPES if kind_for(b, team) in kinds]
+        match_kinds = [b for b in (BRANCH_TYPES if team == "men" else ()) + MATCH_TYPES if kind_for(b, team) in kinds]
         table_on = kind_for("table", team) in kinds
         if not (match_kinds or table_on):
             continue
@@ -1087,6 +1100,11 @@ def check() -> int:
     except arsenal_api.ClubError as e:
         log(f"❌ arsenal.com articles: {e}")
         ok = False
+    try:
+        import birthday_posts
+        birthday_posts.check()
+    except Exception as e:  # noqa: BLE001 - never let this stop the other checks
+        log(f"⚠️  Birthday posts: {e}")
     items = fetch_news()
     if items:
         add_page_details(items[-1])
@@ -1158,7 +1176,7 @@ def test(kind: str, post: bool) -> int:
                                              if news_filter.NEWS_PHOTOS == "club" else ("", ""))
         data, label = news_data(it), it["title"]
     else:
-        if base in ("preview", "opponent"):
+        if base in ("preview", "opponent") + BRANCH_TYPES:
             ms = [m for m in gather_matches(team, 0, 30) if m.get("status") in ("SCHEDULED", "TIMED")]
             m = ms[0] if ms else None
         else:

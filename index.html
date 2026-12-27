@@ -266,7 +266,9 @@
     <p class="hint hidden" id="feedHint">"Fixtures this week" goes to your feed every <strong>Monday at 9:00 AM UK time</strong>
       as one carousel: the men's slide, then the women's. Each slide lists that team's matches from Monday to Sunday, over
       the photo of the newest arsenal.com article for that team (or the slide's own photo if none suits). A team with
-      no matches that week is left out. The photo in the preview is only an example.</p>
+      no matches that week is left out. The photo in the preview is only an example.
+      <strong>Birthday posts</strong> go out at 9:00 AM Toronto time for everyone in <code>birthdays.csv</code>;
+      legends need a photo in the <code>player-photos</code> folder.</p>
     <div class="cards" id="autoCards"></div>
     <div id="feedExtras" class="hidden" style="margin-top:14px">
       <div class="feed-grid">
@@ -279,6 +281,10 @@
         <button class="btn primary small" id="feedSave">Save caption and names</button>
         <span class="muted" style="font-size:13px">Common ones (Inter, Tottenham, Man United…) are built in; add or change any here.</span>
       </div>
+      <details style="margin-top:14px" open>
+        <summary>Coming birthdays <span id="birthdayCount"></span></summary>
+        <div class="list" id="birthdayList"></div>
+      </details>
       <details style="margin-top:14px" open>
         <summary>Recent feed posts <span id="feedCount"></span></summary>
         <div class="list" id="feedHistory"></div>
@@ -484,9 +490,10 @@
     drafts: [], previews: new Map(), busy: false, connected: false,
     templates: {}, auto: {}, autoKey: "", insights: {}, appSettings: {}, tplCache: new Map(),
   };
-  const MEN_TYPES = ["opponent", "preview", "lineup", "goal", "halftime", "fulltime", "table"];
-  const WOMEN_TYPES = MEN_TYPES.map(t => `${t}-women`);
-  const FEED_TYPES = ["feed-men", "feed-women"];
+  const MEN_TYPES = ["opponent", "preview", "branches1", "branches2", "lineup", "goal", "halftime", "fulltime", "table"];
+  const WOMEN_TYPES = MEN_TYPES.filter(t => !t.startsWith("branches")).map(t => `${t}-women`);
+  const PERSON_TYPES = ["birthday", "milestone"];
+  const FEED_TYPES = ["feed-men", "feed-women", ...PERSON_TYPES];
   const AUTO_TYPES = [...MEN_TYPES, "headline", "playerpost", ...WOMEN_TYPES, ...FEED_TYPES];
   const AUTO_TABS = { men: MEN_TYPES, women: WOMEN_TYPES, news: ["headline", "playerpost"], feed: FEED_TYPES };
 
@@ -820,9 +827,13 @@
     try {
       if (!s.branch) { const info = await gh(repo()); s.branch = info.default_branch; saveSettings(); }
       const sha = await headSha();
-      const [csv, st, auto, ins, sets, listing, feed] = await Promise.all([readText("schedule.csv", sha), readText("status.json", sha),
+      const [csv, st, auto, ins, sets, listing, feed, bdays, pics] = await Promise.all([readText("schedule.csv", sha), readText("status.json", sha),
         readText("auto_state.json", sha), readText("insights.json", sha), readText("settings.json", sha),
-        gh(repo(`/contents/templates?ref=${enc(sha)}`)).catch(() => []), readText("feed_state.json", sha)]);
+        gh(repo(`/contents/templates?ref=${enc(sha)}`)).catch(() => []), readText("feed_state.json", sha),
+        readText("birthdays.csv", sha), gh(repo(`/contents/player-photos?ref=${enc(sha)}`)).catch(() => [])]);
+      const [bh = [], ...br] = parseCSV((bdays || "").replace(/^\uFEFF/, ""));
+      state.birthdays = br.map(r => Object.fromEntries(bh.map((k, i) => [k.trim().toLowerCase(), (r[i] ?? "").trim()]))).filter(p => p.name);
+      state.playerPhotos = (Array.isArray(pics) ? pics : []).map(f => slugName(f.name.replace(/\.[^.]+$/, "")));
       try { state.feed = JSON.parse(feed || "{}"); } catch (e) { state.feed = {}; }
       const parsed = csvToObjects(csv);
       state.header = parsed.header; state.rows = parsed.rows; state.headSha = sha;
@@ -942,6 +953,8 @@
 
   // ================= Auto stories & templates =================
   const TYPE_INFO = {
+    branches1: { name: "Branch List 1", when: "2 hours before every match, all competitions" },
+    branches2: { name: "Branch List 2", when: "2 hours before every match, right after Branch List 1" },
     opponent: { name: "Opponent preview", when: "From noon the day before the match" },
     preview: { name: "Matchday preview", when: "3 hours before kick-off" },
     lineup: { name: "Team line-up", when: "When @arsenal posts the team news" },
@@ -956,6 +969,8 @@
     when: t === "table" ? "After Women's Super League matches" : TYPE_INFO[t].when.replace("@arsenal", "@arsenalwfc") };
   TYPE_INFO["feed-men"] = { name: "Fixtures this week: men's slide", when: "Mondays 9:00 AM UK, first slide of the carousel" };
   TYPE_INFO["feed-women"] = { name: "Fixtures this week: women's slide", when: "Mondays 9:00 AM UK, second slide" };
+  TYPE_INFO.birthday = { name: "Birthday post", when: "9:00 AM Toronto time on a player's birthday (men, women and legends)" };
+  TYPE_INFO.milestone = { name: "Career milestone post", when: "When arsenal.com reports a player's round number of games, goals, assists or clean sheets" };
   const baseType = k => k.replace(/-b$/, "");
   const MATCH_SAMPLE = {
     competition: "Premier League", matchday: "Matchday 17", home_team: "Arsenal FC", away_team: "Chelsea FC",
@@ -966,6 +981,8 @@
   };
   const SAMPLE = {
     opponent: { ...MATCH_SAMPLE },
+    branches1: { ...MATCH_SAMPLE },
+    branches2: { ...MATCH_SAMPLE },
     preview: { ...MATCH_SAMPLE },
     halftime: { ...MATCH_SAMPLE, home_score: "1", away_score: "0", score: "1–0", arsenal_score: "1", opponent_score: "0" },
     fulltime: { ...MATCH_SAMPLE, home_score: "2", away_score: "1", score: "2–1", arsenal_score: "2", opponent_score: "1",
@@ -1010,10 +1027,15 @@
     fixture_count: "2", fixture_lines: "DEC 16: CRYSTAL PALACE (H)\nDEC 20: MAN UNITED (H)" };
   SAMPLE["feed-women"] = { ...FEED_SAMPLE, team: "Arsenal Women", fixture_1: "DEC 16: INTER WOMEN (A)", fixture_2: "",
     fixture_count: "1", fixture_lines: "DEC 16: INTER WOMEN (A)" };
+  SAMPLE.birthday = { name: "ALEXIS SANCHEZ", full_name: "Alexis Sánchez", message: "You were there when we needed you the most, you gave us hope and 80 goals! "
+    + "Once a gunner, always a gunner.", age: "38" };
+  SAMPLE.milestone = { milestone: "200 games", name: "FRIDA MAANUM", full_name: "Frida Maanum",
+    message: "200 appearances in Arsenal colours! Thank you for every single one of them. Congratulations, Frida, here's to many more!" };
   // [file, variable weight?] — must match FONTS in scripts/render.py
   const FONTS = { "Anton": ["Anton-Regular.ttf", false], "Bebas Neue": ["BebasNeue-Regular.ttf", false],
     "Archivo Black": ["ArchivoBlack-Regular.ttf", false], "Oswald": ["Oswald-Variable.ttf", true],
-    "Montserrat": ["Montserrat-Variable.ttf", true], "Inter": ["Inter-Variable.ttf", true] };
+    "Montserrat": ["Montserrat-Variable.ttf", true], "Inter": ["Inter-Variable.ttf", true],
+    "Poppins": ["Poppins-Regular.ttf", false], "Gunner Grunge": ["GunnerGrunge-Regular.ttf", false] };
   const LINE_HEIGHT = 1.08, MIN_SIZE = 14;
   let CW = 1080, CH = 1920;  // the editor's canvas; set from each template when it opens
   const tplW = t => t.width || 1080, tplH = t => t.height || 1920;
@@ -1084,6 +1106,11 @@
       w: d * 0.74, h: d * 0.6, font: "Bebas Neue", size: Math.round(d * 0.3), line_height: 0.9, color: "#C8282B", wrap: true, upper: true }, {});
   }
   function drawBox(ctx, box, data) {
+    if (box.rotate) {  // tilted text, turned around the middle of its box
+      const cx = box.x + box.w / 2, cy = box.y + box.h / 2;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(box.rotate * Math.PI / 180); ctx.translate(-cx, -cy);
+      drawBox(ctx, { ...box, rotate: 0 }, data); ctx.restore(); return;
+    }
     if (box.shadow) drawBox(ctx, { ...box, shadow: null, color: box.shadow.color || "#000000",
       x: box.x + (box.shadow.x ?? 4), y: box.y + (box.shadow.y ?? 4) }, data);
     let text = fillText(box.text, data).trim();
@@ -1185,7 +1212,7 @@
       ctx.fillStyle = "#3a3a3a"; ctx.fillRect(pa.x, pa.y, pa.w, pa.h);
       ctx.fillStyle = "#8a8a8a"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.font = `700 ${Math.max(24, Math.min(90, pa.w / 9))}px Inter, sans-serif`;
-      ctx.fillText("ARTICLE PHOTO", pa.x + pa.w / 2, pa.y + pa.h / 2);
+      ctx.fillText(tpl.photo === "player" ? "PLAYER PHOTO" : "ARTICLE PHOTO", pa.x + pa.w / 2, pa.y + pa.h / 2);
     }
     if ((tpl.photo || tpl.video) && tpl.wash && tpl.wash.opacity > 0) {  // wash over the photo / video
       ctx.globalAlpha = Math.min(1, tpl.wash.opacity); ctx.fillStyle = tpl.wash.color || "#FFFFFF";
@@ -1230,6 +1257,7 @@
     $("#feedHint").classList.toggle("hidden", !on);
     $("#feedExtras").classList.toggle("hidden", !on);
     if (!on) return;
+    renderBirthdays();
     const sets = state.appSettings || {};
     const ta = $("#feedCaption"), tn = $("#feedNames");
     // don't overwrite what the user is typing
@@ -1247,6 +1275,28 @@
         h("span", { class: "grow" }, p.label || "", p.error ? h("div", { class: "err-text" }, p.error) : null),
         h("span", { class: "muted" }, p.at ? fmt.format(new Date(p.at)) : ""),
         ...(p.image_urls || []).filter(safeUrl).map((u, i) => h("a", { href: safeUrl(u), target: "_blank", rel: "noopener" }, `Slide ${i + 1}`))));
+    }
+  }
+  const slugName = s => (s || "").replace(/ø/gi, "o").replace(/ß/g, "ss").normalize("NFKD").replace(/[\u0300-\u036f'’]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function renderBirthdays() {
+    const list = $("#birthdayList"); list.replaceChildren();
+    const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const soon = (state.birthdays || []).map(p => {
+      const d = new Date(p.birthday); if (isNaN(d)) return null;
+      const next = new Date(today.getFullYear(), d.getMonth(), d.getDate());
+      if (next < today) next.setFullYear(next.getFullYear() + 1);
+      return { ...p, next };
+    }).filter(Boolean).sort((a, b) => a.next - b.next);
+    $("#birthdayCount").textContent = soon.length ? `(${soon.length} people)` : "";
+    if (!soon.length) list.append(h("div", { class: "empty" }, "birthdays.csv is empty or missing."));
+    for (const p of soon.slice(0, 12)) {
+      const slug = slugName(p.name), own = (state.playerPhotos || []).some(f => f === slug || (f.startsWith(slug + "-") && /^\d+$/.test(f.slice(slug.length + 1))));
+      const legend = !["men", "women"].includes((p.group || "").toLowerCase());
+      list.append(h("div", { class: "list-row" },
+        h("span", { class: `pill ${own ? "ok" : legend ? "warn" : "info"}` }, own ? "Photo ready" : legend ? "Add a photo" : "arsenal.com photo"),
+        h("span", { class: "grow" }, p.name, h("div", { class: "muted" }, own || !legend ? p.message || "" : `player-photos/${slug}.jpg`)),
+        h("span", { class: "muted" }, p.next.toLocaleDateString("en-CA", { weekday: "short", day: "numeric", month: "short" }))));
     }
   }
   const FEED_CAPTION = "Fixtures this week 🔴⚪\n\n{fixture_text}\n\n#Arsenal #COYG #ArsenalWomen";
@@ -1449,7 +1499,8 @@
     $("#pFadeH").value = Math.round(ed.tpl.fade.height * 100);
     $("#pTitle").textContent = photo ? "Photo" : "Video background";
     syncArea(); syncMotion();
-    $("#pHint").textContent = feed ? "The post uses the newest arsenal.com photo for this team; the back-up photo is used if none suits. "
+    $("#pHint").textContent = PERSON_TYPES.includes(type) ? "The post uses the photo from the player-photos folder, or a recent arsenal.com photo for current players. Your template (a transparent PNG, 1080 × 1080) goes on top."
+      : feed ? "The post uses the newest arsenal.com photo for this team; the back-up photo is used if none suits. "
       + "A light wash keeps your text readable; your frame (a transparent PNG, 1080 × 1350) goes on top."
       : ed.tpl.card ? "The story uses a recent arsenal.com photo of the player; the back-up photo is used if there isn't one. "
       + "A dark fade at the bottom helps the card stand out."
@@ -1604,7 +1655,7 @@
       if (ed.tpl._bgObjectUrl) URL.revokeObjectURL(ed.tpl._bgObjectUrl);
       ed.tpl._bgObjectUrl = URL.createObjectURL(ed.bgBlob);
       if (Math.abs(img.naturalWidth / img.naturalHeight - CW / CH) > 0.02)
-        toast(`Image isn't ${CW === 1080 && CH === 1350 ? "4:5" : "9:16"} (${CW} × ${CH}), so it was cropped to fit`);
+        toast(`Image isn't ${CW === CH ? "square" : CW === 1080 && CH === 1350 ? "4:5" : "9:16"} (${CW} × ${CH}), so it was cropped to fit`);
       redraw();
     } catch (err) { toast(err.message, "error"); }
   });

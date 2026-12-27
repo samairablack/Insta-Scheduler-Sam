@@ -241,10 +241,10 @@ _ARTICLES = """query GetArticlesByTaxonomy($taxonomy: String = "", $pageNumber: 
 NEWS_ARTICLE_TYPES = "40,37,22,29,28"  # the set the news page asks for
 
 
-def articles(page_size: int = 24, taxonomy: str = "") -> list[dict]:
+def articles(page_size: int = 24, taxonomy: str = "", page: int = 0) -> list[dict]:
     """Newest arsenal.com articles first: {id, link, title, tags, team, type, image, renditions}."""
     data = gql("GetArticlesByTaxonomy", _ARTICLES, {
-        "taxonomy": taxonomy, "pageNumber": 0, "pageSize": page_size, "sortField": "updated_at", "sort": "",
+        "taxonomy": taxonomy, "pageNumber": page, "pageSize": page_size, "sortField": "updated_at", "sort": "",
         "articleTypes": NEWS_ARTICLE_TYPES, "excludedArticles": [], "platform": "web"})
     out = []
     for a in (data.get("getArticlesByTaxonomy") or {}).get("articles") or []:

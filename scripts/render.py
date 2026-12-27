@@ -80,6 +80,8 @@ FONTS = {
     "Oswald": "Oswald-Variable.ttf",
     "Montserrat": "Montserrat-Variable.ttf",
     "Inter": "Inter-Variable.ttf",
+    "Poppins": "Poppins-Regular.ttf",
+    "Gunner Grunge": "GunnerGrunge-Regular.ttf",
 }
 DEFAULT_FONT = "Inter"
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
@@ -192,6 +194,12 @@ def draw_fade(im: Image.Image, template: dict) -> None:
 def draw_text(im: Image.Image, box: dict, data: dict) -> None:
     """Text box on RGB images directly; on transparent (RGBA) images through a mask,
     so the letter edges stay clean when the layer is put over a video."""
+    if box.get("rotate"):  # tilted text (degrees, clockwise), turned around the middle of its box
+        flat = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        draw_text(flat, {**box, "rotate": 0}, data)
+        composite(im, flat.rotate(-float(box["rotate"]), Image.BICUBIC,
+                                  center=(box["x"] + box["w"] / 2, box["y"] + box["h"] / 2)))
+        return
     shadow = box.get("shadow")
     if shadow:
         draw_text(im, {**box, "shadow": None, "color": shadow.get("color") or "#000000",

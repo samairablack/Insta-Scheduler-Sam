@@ -55,6 +55,7 @@ AI_KEY = (os.environ.get("ANTHROPIC_API_KEY") or "").strip()
 
 TYPE_NAMES = {
     "preview": "Matchday preview", "halftime": "Half-time score", "fulltime": "Full-time result",
+    "branches1": "Branch List 1", "branches2": "Branch List 2",
     "opponent": "Opponent preview", "headline": "News headline", "table": "League table",
     "scheduled": "Scheduled story",
     "goal": "Goal",

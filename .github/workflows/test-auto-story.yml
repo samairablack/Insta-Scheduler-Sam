@@ -6,7 +6,7 @@ on:
       type:
         description: "Which template to test"
         type: choice
-        options: [fulltime, halftime, opponent, preview, headline, playerpost, table,
+        options: [fulltime, halftime, opponent, preview, headline, playerpost, table, branches1, branches2,
                   fulltime-women, halftime-women, opponent-women, preview-women, table-women]
         default: fulltime
       version:

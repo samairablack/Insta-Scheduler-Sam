@@ -78,6 +78,16 @@ jobs:
           CLUB_APP_VERSION: ${{ vars.CLUB_APP_VERSION }}
         run: python scripts/feed_posts.py
 
+      - name: Birthday and career-milestone feed posts
+        if: always()
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNT: ${{ vars.IG_ACCOUNT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TIMEZONE: ${{ vars.TIMEZONE }}
+          CLUB_APP_VERSION: ${{ vars.CLUB_APP_VERSION }}
+        run: python scripts/birthday_posts.py
+
       - name: Publish scheduled stories
         if: always()
         env:
