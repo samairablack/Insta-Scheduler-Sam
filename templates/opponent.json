@@ -1,6 +1,6 @@
 {
   "name": "Opponent preview",
-  "enabled": false,
+  "enabled": true,
   "boxes": [
     {
       "font": "Bebas Neue",
@@ -105,7 +105,7 @@
       "dim": 0.4,
       "bright": [
         [
-          3.0,
+          3,
           20
         ]
       ]
