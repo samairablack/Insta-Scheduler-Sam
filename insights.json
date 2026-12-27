@@ -928,15 +928,16 @@
   },
   "18028780337714839": {
    "final": {
-    "navigation": 33,
-    "reach": 25,
+    "navigation": 128,
+    "reach": 117,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 1,
+    "swipe_forward": 4,
+    "tap_back": 5,
     "tap_exit": 6,
-    "tap_forward": 26,
-    "total_interactions": 0,
-    "views": 39
+    "tap_forward": 113,
+    "total_interactions": 1,
+    "views": 150
    },
    "label": "s20261227-1000-z4nh",
    "posted_at": "2026-12-27T15:00:50Z",
@@ -952,6 +953,19 @@
      "tap_forward": 26,
      "total_interactions": 0,
      "views": 39
+    },
+    "6h": {
+     "at": "2026-12-27T21:01:10Z",
+     "navigation": 128,
+     "reach": 117,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 4,
+     "tap_back": 5,
+     "tap_exit": 6,
+     "tap_forward": 113,
+     "total_interactions": 1,
+     "views": 150
     }
    },
    "source": "scheduled",
@@ -997,6 +1011,18 @@
    "source": "auto",
    "status": "missed",
    "type": "headline",
+   "variant": "A"
+  },
+  "18044632328849194": {
+   "competition": "Premier League",
+   "label": "Table: Premier League Table, 1st",
+   "match_id": "men-2026-12-27",
+   "posted_at": "2026-12-27T21:01:07Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "men",
+   "type": "table",
    "variant": "A"
   },
   "18069369872669946": {
@@ -1840,16 +1866,16 @@
   },
   "18134187038478266": {
    "final": {
-    "navigation": 30,
-    "reach": 46,
+    "navigation": 133,
+    "reach": 205,
     "replies": 0,
-    "shares": 1,
-    "swipe_forward": 1,
-    "tap_back": 4,
-    "tap_exit": 2,
-    "tap_forward": 23,
-    "total_interactions": 1,
-    "views": 80
+    "shares": 2,
+    "swipe_forward": 4,
+    "tap_back": 13,
+    "tap_exit": 8,
+    "tap_forward": 108,
+    "total_interactions": 3,
+    "views": 280
    },
    "label": "s20261230-1000-ejn5",
    "posted_at": "2026-12-27T15:00:58Z",
@@ -1866,6 +1892,19 @@
      "tap_forward": 23,
      "total_interactions": 1,
      "views": 80
+    },
+    "6h": {
+     "at": "2026-12-27T21:01:10Z",
+     "navigation": 133,
+     "reach": 205,
+     "replies": 0,
+     "shares": 2,
+     "swipe_forward": 4,
+     "tap_back": 13,
+     "tap_exit": 8,
+     "tap_forward": 108,
+     "total_interactions": 3,
+     "views": 280
     }
    },
    "source": "scheduled",
