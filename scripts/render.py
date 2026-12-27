@@ -44,6 +44,16 @@ Optional template keys (feed posts):
                      link_color (#hashtags and @mentions), tick (true/false), show_handle.
                      Data: author_name, author_handle, post_text, and _avatar (a picture).
 Optional box keys:
+  "kind": "logo", "logo": "arsenal" | "opponent"   a club logo, fitted inside the box
+                   (data["_logos"], from club_logos.py; the club's name in a circle if there's none)
+  "line_height"    share of the text size between lines (default 1.08)
+  "shadow": {"color": "#5A5A5A", "x": 5, "y": 5}   hard shadow behind the text
+  "stroke": 2      thicken the letters by this many pixels
+  With a "video" background only (the box is always visible in a still image):
+  "start": 4.3     the box fades in at this second
+  "rise": 40       it also moves up this many pixels while fading in
+  "dim": 0.35, "bright": [[0.5, 3], [8, 12]]
+                   the box is faint (35%) except between these seconds, when it's at full strength
   "kind": "rect"   draw a filled rectangle (uses "color" and "opacity" 0-1) instead of text
   "when": "field"  only draw this box if data[field] is non-empty (e.g. highlight Arsenal's row)
 """
@@ -134,7 +144,7 @@ def layout(box: dict, text: str):
         font = get_font(name, weight, size)
         lines = wrap_lines(font, text, bw) if box.get("wrap") else text.split("\n")
         widest = max((text_width(font, ln) for ln in lines), default=0)
-        total_h = len(lines) * size * LINE_HEIGHT
+        total_h = len(lines) * size * float(box.get("line_height") or LINE_HEIGHT)
         if (widest <= bw and total_h <= bh) or size <= MIN_SIZE:
             return font, lines, size
         size = max(MIN_SIZE, size - max(1, round(size * 0.04)))
@@ -182,6 +192,10 @@ def draw_fade(im: Image.Image, template: dict) -> None:
 def draw_text(im: Image.Image, box: dict, data: dict) -> None:
     """Text box on RGB images directly; on transparent (RGBA) images through a mask,
     so the letter edges stay clean when the layer is put over a video."""
+    shadow = box.get("shadow")
+    if shadow:
+        draw_text(im, {**box, "shadow": None, "color": shadow.get("color") or "#000000",
+                       "x": box["x"] + shadow.get("x", 4), "y": box["y"] + shadow.get("y", 4)}, data)
     if im.mode != "RGBA":
         draw_box(ImageDraw.Draw(im), box, data)
         return
@@ -201,7 +215,7 @@ def draw_box(draw: ImageDraw.ImageDraw, box: dict, data: dict) -> None:
         return
     font, lines, size = layout(box, text)
     ascent, descent = font.getmetrics()
-    lh = size * LINE_HEIGHT
+    lh = size * float(box.get("line_height") or LINE_HEIGHT)
     block_h = lh * len(lines)
     x, y, bw, bh = (float(box[k]) for k in ("x", "y", "w", "h"))
     valign = box.get("valign", "middle")
@@ -214,7 +228,7 @@ def draw_box(draw: ImageDraw.ImageDraw, box: dict, data: dict) -> None:
         baseline = top + i * lh + (lh - (ascent + descent)) / 2 + ascent
         lw = text_width(font, line)
         lx = x if align == "left" else (x + bw - lw if align == "right" else x + (bw - lw) / 2)
-        draw.text((lx, baseline), line, font=font, fill=color, anchor="ls")
+        draw.text((lx, baseline), line, font=font, fill=color, anchor="ls", stroke_width=int(box.get("stroke") or 0))
 
 
 # --------------------------------------------------------------------------- #
@@ -489,9 +503,76 @@ def draw_overlay(im: Image.Image, template: dict) -> None:
     composite(im, ov)
 
 
-def render(template: dict, data: dict, photo: Image.Image | None = None, transparent: bool = False) -> Image.Image:
+def has_logos(template: dict) -> bool:
+    return any(b.get("kind") == "logo" for b in template.get("boxes", []))
+
+
+def draw_logo(im: Image.Image, box: dict, data: dict) -> None:
+    """A club logo fitted inside its box; the club's name in a white circle if there's no logo."""
+    x, y, w, h = (int(box[k]) for k in ("x", "y", "w", "h"))
+    ours = box.get("logo") == "arsenal"
+    logo = (data.get("_logos") or {}).get("arsenal" if ours else "opponent")
+    layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    if logo is not None:
+        bounds = logo.getchannel("A").getbbox()
+        logo = logo.crop(bounds) if bounds else logo
+        k = min(w / logo.width, h / logo.height)
+        logo = logo.resize((max(1, round(logo.width * k)), max(1, round(logo.height * k))), Image.LANCZOS)
+        layer.paste(logo, (x + (w - logo.width) // 2, y + (h - logo.height) // 2))
+        composite(im, layer)
+        return
+    d = min(w, h)
+    cx, cy = x + (w - d) // 2, y + (h - d) // 2
+    disc = _smooth_mask(d, d, lambda dr, s: dr.ellipse((0, 0, d * s - 1, d * s - 1), fill=255), 2)
+    layer.paste(Image.new("RGBA", (d, d), (255, 255, 255, 255)), (cx, cy), disc)
+    composite(im, layer)
+    name = "Arsenal" if ours else (data.get("opponent") or "")
+    draw_text(im, {"text": "{n}", "x": cx + d * 0.13, "y": cy + d * 0.2, "w": d * 0.74, "h": d * 0.6, "font": "Bebas Neue",
+                   "size": round(d * 0.3), "line_height": 0.9, "color": "#C8282B", "wrap": True, "upper": True}, {"n": name})
+
+
+def draw_any(im: Image.Image, box: dict, data: dict) -> None:
+    if box.get("kind") == "rect":
+        draw_rect(im, box)
+    elif box.get("kind") == "logo":
+        draw_logo(im, box, data)
+    else:
+        draw_text(im, box, data)
+
+
+def is_timed(box: dict) -> bool:
+    return bool(box.get("start") or box.get("bright"))
+
+
+def timed_layers(template: dict, data: dict) -> list[dict]:
+    """For video backgrounds: the boxes that fade in or out, as {image, x, y, start, end, rise}."""
+    out = []
+    for box in template.get("boxes", []):
+        if not is_timed(box) or not visible(box, data):
+            continue
+        im = Image.new("RGBA", size_of(template), (0, 0, 0, 0))
+        draw_any(im, box, data)
+        bounds = im.getchannel("A").getbbox()
+        if not bounds:
+            continue
+        im, at = im.crop(bounds), {"x": bounds[0], "y": bounds[1]}
+        start, windows = float(box.get("start") or 0), box.get("bright")
+        if not windows:
+            out.append({"image": im, **at, "start": start, "end": None, "rise": int(box.get("rise") or 0)})
+            continue
+        dim = max(0.0, min(1.0, float(box.get("dim", 0.35))))
+        faint = im.copy()
+        faint.putalpha(im.getchannel("A").point(lambda v: round(v * dim)))
+        out.append({"image": faint, **at, "start": start, "end": None, "rise": 0})
+        out += [{"image": im, **at, "start": float(a), "end": float(b), "rise": 0} for a, b in windows]
+    return out
+
+
+def render(template: dict, data: dict, photo: Image.Image | None = None, transparent: bool = False,
+           timed: bool = True) -> Image.Image:
     """The story image. transparent=True: everything except the background, on a clear
-    canvas (the layer laid over a video background)."""
+    canvas (the layer laid over a video background). timed=False leaves out boxes that
+    fade in or out (timed_layers)."""
     if transparent:
         im = Image.new("RGBA", size_of(template), (0, 0, 0, 0))
         wash = template.get("wash") or {}
@@ -505,12 +586,8 @@ def render(template: dict, data: dict, photo: Image.Image | None = None, transpa
     if template.get("card") and not transparent:
         draw_card(im, template["card"], data)
     for box in template.get("boxes", []):
-        if not visible(box, data):
-            continue
-        if box.get("kind") == "rect":
-            draw_rect(im, box)
-        else:
-            draw_text(im, box, data)
+        if visible(box, data) and (timed or not is_timed(box)):
+            draw_any(im, box, data)
     return im
 
 
@@ -629,11 +706,23 @@ def render_video(template: dict, data: dict, max_seconds: int = 60) -> bytes:
     with tempfile.TemporaryDirectory() as tmp:
         layer = Path(tmp) / "layer.png"
         out = Path(tmp) / "story.mp4"
-        render(template, data, transparent=True).save(layer, "PNG")
-        cmd = [ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(ROOT / template["video"]), "-i", str(layer),
+        render(template, data, transparent=True, timed=False).save(layer, "PNG")
+        inputs, steps, last = [], [], "[s]"
+        for i, t in enumerate(timed_layers(template, data)):
+            p = Path(tmp) / f"timed{i}.png"
+            t["image"].save(p, "PNG")
+            inputs += ["-loop", "1", "-framerate", "30", "-i", str(p)]
+            fade, a = 0.5, t["start"]
+            chain = f"format=rgba,fade=t=in:st={a}:d={fade}:alpha=1"
+            if t["end"] is not None:
+                chain += f",fade=t=out:st={max(a + fade, t['end'] - fade)}:d={fade}:alpha=1"
+            y = f"{t['y']}+{t['rise']}*(1-clip((t-{a})/{fade},0,1))" if t["rise"] else str(t["y"])
+            steps.append(f"[{i + 2}:v]{chain}[t{i}];{last}[t{i}]overlay=x={t['x']}:y='{y}':shortest=1[o{i}]")
+            last = f"[o{i}]"
+        cmd = [ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(ROOT / template["video"]), "-i", str(layer), *inputs,
                "-filter_complex",
                f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},fps=30,setsar=1[bg];"
-               f"[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]",
+               f"[bg][1:v]overlay=0:0:format=auto[s];" + "".join(s + ";" for s in steps) + f"{last}format=yuv420p[v]",
                "-map", "[v]", "-map", "0:a?", "-t", str(max_seconds),
                "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-profile:v", "high", "-level", "4.1",
                "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", str(out)]

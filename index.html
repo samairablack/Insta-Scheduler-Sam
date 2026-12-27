@@ -161,7 +161,8 @@
   .ed-side h3 { font-size: 14px; margin: 0 0 6px; }
   .props { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .props .full { grid-column: 1 / -1; }
-  .props.is-rect .text-only, .props:not(.is-rect) .rect-only { display: none !important; }
+  .props.is-rect .text-only, .props:not(.is-rect) .rect-only,
+  .props.is-logo .text-only, .props.is-logo .no-logo { display: none !important; }
   .props textarea { border: 1px solid var(--line); background: var(--bg); border-radius: 9px; padding: 8px 10px;
     font: inherit; color: inherit; min-height: 64px; resize: vertical; }
   .props input[type=color] { width: 100%; height: 38px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); padding: 3px; }
@@ -372,7 +373,7 @@
           <h3>Selected text box</h3>
           <p class="hint" id="edNoSel">Click a box on the template to edit it, or add a new one. Drag to move; drag the blue corner to resize.</p>
           <div class="props hidden" id="edProps">
-            <label class="field">Box type<select id="pKind"><option value="text">Text</option><option value="rect">Highlight bar (filled shape)</option></select></label>
+            <label class="field">Box type<select id="pKind"><option value="text">Text</option><option value="rect">Highlight bar (filled shape)</option><option value="logo-arsenal">Logo: Arsenal</option><option value="logo-opponent">Logo: opponent</option></select></label>
             <label class="field">Show<select id="pWhen"></select></label>
             <label class="field full text-only">Text (use {fields} for live data)<textarea id="pText"></textarea></label>
             <label class="field text-only">Font<select id="pFont"></select></label>
@@ -380,7 +381,7 @@
               <option value="400">Regular</option><option value="500">Medium</option><option value="600">Semibold</option>
               <option value="700">Bold</option><option value="800">Extra bold</option><option value="900">Black</option></select></label>
             <label class="field text-only">Max size (px)<input type="number" id="pSize" min="14" max="600"></label>
-            <label class="field">Colour<input type="color" id="pColor"></label>
+            <label class="field no-logo">Colour<input type="color" id="pColor"></label>
             <label class="field rect-only">Opacity (%)<input type="number" id="pOpacity" min="0" max="100" step="5"></label>
             <label class="field text-only">Align<select id="pAlign"><option value="left">Left</option><option value="center">Centre</option><option value="right">Right</option></select></label>
             <label class="field text-only">Vertical<select id="pValign"><option value="top">Top</option><option value="middle">Middle</option><option value="bottom">Bottom</option></select></label>
@@ -483,7 +484,7 @@
     drafts: [], previews: new Map(), busy: false, connected: false,
     templates: {}, auto: {}, autoKey: "", insights: {}, appSettings: {}, tplCache: new Map(),
   };
-  const MEN_TYPES = ["preview", "lineup", "goal", "halftime", "fulltime", "comeback", "streak", "bigwin", "cleansheet", "table"];
+  const MEN_TYPES = ["opponent", "preview", "lineup", "goal", "halftime", "fulltime", "table"];
   const WOMEN_TYPES = MEN_TYPES.map(t => `${t}-women`);
   const FEED_TYPES = ["feed-men", "feed-women"];
   const AUTO_TYPES = [...MEN_TYPES, "headline", "playerpost", ...WOMEN_TYPES, ...FEED_TYPES];
@@ -941,6 +942,7 @@
 
   // ================= Auto stories & templates =================
   const TYPE_INFO = {
+    opponent: { name: "Opponent preview", when: "From noon the day before the match" },
     preview: { name: "Matchday preview", when: "3 hours before kick-off" },
     lineup: { name: "Team line-up", when: "When @arsenal posts the team news" },
     goal: { name: "Goal", when: "When @arsenal posts a goal" },
@@ -948,10 +950,6 @@
     fulltime: { name: "Full-time result", when: "When @arsenal posts full-time (arsenal.com data if not within 30 min)" },
     headline: { name: "News headline", when: "For every new men's or women's article on arsenal.com" },
     playerpost: { name: "Player post", when: "When a player in PLAYER_ACCOUNTS posts on Instagram (up to 4 quote stories a day)" },
-    comeback: { name: "Milestone: comeback", when: "After a win from behind at half-time" },
-    streak: { name: "Milestone: run", when: "At 3, 5, 7, 10… wins in a row, or every 5 unbeaten" },
-    bigwin: { name: "Milestone: big win", when: "After a win by 3 or more goals" },
-    cleansheet: { name: "Milestone: clean sheet", when: "When Arsenal don't concede" },
     table: { name: "League table", when: "After league matches (PL, UCL league phase)" },
   };
   for (const t of MEN_TYPES) TYPE_INFO[`${t}-women`] = { name: `Women: ${TYPE_INFO[t].name}`,
@@ -967,6 +965,7 @@
     kickoff_utc: "3:30 PM UTC", kickoff_est: "10:30 AM EST", kickoff_times: "3:30 PM UTC · 10:30 AM EST", team: "Arsenal",
   };
   const SAMPLE = {
+    opponent: { ...MATCH_SAMPLE },
     preview: { ...MATCH_SAMPLE },
     halftime: { ...MATCH_SAMPLE, home_score: "1", away_score: "0", score: "1–0", arsenal_score: "1", opponent_score: "0" },
     fulltime: { ...MATCH_SAMPLE, home_score: "2", away_score: "1", score: "2–1", arsenal_score: "2", opponent_score: "1",
@@ -988,10 +987,6 @@
   SAMPLE.fulltime.minute = "";
   const FT_SAMPLE = { ...SAMPLE.fulltime, home_short: "Chelsea", away_short: "Arsenal", home_score: "1", away_score: "3",
     score: "1–3", arsenal_score: "3", opponent_score: "1", opponent: "Chelsea", home_away: "AWAY" };
-  SAMPLE.comeback = { ...FT_SAMPLE, milestone_title: "COMEBACK WIN", milestone_text: "From 0–1 down at half-time" };
-  SAMPLE.streak = { ...FT_SAMPLE, milestone_title: "5 WINS IN A ROW", milestone_text: "5 straight wins", streak_count: "5" };
-  SAMPLE.bigwin = { ...FT_SAMPLE, milestone_title: "BIG WIN", milestone_text: "Won by 3 goals" };
-  SAMPLE.cleansheet = { ...FT_SAMPLE, home_score: "0", score: "0–3", opponent_score: "0", milestone_title: "CLEAN SHEET", milestone_text: "Chelsea kept out" };
   SAMPLE.table = { ...FT_SAMPLE, table_title: "PREMIER LEAGUE TABLE", after_match: "After Chelsea 1–3 Arsenal",
     arsenal_position: "2nd", arsenal_points: "38" };
   [["1", "Liverpool", "17", "+22", "40", ""], ["2", "Arsenal", "17", "+20", "38", "1"], ["3", "Man City", "17", "+15", "35", ""],
@@ -1077,11 +1072,20 @@
       ctx.font = fontStr(box, size);
       const lines = box.wrap ? wrapLines(ctx, text, box.w) : text.split("\n");
       const widest = Math.max(0, ...lines.map(l => ctx.measureText(l).width));
-      if ((widest <= box.w && lines.length * size * LINE_HEIGHT <= box.h) || size <= MIN_SIZE) return { lines, size };
+      if ((widest <= box.w && lines.length * size * (box.line_height || LINE_HEIGHT) <= box.h) || size <= MIN_SIZE) return { lines, size };
       size = Math.max(MIN_SIZE, size - Math.max(1, Math.round(size * 0.04)));
     }
   }
+  // Club logos are only known when a story is made, so the editor shows a stand-in
+  function drawLogo(ctx, box, data) {
+    const d = Math.min(box.w, box.h), cx = box.x + box.w / 2, cy = box.y + box.h / 2;
+    ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(cx, cy, d / 2, 0, Math.PI * 2); ctx.fill();
+    drawBox(ctx, { text: `${box.logo === "arsenal" ? "Arsenal" : data.opponent || "Opponent"} logo`, x: cx - d * 0.37, y: cy - d * 0.3,
+      w: d * 0.74, h: d * 0.6, font: "Bebas Neue", size: Math.round(d * 0.3), line_height: 0.9, color: "#C8282B", wrap: true, upper: true }, {});
+  }
   function drawBox(ctx, box, data) {
+    if (box.shadow) drawBox(ctx, { ...box, shadow: null, color: box.shadow.color || "#000000",
+      x: box.x + (box.shadow.x ?? 4), y: box.y + (box.shadow.y ?? 4) }, data);
     let text = fillText(box.text, data).trim();
     if (box.upper) text = text.toUpperCase();
     if (!text) return;
@@ -1089,7 +1093,7 @@
     ctx.font = fontStr(box, size);
     const m = ctx.measureText("Hg");
     const asc = m.fontBoundingBoxAscent ?? size * 0.8, desc = m.fontBoundingBoxDescent ?? size * 0.2;
-    const lh = size * LINE_HEIGHT, blockH = lh * lines.length;
+    const lh = size * (box.line_height || LINE_HEIGHT), blockH = lh * lines.length;
     const top = box.valign === "top" ? box.y : box.valign === "bottom" ? box.y + box.h - blockH : box.y + (box.h - blockH) / 2;
     ctx.fillStyle = box.color || "#FFFFFF"; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
     lines.forEach((ln, i) => {
@@ -1097,6 +1101,7 @@
       const lw = ctx.measureText(ln).width;
       const lx = box.align === "left" ? box.x : box.align === "right" ? box.x + box.w - lw : box.x + (box.w - lw) / 2;
       ctx.fillText(ln, lx, base);
+      if (box.stroke) { ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = box.stroke * 2; ctx.lineJoin = "round"; ctx.strokeText(ln, lx, base); }
     });
   }
   const hexRgb = hex => { const m = /^#?([0-9a-f]{6})$/i.exec(hex || "") || [0, "000000"];
@@ -1203,7 +1208,8 @@
         ctx.globalAlpha = Math.max(0, Math.min(1, box.opacity ?? 1));
         ctx.fillStyle = box.color || "#FFFFFF"; ctx.fillRect(box.x, box.y, box.w, box.h);
         ctx.globalAlpha = 1;
-      } else drawBox(ctx, box, data);
+      } else if (box.kind === "logo") drawLogo(ctx, box, data);
+      else drawBox(ctx, box, data);
     }
   }
 
@@ -1539,8 +1545,8 @@
   }
   function fillProps() {
     const b = ed.tpl.boxes[ed.sel]; if (!b) return;
-    P("edProps").classList.toggle("is-rect", b.kind === "rect");
-    P("pKind").value = b.kind === "rect" ? "rect" : "text"; P("pWhen").value = (b.when || "").replace(/[{}]/g, "");
+    P("edProps").classList.toggle("is-rect", b.kind === "rect"); P("edProps").classList.toggle("is-logo", b.kind === "logo");
+    P("pKind").value = b.kind === "rect" ? "rect" : b.kind === "logo" ? `logo-${b.logo}` : "text"; P("pWhen").value = (b.when || "").replace(/[{}]/g, "");
     if (P("pWhen").value !== (b.when || "").replace(/[{}]/g, "")) P("pWhen").append(h("option", { value: b.when }, `when {${b.when}} has a value`)), P("pWhen").value = b.when;
     P("pOpacity").value = Math.round((b.opacity ?? 1) * 100);
     P("pText").value = b.text || ""; P("pFont").value = FONTS[b.font] ? b.font : "Inter";
@@ -1563,7 +1569,9 @@
   }));
   P("pKind").addEventListener("change", e => {
     const b = ed.tpl.boxes[ed.sel]; if (!b) return;
+    delete b.logo;
     if (e.target.value === "rect") { b.kind = "rect"; b.opacity = b.opacity ?? 0.2; }
+    else if (e.target.value.startsWith("logo-")) { b.kind = "logo"; b.logo = e.target.value.slice(5); }
     else delete b.kind;
     fillProps(); redraw();
   });
@@ -1611,7 +1619,10 @@
       ed.ovBlob = await new Promise(r => c.toBlob(r, "image/png"));
       if (ed.tpl._ovObjectUrl) URL.revokeObjectURL(ed.tpl._ovObjectUrl);
       ed.tpl._ovObjectUrl = URL.createObjectURL(ed.ovBlob); delete ed.tpl._ovCleared;
-      if (Math.abs(img.naturalWidth / img.naturalHeight - CW / CH) > 0.02)
+      const px = c.getContext("2d").getImageData(0, 0, CW, CH).data;
+      let clear = 0; for (let i = 3; i < px.length; i += 400) if (px[i] < 128) clear++;
+      if (!clear) toast("This frame has no see-through area, so it will hide the photo behind it. In Canva, export the PNG with \"Transparent background\" on.", "error");
+      else if (Math.abs(img.naturalWidth / img.naturalHeight - CW / CH) > 0.02)
         toast(`The frame isn't ${CW} × ${CH}, so it was stretched to fit. Export it at that size for a sharp result.`);
       redraw();
     } catch (err) { toast(err.message, "error"); }

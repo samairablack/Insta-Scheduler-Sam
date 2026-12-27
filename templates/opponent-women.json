@@ -1,0 +1,148 @@
+{
+  "name": "Women: Opponent preview",
+  "enabled": false,
+  "boxes": [
+    {
+      "font": "Bebas Neue",
+      "weight": 400,
+      "size": 212,
+      "color": "#C8282B",
+      "align": "left",
+      "wrap": false,
+      "upper": true,
+      "line_height": 0.77,
+      "stroke": 2,
+      "shadow": {
+        "color": "#5F4A48",
+        "x": 4,
+        "y": 4
+      },
+      "rise": 40,
+      "text": "Arsenal",
+      "x": 30,
+      "y": 26,
+      "w": 1000,
+      "h": 165,
+      "valign": "middle",
+      "start": 0.3
+    },
+    {
+      "font": "Bebas Neue",
+      "weight": 400,
+      "size": 212,
+      "color": "#C8282B",
+      "align": "left",
+      "wrap": false,
+      "upper": true,
+      "line_height": 0.77,
+      "stroke": 2,
+      "shadow": {
+        "color": "#5F4A48",
+        "x": 4,
+        "y": 4
+      },
+      "rise": 40,
+      "text": "vs",
+      "x": 30,
+      "y": 189,
+      "w": 1000,
+      "h": 165,
+      "valign": "middle",
+      "start": 0.6
+    },
+    {
+      "font": "Bebas Neue",
+      "weight": 400,
+      "size": 212,
+      "color": "#C8282B",
+      "align": "left",
+      "wrap": true,
+      "upper": true,
+      "line_height": 0.77,
+      "stroke": 2,
+      "shadow": {
+        "color": "#5F4A48",
+        "x": 4,
+        "y": 4
+      },
+      "rise": 40,
+      "text": "{opponent}",
+      "x": 30,
+      "y": 352,
+      "w": 1000,
+      "h": 330,
+      "valign": "top",
+      "start": 0.9
+    },
+    {
+      "kind": "logo",
+      "logo": "arsenal",
+      "x": 60,
+      "y": 1220,
+      "w": 300,
+      "h": 300,
+      "start": 0.8,
+      "dim": 0.4,
+      "bright": [
+        [
+          0.8,
+          3.4
+        ],
+        [
+          7.6,
+          20
+        ]
+      ]
+    },
+    {
+      "kind": "logo",
+      "logo": "opponent",
+      "x": 720,
+      "y": 1000,
+      "w": 300,
+      "h": 300,
+      "start": 0.8,
+      "dim": 0.4,
+      "bright": [
+        [
+          3.0,
+          20
+        ]
+      ]
+    },
+    {
+      "x": 300,
+      "w": 616,
+      "font": "Inter",
+      "color": "#7E2F33",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": true,
+      "start": 4.3,
+      "text": "{competition}",
+      "y": 1592,
+      "h": 70,
+      "weight": 700,
+      "size": 44
+    },
+    {
+      "x": 300,
+      "w": 616,
+      "font": "Inter",
+      "color": "#7E2F33",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "upper": true,
+      "start": 4.3,
+      "text": "Women · {date} · {kickoff_time} {tz}",
+      "y": 1664,
+      "h": 60,
+      "weight": 700,
+      "size": 36
+    }
+  ],
+  "background": "templates/opponent.jpg",
+  "video": "templates/opponent-video.mp4"
+}

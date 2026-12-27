@@ -7,10 +7,10 @@ Every run (every ~5 minutes in GitHub Actions) this checks:
       - men's Premier League and Champions League: football-data.org
       - everything else (men's cups, all women's matches): arsenal.com's own match data
         (also covers the men's league matches if football-data.org is unavailable)
+      - opponent : club logos and match details, from noon the day before
       - preview  : posted PREVIEW_HOURS (default 3) before kick-off
       - halftime : posted while the match is paused at half-time
       - fulltime : posted once the match is officially finished
-      - milestone: comeback / streak / big win / clean sheet (at most one), a few minutes later
       - table    : league table around Arsenal, once the table includes the result
   * news feeds (RSS/Atom)
       - headline : one story for every new article
@@ -52,7 +52,7 @@ import re
 import string
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, time as clock_time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -60,6 +60,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arsenal_api  # noqa: E402  (arsenal.com match data: cups and the women's team)
+import club_logos  # noqa: E402  (logos for the opponent preview)
 import news_filter  # noqa: E402  (which news articles become headline stories)
 import insights  # noqa: E402  (learning loop: registers posted stories)
 import post_stories as ig  # noqa: E402  (Instagram API helpers)
@@ -68,19 +69,18 @@ import webpage_news  # noqa: E402  (news from ordinary web pages, e.g. arsenal.c
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE_FILE = ROOT / "auto_state.json"
-MATCH_TYPES = ("preview", "halftime", "fulltime")
-MILESTONES = ("comeback", "streak", "bigwin", "cleansheet")  # priority order: at most one per match
+MATCH_TYPES = ("opponent", "preview", "halftime", "fulltime")
 CLUB_TYPES = ("goal", "lineup")  # made from the club's own Instagram posts (scripts/club_posts.py)
-MEN_TYPES = MATCH_TYPES + ("headline", "playerpost") + MILESTONES + ("table",) + CLUB_TYPES
+MEN_TYPES = MATCH_TYPES + ("headline", "playerpost") + ("table",) + CLUB_TYPES
 # playerpost: a player's own Instagram post as a story card (scripts/player_posts.py)
 WOMEN_SUFFIX = "-women"
-WOMEN_TYPES = tuple(k + WOMEN_SUFFIX for k in MATCH_TYPES + MILESTONES + ("table",) + CLUB_TYPES)
+WOMEN_TYPES = tuple(k + WOMEN_SUFFIX for k in MATCH_TYPES + ("table",) + CLUB_TYPES)
 TYPES = MEN_TYPES + WOMEN_TYPES
 TEAMS = ("men", "women")
 TEAM_LABEL = {"men": "Arsenal", "women": "Arsenal Women"}
 TABLE_COMPETITIONS = ("PL", "CL")
 LEAGUE_STAGES = ("REGULAR_SEASON", "LEAGUE_STAGE", "GROUP_STAGE")
-FOLLOW_UP_DELAY = timedelta(minutes=5)    # milestone/table stories come after the full-time story
+FOLLOW_UP_DELAY = timedelta(minutes=5)    # the table story comes after the full-time story
 TABLE_WINDOW = timedelta(hours=12)        # give up on the table if it isn't updated by then
 
 FD_TOKEN = (os.environ.get("FOOTBALL_DATA_TOKEN") or "").strip()
@@ -99,6 +99,8 @@ TZ = ZoneInfo(os.environ.get("TIMEZONE") or "America/Toronto")
 UK = ZoneInfo("Europe/London")
 EASTERN = ZoneInfo("America/New_York")
 PREVIEW_HOURS = float(os.environ.get("PREVIEW_HOURS") or 3)
+OPPONENT_HOUR = 12   # the opponent preview goes out from this hour (TIMEZONE) the day before the match;
+                     # change it with "opponent_hour" in settings.json
 MAX_NEWS_PER_RUN = int(os.environ.get("MAX_NEWS_PER_RUN") or 3)
 NEWS_MAX_AGE = timedelta(hours=float(os.environ.get("NEWS_MAX_AGE_HOURS") or 6))
 MAX_NEWS_PER_DAY = int(os.environ.get("MAX_NEWS_PER_DAY") or 8)   # with several sites, don't flood stories
@@ -285,7 +287,7 @@ def match_data(m: dict, kind: str) -> dict:
     ko = parse_utc(m["utcDate"])
     ko_local, ko_uk, ko_et = ko.astimezone(TZ), ko.astimezone(UK), ko.astimezone(EASTERN)
     comp = m.get("competition") or {}
-    h, a, pens = match_scores(m, kind) if kind != "preview" else (None, None, "")
+    h, a, pens = match_scores(m, kind) if kind not in ("preview", "opponent") else (None, None, "")
     d = {
         "competition": comp.get("name", ""),
         "home_team": home.get("name", ""), "away_team": away.get("name", ""),
@@ -300,6 +302,7 @@ def match_data(m: dict, kind: str) -> dict:
         "kickoff_utc": f"{fmt_time(ko)} UTC", "kickoff_est": f"{fmt_time(ko_et)} {ko_et.tzname()}",
         "kickoff_times": f"{fmt_time(ko)} UTC · {fmt_time(ko_et)} {ko_et.tzname()}",
         "team": TEAM_LABEL[team_of(m)],
+        "arsenal_crest": us.get("crest") or "", "opponent_crest": opp.get("crest") or "",
         "home_score": "" if h is None else str(h), "away_score": "" if a is None else str(a),
         "penalties": pens,
         "home_scorers": goals_by_side(m, home.get("id")), "away_scorers": goals_by_side(m, away.get("id")),
@@ -331,9 +334,23 @@ def table_label(m: dict, tdata: dict) -> str:
     return f"Women: {label}" if team_of(m) == "women" else label
 
 
+def opponent_window(ko: datetime) -> tuple[datetime, datetime]:
+    """When the opponent preview may go out: from OPPONENT_HOUR to midnight, the day before the match."""
+    try:
+        hour = max(0, min(23, int(insights.load_settings().get("opponent_hour", OPPONENT_HOUR))))
+    except (TypeError, ValueError):
+        hour = OPPONENT_HOUR
+    match_day = ko.astimezone(TZ).date()
+    return (datetime.combine(match_day - timedelta(days=1), clock_time(hour), TZ),
+            datetime.combine(match_day, clock_time(0), TZ))
+
+
 def due_match_story(m: dict, kind: str, now: datetime, preview_hours: float = PREVIEW_HOURS) -> bool:
     status = m.get("status")
     ko = parse_utc(m["utcDate"])
+    if kind == "opponent":
+        start, end = opponent_window(ko)
+        return status in ("SCHEDULED", "TIMED") and start <= now < min(end, ko)
     if kind == "preview":
         return status in ("SCHEDULED", "TIMED") and ko - timedelta(hours=preview_hours) <= now < ko
     if kind == "halftime":
@@ -348,110 +365,10 @@ def due_match_story(m: dict, kind: str, now: datetime, preview_hours: float = PR
 
 
 # --------------------------------------------------------------------------- #
-# Milestones and league tables
+# League tables
 # --------------------------------------------------------------------------- #
 def ordinal(n: int) -> str:
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
-
-
-def us_them(m: dict, part: str = "fullTime") -> tuple:
-    """(Arsenal goals, opponent goals) for fullTime or halfTime; play score for shoot-outs."""
-    arsenal_home = (m.get("homeTeam") or {}).get("id") == TEAM_ID
-    if part == "fullTime":
-        h, a, _ = match_scores(m, "fulltime")
-    else:
-        sc = (m.get("score") or {}).get("halfTime") or {}
-        h, a = sc.get("home"), sc.get("away")
-    if h is None or a is None:
-        return None, None
-    return (h, a) if arsenal_home else (a, h)
-
-
-def outcome(m: dict) -> str | None:
-    us, them = us_them(m)
-    if us is None:
-        return None
-    if us == them:
-        return "D"  # includes matches decided on penalties
-    return "W" if us > them else "L"
-
-
-def streak_counts(current: dict, recent: list[dict]) -> tuple[int, int]:
-    """Consecutive wins and unbeaten matches ending with `current` (most recent first)."""
-    ms = {str(x.get("id")): x for x in recent if x.get("status") in ("FINISHED", "AWARDED")}
-    ms[str(current.get("id"))] = current
-    ordered = sorted(ms.values(), key=lambda x: x["utcDate"], reverse=True)
-    wins = unbeaten = 0
-    win_open = unbeaten_open = True
-    for x in ordered:
-        o = outcome(x)
-        if o is None:
-            continue
-        if win_open and o == "W":
-            wins += 1
-        else:
-            win_open = False
-        if unbeaten_open and o in ("W", "D"):
-            unbeaten += 1
-        else:
-            unbeaten_open = False
-        if not win_open and not unbeaten_open:
-            break
-    return wins, unbeaten
-
-
-def streak_is_milestone(n: int, kind: str) -> bool:
-    if kind == "wins":
-        return n in (3, 5, 7, 10) or (n > 10 and n % 5 == 0)
-    return n >= 5 and n % 5 == 0
-
-
-def find_milestones(m: dict, recent: list[dict]) -> list[tuple[str, dict]]:
-    """All milestones this result achieves, most notable first."""
-    us, them = us_them(m)
-    if us is None:
-        return []
-    ht_us, ht_them = us_them(m, "halfTime")
-    opp = match_data(m, "fulltime")["opponent"]
-    found = []
-    if us > them and ht_us is not None and ht_us < ht_them:
-        found.append(("comeback", {"milestone_title": "COMEBACK WIN",
-                                   "milestone_text": f"From {ht_us}–{ht_them} down at half-time"}))
-    wins, unbeaten = streak_counts(m, recent)
-    if us > them and streak_is_milestone(wins, "wins"):
-        found.append(("streak", {"milestone_title": f"{wins} WINS IN A ROW", "streak_count": str(wins),
-                                 "milestone_text": f"{wins} straight wins"}))
-    elif us >= them and streak_is_milestone(unbeaten, "unbeaten"):
-        found.append(("streak", {"milestone_title": f"{unbeaten} UNBEATEN", "streak_count": str(unbeaten),
-                                 "milestone_text": f"{unbeaten} matches without defeat"}))
-    if us - them >= 3:
-        found.append(("bigwin", {"milestone_title": "BIG WIN", "milestone_text": f"Won by {us - them} goals"}))
-    if them == 0:
-        found.append(("cleansheet", {"milestone_title": "CLEAN SHEET", "milestone_text": f"{opp} kept out"}))
-    order = {k: i for i, k in enumerate(MILESTONES)}
-    found.sort(key=lambda kv: order[kv[0]])
-    return found
-
-
-def fetch_recent_finished(team: str = "men", days: int = 150) -> list[dict]:
-    """Finished matches of the last `days` days (for winning/unbeaten runs), all competitions."""
-    today = now_utc().date()
-    out: list[dict] = []
-    if team == "men" and FD_TOKEN:
-        try:
-            out = fd_get(f"/teams/{TEAM_ID}/matches", {"status": "FINISHED",
-                                                      "dateFrom": (today - timedelta(days=days)).isoformat(),
-                                                      "dateTo": today.isoformat()}).get("matches", [])
-        except DataError as e:
-            log(f"⚠️  {e}")
-    try:
-        club = arsenal_api.fetch_fixtures(team, today - timedelta(days=days), today, TEAM_ID)
-    except arsenal_api.ClubError as e:
-        log(f"⚠️  {e}")
-        club = []
-    have = {m["utcDate"][:10] for m in out}
-    out += [m for m in club if m.get("status") in ("FINISHED", "AWARDED") and m["utcDate"][:10] not in have]
-    return out
 
 
 def gather_matches(team: str, days_back: int = 1, days_ahead: int = 2) -> list[dict]:
@@ -556,14 +473,6 @@ def club_table_data(m: dict, ms: dict) -> dict | None:
              "lost": r.get("matchesLost"), "gd": r.get("goaldifference") or 0, "pts": r.get("points"),
              "us": r is ours} for r in table]
     return table_fields(m, rows, comp.get("name", ""))
-
-
-SAMPLE_MILESTONES = {
-    "comeback": {"milestone_title": "COMEBACK WIN", "milestone_text": "From 0–1 down at half-time"},
-    "streak": {"milestone_title": "5 WINS IN A ROW", "milestone_text": "5 straight wins", "streak_count": "5"},
-    "bigwin": {"milestone_title": "BIG WIN", "milestone_text": "Won by 3 goals"},
-    "cleansheet": {"milestone_title": "CLEAN SHEET", "milestone_text": "Opponents kept out"},
-}
 
 
 def match_finished_at(ms: dict, now: datetime) -> datetime:
@@ -848,6 +757,8 @@ def make_story(kind: str, data: dict, key: str, rec: dict, post: bool = True) ->
     tpl = (render.load_template(f"{kind}-b") if variant == "B" else None) or render.load_template(kind)
     if tpl is None:
         raise ig.ApiError(f"Template templates/{kind}.json is missing")
+    if render.has_logos(tpl):  # pictures, so they aren't saved in state
+        data = {**data, "_logos": club_logos.for_match(data, fd_get if FD_TOKEN else None)}
     is_motion = render.has_motion(tpl)  # a photo template made into a short video (headline version B)
     is_video = render.has_video(tpl) or is_motion
     safe = re.sub(r"[^A-Za-z0-9_-]+", "-", key)[:60]
@@ -947,10 +858,9 @@ def enabled_types() -> list[str]:
 
 
 def run_team_matches(state: dict, now: datetime, team: str, match_kinds: list[str],
-                     milestone_kinds: list[str], table_on: bool) -> bool:
+                     table_on: bool) -> bool:
     """Match stories for one team. Kinds here are base names (preview, fulltime, ...)."""
     had_final_error = False
-    recent: list[dict] | None = None
     for m in gather_matches(team):
         mid = match_key(m)
         ms = state["matches"].setdefault(mid, {})
@@ -989,7 +899,7 @@ def run_team_matches(state: dict, now: datetime, team: str, match_kinds: list[st
                                        match_label(m, data, base), meta)
             save_state(state)
 
-        # ---- follow-ups after full-time: one milestone, then the league table ----
+        # ---- follow-up after full-time: the league table ----
         finished = m.get("status") in ("FINISHED", "AWARDED") and now < ko + FULLTIME_WINDOW
         if not finished:
             continue
@@ -1000,31 +910,11 @@ def run_team_matches(state: dict, now: datetime, team: str, match_kinds: list[st
             continue
         full = match_data(m, "fulltime")
         meta = {"match_id": mid, "competition": full["competition"], "team": team}
-        if milestone_kinds and (ms.get("milestone") or {}).get("state") not in ("posted", "failed", "none"):
-            rec = ms.setdefault("milestone", {})
-            if not rec.get("kind"):
-                if recent is None:
-                    recent = fetch_recent_finished(team)
-                options = [(k, d) for k, d in find_milestones(m, recent) if k in milestone_kinds]
-                if not options:
-                    rec["state"] = "none"
-                else:
-                    rec["kind"], rec["fields"] = options[0]
-            if rec.get("kind"):
-                data = {**full, **rec["fields"]}
-                label = f"{rec['fields']['milestone_title'].title()}: {match_label(m, full, 'fulltime', False)}"
-                if team == "women":
-                    label = f"Women: {label}"
-                had_final_error |= attempt(state, kind_for(rec["kind"], team), data, f"{mid}-{rec['kind']}",
-                                           rec, label, meta)
-                save_state(state)
         source = table_source(m) if table_on else None
         if source:
             rec = ms.setdefault("table", {})
             if rec.get("state") in ("posted", "failed", "missed"):
                 continue
-            if milestone_kinds and (ms.get("milestone") or {}).get("state") not in ("posted", "failed", "none"):
-                continue  # milestone goes first
             if now > ko + TABLE_WINDOW:
                 rec["state"] = "missed"
                 continue
@@ -1062,13 +952,12 @@ def run() -> int:
     # ---- matches (men's and women's teams) ----
     for team in TEAMS:
         match_kinds = [b for b in MATCH_TYPES if kind_for(b, team) in kinds]
-        milestone_kinds = [b for b in MILESTONES if kind_for(b, team) in kinds]
         table_on = kind_for("table", team) in kinds
-        if not (match_kinds or milestone_kinds or table_on):
+        if not (match_kinds or table_on):
             continue
         if team == "men" and not FD_TOKEN:
             log("ℹ️  FOOTBALL_DATA_TOKEN is not set; all men's matches come from arsenal.com.")
-        had_final_error |= run_team_matches(state, now, team, match_kinds, milestone_kinds, table_on)
+        had_final_error |= run_team_matches(state, now, team, match_kinds, table_on)
 
     # ---- news ----
     if "headline" in kinds:
@@ -1163,6 +1052,11 @@ def check() -> int:
             nxt = [m for m in ms if m.get("status") in ("TIMED", "TBC", "IN_PLAY", "PAUSED")]
             if nxt:
                 log(f"✅ arsenal.com, {name}: next match {describe_next(nxt[0])}")
+                d = match_data(nxt[0], "opponent")
+                logo, where = club_logos.find([d["opponent"], d["opponent_full"]], d["opponent_crest"],
+                                              fd_get if FD_TOKEN else None)
+                log(f"   logo for {d['opponent']}: " + (f"from {where}" if logo else
+                    f"none found, so the name is shown. To add one, upload logos/{club_logos.key(d['opponent_full'])}.png"))
             else:
                 log(f"✅ arsenal.com, {name}: connected; no matches in the next 30 days")
         except arsenal_api.ClubError as e:
@@ -1264,7 +1158,7 @@ def test(kind: str, post: bool) -> int:
                                              if news_filter.NEWS_PHOTOS == "club" else ("", ""))
         data, label = news_data(it), it["title"]
     else:
-        if base == "preview":
+        if base in ("preview", "opponent"):
             ms = [m for m in gather_matches(team, 0, 30) if m.get("status") in ("SCHEDULED", "TIMED")]
             m = ms[0] if ms else None
         else:
@@ -1277,16 +1171,7 @@ def test(kind: str, post: bool) -> int:
                 "last 30 days)." if base == "table" else "."))
             return 1
         try:
-            if base in MILESTONES:
-                data = match_data(m, "fulltime")
-                real = dict(find_milestones(m, fetch_recent_finished(team)))
-                data.update(real.get(base) or SAMPLE_MILESTONES[base])
-                label = f"{data['milestone_title'].title()}: {match_label(m, data, 'fulltime', False)}"
-                if team == "women":
-                    label = f"Women: {label}"
-                if base not in real:
-                    log(f"(The last match wasn't a real '{base}' milestone, so example milestone text is used.)")
-            elif base == "table":
+            if base == "table":
                 data = club_table_data(m, {}) if table_source(m) == "club" else table_data(m)
                 if not data:
                     log("The league table doesn't include the latest match yet; try again later.")

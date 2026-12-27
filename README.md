@@ -20,10 +20,10 @@ for free, even when your computer is off.
   API. It never double-posts, retries failures up to 3 times, and skips stories that are
   more than 12 hours late.
 * **Auto stories for Arsenal** (`scripts/auto_stories.py`): your own templates, filled
-  with live data and posted automatically: a matchday preview 3 hours before kick-off,
+  with live data and posted automatically: an opponent preview with both clubs' logos the
+  day before, a matchday preview 3 hours before kick-off,
   the half-time score, the full-time result, and every new Arsenal headline. See
-  [Auto stories](#auto-stories-arsenal). It also tells the match story: a milestone
-  (comeback, winning or unbeaten run, big win, clean sheet) and the updated league table.
+  [Auto stories](#auto-stories-arsenal). After league matches it also posts the updated league table.
   The men's and women's teams each have their own set of templates.
 * **Weekly feed post** (`scripts/feed_posts.py`): every Monday at 9:00 AM UK time, a
   "Fixtures this week" carousel on your feed, with a men's and a women's slide. See
@@ -240,31 +240,46 @@ and paste it into the cronjob.
 ## Auto stories (Arsenal)
 
 The **Auto stories** panel on the dashboard has three tabs: **Men's matches**,
-**Women's matches** and **News**. The men's and women's tabs have the same eight templates
+**Women's matches** and **News**. The men's and women's tabs have the same templates
 each, so the two teams can have different designs; the women's files end in `-women`
 (e.g. `templates/fulltime-women.json`). Each tab shows how many of its templates are on.
 
 | Template | Posts | Notes |
 |---|---|---|
+| Opponent preview | From noon (your `TIMEZONE`) the day before the match | See [Opponent preview](#opponent-preview) |
 | Matchday preview | 3 hours before kick-off | Change it, or test another time, on the Insights page |
 | Team line-up | When @arsenal / @arsenalwfc posts the team news | See [Club posts](#club-posts-goals-half-time-full-time-line-ups) |
 | Goal | When @arsenal / @arsenalwfc posts a goal | See [Club posts](#club-posts-goals-half-time-full-time-line-ups) |
 | Half-time score | When @arsenal / @arsenalwfc posts the half-time score | See [Club posts](#club-posts-goals-half-time-full-time-line-ups) |
 | Full-time result | When @arsenal / @arsenalwfc posts full-time | If they haven't within 30 minutes of the match ending, it's made from arsenal.com's match data instead |
 | News headline | For every new men's or women's article on arsenal.com | Full-screen article photo, headline and summary. Academy, club and foundation articles and photo galleries are skipped. At most 3 per check; articles older than 6 hours are skipped |
-| Milestone: comeback | After a win from behind at half-time | |
-| Milestone: run | At 3, 5, 7 or 10 wins in a row (then every 5), or every 5 matches unbeaten | Counts every competition |
-| Milestone: big win | After a win by 3 or more goals | |
-| Milestone: clean sheet | When Arsenal don't concede | |
 | League table | Men: after Premier League and Champions League league-phase matches (needs the football-data.org key). Women: after Women's Super League matches | Shows 5 rows around Arsenal |
 
-**The match story, in order:** the full-time result first. About 5 minutes later comes
-**one** milestone, the most notable one that applies, in the order listed above. Then the
+**After a match:** the full-time result first. At least 5 minutes later the
 league table follows, but only once the table includes the result, so it never shows
 the old positions. If the table isn't updated within 12 hours, it's skipped.
 
 Each story posts **once**, automatically, with no approval step. It's retried up to 3
 times if Instagram rejects it, and GitHub emails you if it still fails.
+
+### Opponent preview
+
+A video story for each match, men's and women's separately: "ARSENAL VS CRYSTAL PALACE",
+both logos, the competition, the date and the kick-off time in your `TIMEZONE`. It goes out
+once, between noon and midnight the day before the match. To start earlier or later, add
+`"opponent_hour": 9` (0-23) to `settings.json`. Matches with no kick-off time yet are skipped.
+
+**Logos** come from football-data.org (needs its free key), including for women's and cup
+matches, where the club is looked up by name. If a logo is missing or looks soft, upload your
+own to a `logos/` folder, named after the club: `logos/crystal-palace.png`,
+`logos/london-city-lionesses.png`, `logos/arsenal.png` (transparent PNG, 600 px or larger). An
+uploaded logo always wins. Without any logo, the club's name is shown in a white circle.
+**Actions → Check setup** says which logo each team's next opponent will get. Club logos are
+trademarks, so check you're happy with how you use them.
+
+The templates are `templates/opponent.json` and `templates/opponent-women.json`; both use
+`templates/opponent-video.mp4` as the background. In the editor, the logos are boxes you can
+move and resize like any other.
 
 **Where the match data comes from:**
 
@@ -306,7 +321,10 @@ Only **club updates** become stories: injuries and returns, team news, signings 
 departures, contracts, awards, tributes, the manager confirming something, and
 announcements. A headline has to be one of those to count, from news sites and arsenal.com
 alike, so features, analysis and club content (Bench Cam, Access All Areas, behind the
-scenes, Christmas traditions…) are left out. Also left out, from every source: galleries, match reports and results, player
+scenes, Christmas traditions…) are left out. arsenal.com is checked more strictly: only
+pages under `arsenal.com/news/` count (not features, long reads, quizzes or ticket
+information), and press conference transcripts, player quotes and match reaction are left
+out too. Also left out, from every source: galleries, match reports and results, player
 ratings, live blogs, videos, previews and predictions, betting, opinion and pundits,
 question headlines, quizzes, transfer rumours and gossip, features and reviews, and other
 clubs' news (`scripts/news_filter.py`). When
@@ -321,7 +339,7 @@ in. While version B is switched on, headline stories alternate between A (photo)
 (motion), and the weekly insights compare them. In the dashboard's template editor, the
 **Motion** switch and its settings (seconds, zoom, text animation) work on any photo story
 template. To see one before it goes out, run **Actions → Test an auto story** with
-`headline` and version `B`.
+`headline` and version `A` (or `B` while an A/B test is running).
 
 **Photos:** news sites' photos usually belong to agencies such as Getty or PA, which do
 chase Instagram reposts. So by default (`NEWS_PHOTOS` = `club`) a news site's story uses
@@ -401,8 +419,6 @@ background if your account is allowed to use them. Headlines are used as short t
 | `{home_scorers}` `{away_scorers}` | Saka 23' … (only if the free data includes scorers) | full-time |
 | `{headline}` `{summary}` | the article title, and its short description (up to about 150 characters, cut at a sentence or word) | headline |
 | `{source}` `{published}` | Arsenal.com, 13 Dec, 3:05 PM | headline |
-| `{milestone_title}` `{milestone_text}` | 5 WINS IN A ROW, 5 straight wins | milestones (plus all full-time fields) |
-| `{streak_count}` | 5 | run milestone |
 | `{table_title}` `{after_match}` | PREMIER LEAGUE TABLE, After Chelsea 1–3 Arsenal | table (plus all full-time fields) |
 | `{arsenal_position}` `{arsenal_points}` | 2nd, 38 | table |
 | `{row1_pos}` … `{row5_pos}`, `{rowN_team}`, `{rowN_played}`, `{rowN_won}`, `{rowN_draw}`, `{rowN_lost}`, `{rowN_gd}`, `{rowN_pts}` | 2, Arsenal, 17, 12, 2, 3, +20, 38 | table |

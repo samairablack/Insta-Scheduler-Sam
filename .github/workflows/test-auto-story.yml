@@ -6,9 +6,8 @@ on:
       type:
         description: "Which template to test"
         type: choice
-        options: [fulltime, halftime, preview, headline, playerpost, comeback, streak, bigwin, cleansheet, table,
-                  fulltime-women, halftime-women, preview-women, comeback-women, streak-women,
-                  bigwin-women, cleansheet-women, table-women]
+        options: [fulltime, halftime, opponent, preview, headline, playerpost, table,
+                  fulltime-women, halftime-women, opponent-women, preview-women, table-women]
         default: fulltime
       version:
         description: "Which version of the template (B = the version being tested, e.g. the motion headline)"
