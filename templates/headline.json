@@ -69,5 +69,6 @@
     "seconds": 8,
     "zoom": "gentle",
     "text": true
-  }
+  },
+  "music": "music/news.m4a"
 }

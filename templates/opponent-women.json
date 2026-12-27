@@ -144,5 +144,6 @@
     }
   ],
   "background": "templates/opponent.jpg",
-  "video": "templates/opponent-video.mp4"
+  "video": "templates/opponent-video.mp4",
+  "music": "music/opponent.m4a"
 }

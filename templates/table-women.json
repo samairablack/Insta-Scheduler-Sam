@@ -603,5 +603,6 @@
       "upper": true
     }
   ],
-  "background": "templates/table-women.jpg"
+  "background": "templates/table-women.jpg",
+  "music": "music/table.m4a"
 }

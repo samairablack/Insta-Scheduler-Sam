@@ -36,6 +36,9 @@ Optional template keys (feed posts):
                      (or, without one, the background) slowly zooms in and drifts up; the
                      headline box(es) slide up and fade in at 0.3 s, the other text at 0.8 s.
                      zoom: "none", "gentle" (10%) or "strong" (20%). text: false keeps it still.
+  "music": "music/goal.m4a"      stories only: a track for the story. Videos get it as their sound
+                     (unless they have their own); a still picture becomes a video as long as
+                     the track. If music/<name>-win.m4a exists, a win uses that one.
   "card": {...}      a social-post card (player Instagram posts): profile picture, name, tick,
                      handle and the post's text, in a rounded box that grows with the text.
                      Keys: x, w, bottom (where the card's bottom edge sits), pad, radius, fill,
@@ -738,6 +741,67 @@ def render_video(template: dict, data: dict, max_seconds: int = 60) -> bytes:
         if res.returncode != 0 or not out.is_file():
             raise RuntimeError(f"Couldn't make the video story: {(res.stderr or '').strip()[-300:]}")
         return out.read_bytes()
+
+
+# --------------------------------------------------------------------------- #
+# Music. Everything here falls back to the silent story: a story never fails because of its music.
+# --------------------------------------------------------------------------- #
+def music_for(template: dict, data: dict) -> Path | None:
+    name = str(template.get("music") or "")
+    path = ROOT / name
+    if not name or not path.is_file():
+        return None
+    win = path.with_name(f"{path.stem}-win{path.suffix}")
+    return win if data.get("result") == "WIN" and win.is_file() else path
+
+
+def media_info(path: Path) -> tuple[float, bool]:
+    """(length in seconds, has sound)"""
+    import subprocess
+    err = subprocess.run([ffmpeg_exe(), "-hide_banner", "-i", str(path)], capture_output=True, text=True).stderr or ""
+    m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", err)
+    return (int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if m else 0.0), "Audio:" in err
+
+
+def add_music(video: bytes, track: Path) -> bytes:
+    """The video with the track as its sound (repeated or cut to fit), or unchanged if it already
+    has sound or something goes wrong."""
+    import subprocess
+    import tempfile
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            src, out = Path(tmp) / "in.mp4", Path(tmp) / "out.mp4"
+            src.write_bytes(video)
+            seconds, sound = media_info(src)
+            if sound or seconds < 1:
+                return video
+            fade = 0.15 if abs(seconds - media_info(track)[0]) < 0.4 else 0.8
+            res = subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(src), "-stream_loop", "-1", "-i", str(track),
+                                  "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-af", f"afade=t=out:st={seconds - fade:.3f}:d={fade}",
+                                  "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", "-t", f"{seconds:.3f}",
+                                  "-movflags", "+faststart", str(out)], capture_output=True, timeout=120)
+            return out.read_bytes() if res.returncode == 0 and out.is_file() else video
+    except (OSError, RuntimeError, subprocess.SubprocessError):
+        return video
+
+
+def still_with_music(jpeg: bytes, track: Path) -> bytes | None:
+    """A still picture as a video with the track, as long as the track. None if it can't be made."""
+    import subprocess
+    import tempfile
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            pic, out = Path(tmp) / "in.jpg", Path(tmp) / "out.mp4"
+            pic.write_bytes(jpeg)
+            seconds = max(3.0, min(59.0, media_info(track)[0]))
+            res = subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-i", str(pic), "-i", str(track),
+                                  "-map", "0:v:0", "-map", "1:a:0", "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "veryfast",
+                                  "-tune", "stillimage", "-crf", "16", "-profile:v", "high", "-level", "4.1",
+                                  "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", "-t", f"{seconds:.3f}",
+                                  "-movflags", "+faststart", str(out)], capture_output=True, timeout=180)
+            return out.read_bytes() if res.returncode == 0 and out.is_file() else None
+    except (OSError, RuntimeError, subprocess.SubprocessError):
+        return None
 
 
 def render_jpeg(template: dict, data: dict, quality: int = 90, photo: Image.Image | None = None) -> bytes:

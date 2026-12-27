@@ -2,5 +2,6 @@
   "name": "Branch List 2",
   "enabled": true,
   "boxes": [],
-  "background": "templates/branches-2.jpg"
+  "background": "templates/branches-2.jpg",
+  "music": "music/branches.m4a"
 }

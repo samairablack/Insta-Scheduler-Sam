@@ -764,6 +764,17 @@ def fetch_photo(url: str | None):
         return None
 
 
+# Sad news goes out without music
+SAD_NEWS = re.compile(r"\b(?:dies|died|dead|death|passe[sd] away|passing|rest in peace|rip|funeral|mourn\w*|condolences?|"
+                      r"in memory|obituary|tributes?|cancer|tragic\w*|tragedy|minute'?s silence|remembrance)\b", re.I)
+
+
+def story_music(tpl: dict, data: dict):
+    """The template's track for this story, or None."""
+    words = " ".join(str(data.get(k) or "") for k in ("headline", "summary", "post_text"))
+    return None if SAD_NEWS.search(words) else render.music_for(tpl, data)
+
+
 def make_story(kind: str, data: dict, key: str, rec: dict, post: bool = True) -> str | None:
     """Render, host and (optionally) publish. Updates rec. Returns image URL."""
     variant = rec.get("variant", "A")
@@ -802,6 +813,15 @@ def make_story(kind: str, data: dict, key: str, rec: dict, post: bool = True) ->
             wide = bool(area) and area["w"] >= area["h"]
             photo = fetch_photo((data.get("photo_url_wide") if wide else None) or data.get("photo_url"))
         media = render.render_jpeg(tpl, data, photo=photo)
+    track = None if resuming else story_music(tpl, data)
+    if track and is_video:
+        media = render.add_music(media, track)
+    elif track:  # a picture can't carry sound, so it becomes a short video
+        clip = render.still_with_music(media, track)
+        if clip:
+            media, is_video, name = clip, True, name[:-4] + ".mp4"
+        else:
+            log("   couldn't add the music; posting the picture without it")
     if DRY_RUN:
         out = ROOT / "out"
         out.mkdir(exist_ok=True)

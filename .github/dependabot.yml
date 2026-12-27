@@ -6,6 +6,9 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    ignore:  # version 5 dropped the face finder that photo_crop.py uses
+      - dependency-name: opencv-python-headless
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:

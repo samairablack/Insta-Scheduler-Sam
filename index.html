@@ -464,6 +464,15 @@
           </div>
         </div>
         <div>
+          <div id="edMusicBox">
+            <h3>Music</h3>
+            <div class="row" style="gap:8px;margin-bottom:6px;align-items:center">
+              <label class="field">Track<select id="pMusic"></select></label>
+              <audio id="edMusicPlay" controls preload="none" style="height:34px;max-width:230px"></audio>
+            </div>
+            <p class="hint">A still design is posted as a short video so it can carry the music. A background video
+              with its own sound keeps it.</p>
+          </div>
           <h3>Live data fields</h3>
           <p class="hint">Click a field to add it to the selected box. The values are examples. Change them to test long names or headlines.</p>
           <div class="fields" id="edFields"></div>
@@ -827,10 +836,12 @@
     try {
       if (!s.branch) { const info = await gh(repo()); s.branch = info.default_branch; saveSettings(); }
       const sha = await headSha();
-      const [csv, st, auto, ins, sets, listing, feed, bdays, pics] = await Promise.all([readText("schedule.csv", sha), readText("status.json", sha),
+      const [csv, st, auto, ins, sets, listing, feed, bdays, pics, songs] = await Promise.all([readText("schedule.csv", sha), readText("status.json", sha),
         readText("auto_state.json", sha), readText("insights.json", sha), readText("settings.json", sha),
         gh(repo(`/contents/templates?ref=${enc(sha)}`)).catch(() => []), readText("feed_state.json", sha),
-        readText("birthdays.csv", sha), gh(repo(`/contents/player-photos?ref=${enc(sha)}`)).catch(() => [])]);
+        readText("birthdays.csv", sha), gh(repo(`/contents/player-photos?ref=${enc(sha)}`)).catch(() => []),
+        gh(repo(`/contents/music?ref=${enc(sha)}`)).catch(() => [])]);
+      state.music = (Array.isArray(songs) ? songs : []).filter(f => /\.(m4a|mp3|wav|aac)$/i.test(f.name) && !/-win\./.test(f.name)).map(f => `music/${f.name}`);
       const [bh = [], ...br] = parseCSV((bdays || "").replace(/^\uFEFF/, ""));
       state.birthdays = br.map(r => Object.fromEntries(bh.map((k, i) => [k.trim().toLowerCase(), (r[i] ?? "").trim()]))).filter(p => p.name);
       state.playerPhotos = (Array.isArray(pics) ? pics : []).map(f => slugName(f.name.replace(/\.[^.]+$/, "")));
@@ -1515,11 +1526,27 @@
     P("pWhen").replaceChildren(h("option", { value: "" }, "Always"),
       ...Object.keys(ed.data).map(k => h("option", { value: k }, `when {${k}} has a value`)));
     const sel = P("pFont"); sel.replaceChildren(...Object.keys(FONTS).map(f => h("option", { value: f }, f)));
+    $("#edMusicBox").classList.toggle("hidden", feed);
+    const tracks = [...new Set([...(state.music || []), ...(ed.tpl.music ? [ed.tpl.music] : [])])];
+    $("#pMusic").replaceChildren(h("option", { value: "" }, "No music"), ...tracks.map(t => h("option", { value: t },
+      t.replace(/^music\//, "").replace(/\.[^.]+$/, "").replace(/-/g, " ").replace(/^./, c => c.toUpperCase()))));
+    $("#pMusic").value = ed.tpl.music || ""; syncMusic();
     renderFields(); renderBoxes(); selectBox(-1); redraw();
     $("#editor").classList.remove("hidden");
     document.body.style.overflow = "hidden";
   }
+  function syncMusic() {
+    const a = $("#edMusicPlay"), t = $("#pMusic").value;
+    a.pause(); a.classList.toggle("hidden", !t);
+    if (t) a.src = repoFileUrl(t); else a.removeAttribute("src");
+  }
+  $("#pMusic").addEventListener("change", () => {
+    if (!ed.tpl) return;
+    if ($("#pMusic").value) ed.tpl.music = $("#pMusic").value; else delete ed.tpl.music;
+    syncMusic();
+  });
   function closeEditor() {
+    $("#edMusicPlay").pause();
     $("#editor").classList.add("hidden"); document.body.style.overflow = "";
     if (ed.tpl && ed.tpl._videoObjectUrl) URL.revokeObjectURL(ed.tpl._videoObjectUrl);
     setVideo(null);

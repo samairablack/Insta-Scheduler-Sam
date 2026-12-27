@@ -30,5 +30,6 @@
     "tick": true,
     "show_handle": true
   },
-  "boxes": []
+  "boxes": [],
+  "music": "music/news.m4a"
 }
