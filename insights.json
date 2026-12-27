@@ -915,9 +915,33 @@
    "variant": "A"
   },
   "18028780337714839": {
+   "final": {
+    "navigation": 33,
+    "reach": 25,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 1,
+    "tap_exit": 6,
+    "tap_forward": 26,
+    "total_interactions": 0,
+    "views": 39
+   },
    "label": "s20261227-1000-z4nh",
    "posted_at": "2026-12-27T15:00:50Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-27T16:02:12Z",
+     "navigation": 33,
+     "reach": 25,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_exit": 6,
+     "tap_forward": 26,
+     "total_interactions": 0,
+     "views": 39
+    }
+   },
    "source": "scheduled",
    "status": "collecting",
    "type": "scheduled",
@@ -1684,6 +1708,19 @@
    "type": "headline",
    "variant": "A"
   },
+  "18125441210062836": {
+   "competition": "Premier League",
+   "label": "Crystal Palace vs Arsenal (Premier League)",
+   "match_id": "men-2026-12-27",
+   "posted_at": "2026-12-27T16:02:10Z",
+   "preview_hours": 3.0,
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "men",
+   "type": "preview",
+   "variant": "A"
+  },
   "18126031333822528": {
    "final": {
     "navigation": 165,
@@ -1764,9 +1801,35 @@
    "variant": "A"
   },
   "18134187038478266": {
+   "final": {
+    "navigation": 30,
+    "reach": 46,
+    "replies": 0,
+    "shares": 1,
+    "swipe_forward": 1,
+    "tap_back": 4,
+    "tap_exit": 2,
+    "tap_forward": 23,
+    "total_interactions": 1,
+    "views": 80
+   },
    "label": "s20261230-1000-ejn5",
    "posted_at": "2026-12-27T15:00:58Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-27T16:02:12Z",
+     "navigation": 30,
+     "reach": 46,
+     "replies": 0,
+     "shares": 1,
+     "swipe_forward": 1,
+     "tap_back": 4,
+     "tap_exit": 2,
+     "tap_forward": 23,
+     "total_interactions": 1,
+     "views": 80
+    }
+   },
    "source": "scheduled",
    "status": "collecting",
    "type": "scheduled",

@@ -252,7 +252,14 @@
       "halftime": {},
       "kickoff": "2026-12-27T19:00:00Z",
       "opponent": {},
-      "preview": {},
+      "preview": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/7f6f16135a55722fa6a8a4bebc16422bb8306ef2/preview-men-2026-12-27-preview-1798387318.jpg",
+        "media_id": "18125441210062836",
+        "posted_at": "2026-12-27T16:02:10Z",
+        "state": "posted",
+        "variant": "A"
+      },
       "preview_hours": 3.0
     },
     "women-2026-12-16": {
@@ -1526,10 +1533,20 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-27T16:02:10Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/7f6f16135a55722fa6a8a4bebc16422bb8306ef2/preview-men-2026-12-27-preview-1798387318.jpg",
+      "key": "men-2026-12-27-preview",
+      "label": "Crystal Palace vs Arsenal (Premier League)",
+      "media_id": "18125441210062836",
+      "state": "posted",
+      "type": "preview",
+      "variant": "A"
     }
   ],
   "timing_counts": {
-    "3": 1
+    "3": 2
   },
   "variant_counts": {
     "fulltime": {
@@ -1549,7 +1566,7 @@
       "B": 0
     },
     "preview": {
-      "A": 1,
+      "A": 2,
       "B": 0
     },
     "preview-women": {
