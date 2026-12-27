@@ -1923,9 +1923,33 @@
    "variant": "A"
   },
   "18138564514764409": {
+   "final": {
+    "navigation": 34,
+    "reach": 31,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 1,
+    "tap_exit": 8,
+    "tap_forward": 25,
+    "total_interactions": 0,
+    "views": 41
+   },
    "label": "Team news: Dowman one of four changes for Palace trip",
    "posted_at": "2026-12-27T17:50:17Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-27T18:52:15Z",
+     "navigation": 34,
+     "reach": 31,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_exit": 8,
+     "tap_forward": 25,
+     "total_interactions": 0,
+     "views": 41
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
