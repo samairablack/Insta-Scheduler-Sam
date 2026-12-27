@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-27T18:00:37Z",
+    "last_ok": "2026-12-27T18:05:48Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -104,6 +104,15 @@
         "posted": "2026-12-27T17:45:24+0000",
         "result": "skipped: not a goal, half-time, full-time or line-up post",
         "state": "skipped"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-27T18:01:44Z",
+        "caption": "Locked in.",
+        "link": "https://www.instagram.com/p/DhdhfBCD7rb/",
+        "posted": "2026-12-27T18:01:26+0000",
+        "result": "skipped: not a goal, half-time, full-time or line-up post",
+        "state": "skipped"
       }
     ],
     "pending": {},
@@ -136,7 +145,8 @@
         "17974379436216853",
         "17942873925412378",
         "17927144061459807",
-        "17971470548983026"
+        "17971470548983026",
+        "18185084557450475"
       ],
       "arsenalwfc": [
         "18122987062789942",
