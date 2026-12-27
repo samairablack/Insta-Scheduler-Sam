@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-27T18:16:05Z",
+    "last_ok": "2026-12-27T18:21:14Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -113,6 +113,15 @@
         "posted": "2026-12-27T18:01:26+0000",
         "result": "skipped: not a goal, half-time, full-time or line-up post",
         "state": "skipped"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-27T18:20:14Z",
+        "caption": "Gunners in SE25 🫡⁣\n⁣\n🤝 ComAve",
+        "link": "https://www.instagram.com/reel/DhdjgbOudat/",
+        "posted": "2026-12-27T18:19:38+0000",
+        "result": "skipped: not a goal, half-time, full-time or line-up post",
+        "state": "skipped"
       }
     ],
     "pending": {},
@@ -146,7 +155,8 @@
         "17942873925412378",
         "17927144061459807",
         "17971470548983026",
-        "18185084557450475"
+        "18185084557450475",
+        "18148744687720187"
       ],
       "arsenalwfc": [
         "18122987062789942",
