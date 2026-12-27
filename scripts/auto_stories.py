@@ -116,7 +116,7 @@ HALFTIME_WINDOW = timedelta(minutes=90)   # after kick-off; excludes pauses befo
 HALFTIME_GUESS = (timedelta(minutes=45), timedelta(minutes=70))
 FULLTIME_WINDOW = timedelta(hours=8)      # after kick-off
 # Half-time and full-time normally come from the club's Instagram posts (club_posts.py).
-# Then half-time isn't made from data at all, and full-time from data is only a back-up,
+# Then half-time from data is only a back-up (club_posts.check_half_time), and so is full-time,
 # posted if the club hasn't posted full-time within this long of the match ending.
 CLUB_POSTS_ON = (os.environ.get("CLUB_POSTS") or "on").strip().lower() not in ("off", "0", "false", "no")
 FULLTIME_BACKUP = timedelta(minutes=30)
@@ -875,7 +875,7 @@ def run_team_matches(state: dict, now: datetime, team: str, match_kinds: list[st
             if rec.get("state") in ("posted", "failed"):
                 continue
             if CLUB_POSTS_ON and base == "halftime":
-                continue  # comes from the club's Instagram post
+                continue  # club_posts.py: the club's Instagram post, or the match data as a back-up
             if CLUB_POSTS_ON and base == "fulltime" and rec.get("state") != "processing":
                 seen = ms.get("finished_seen_at")
                 if not seen or (now < parse_utc(seen) + FULLTIME_BACKUP and not ms.get("result_post_seen_at")):

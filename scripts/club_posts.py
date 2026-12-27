@@ -8,7 +8,8 @@ a goal, half-time, full-time or team line-up update, it reads the caption (score
 minute, names) and posts a story on YOUR templates:
 
     goal / goal-women          a goal: {scorer}, {scorer_surname}, {minute}, {score}
-    halftime / halftime-women  half-time score (replaces the arsenal.com-based story)
+    halftime / halftime-women  half-time score (match data is the back-up if no half-time
+                               post is recognised within 2 minutes of the break)
     fulltime / fulltime-women  full-time score (arsenal.com data is the back-up if no
                                full-time post appears within 30 minutes of the end)
     lineup / lineup-women      team line-up: {lineup}, {bench}, or "Team news is in"
@@ -42,6 +43,7 @@ import re
 import subprocess
 import sys
 import time
+import unicodedata
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -63,6 +65,10 @@ RESULT_POST_AFTER = timedelta(minutes=100)
 # Goals from arsenal.com's live score, checked every minute in live mode: when Arsenal's score
 # goes up, the bot waits this long for the club's own post (it names the scorer and minute),
 # then posts the goal story from the score alone. Set CLUB_GOAL_WAIT_SECONDS=0 for fastest.
+# The club's half-time post often doesn't say "HT" or the score ("All to play for in the second
+# half 👊"). Once the match data says it's half-time, wait this long for a post, then use the data.
+HALFTIME_WAIT = timedelta(minutes=2)
+HALFTIME_LATEST = timedelta(minutes=75)   # after kick-off: too late for a half-time story
 GOAL_WAIT = timedelta(seconds=float(os.environ.get("CLUB_GOAL_WAIT_SECONDS") or 90))
 LIVE_SCORE_ON = (os.environ.get("LIVE_SCORE_GOALS") or "on").strip().lower() not in ("off", "0", "false", "no")
 CHECK_EVERY = 60          # seconds between Instagram checks in live mode
@@ -83,6 +89,11 @@ KIND_NAMES = {"goal": "Goal", "halftime": "Half-time score", "fulltime": "Full-t
 _account: dict | None = None
 
 
+def plain(caption: str) -> str:
+    """Fancy letters as ordinary ones ("𝗧𝗘𝗔𝗠𝙉𝙀𝙒𝙎" -> "TEAMNEWS"), without invisible characters."""
+    return re.sub("[\u200b\u2060-\u2064\ufeff]", "", unicodedata.normalize("NFKC", caption or ""))
+
+
 def club_media(username: str, limit: int = 10) -> list[dict]:
     """Newest-first public posts of another business account (Business Discovery)."""
     if ig.LOGIN_TYPE != "Unified Login":
@@ -95,7 +106,8 @@ def club_media(username: str, limit: int = 10) -> list[dict]:
     fields = (f"business_discovery.username({username})"
               f"{{media.limit({limit}){{id,caption,media_type,permalink,timestamp}}}}")
     data = ig.api("GET", acct["user_id"], {"fields": fields})
-    return ((data.get("business_discovery") or {}).get("media") or {}).get("data") or []
+    media = ((data.get("business_discovery") or {}).get("media") or {}).get("data") or []
+    return [{**x, "caption": plain(x.get("caption"))} for x in media]
 
 
 # --------------------------------------------------------------------------- #
@@ -104,7 +116,7 @@ def club_media(username: str, limit: int = 10) -> list[dict]:
 RX = {
     "fulltime": re.compile(r"FULL[\s-]?TIME|\bFT\b|FINAL WHISTLE", re.I),
     "halftime": re.compile(r"HALF[\s-]?TIME|\bHT\b|AT THE BREAK|\bTHE INTERVAL\b|HALF[\s-]?WAY", re.I),
-    "lineup": re.compile(r"TEAM NEWS|LINE[\s-]?UPS?\b|STARTING (?:XI|ELEVEN|LINE)|HOW WE LINE UP|\bOUR XI\b", re.I),
+    "lineup": re.compile(r"TEAM\s*NEWS|LINE[\s-]?UPS?\b|STARTING (?:XI|ELEVEN|LINE)|HOW WE LINE UP|\bOUR XI\b", re.I),
     "goal": re.compile(r"\bGO+A+L+S?\b|⚽", re.I),
 }
 SCORE = re.compile(r"(?<![\d+:])(\d{1,2})\s?[-–—]\s?(\d{1,2})(?![\d'’′:-])")
@@ -183,7 +195,7 @@ def find_lineup(caption: str, names: list[str]) -> tuple[list[str], list[str]]:
 
 def classify(caption: str) -> tuple[str | None, dict, str]:
     """(kind, fields, reason). kind is goal/halftime/fulltime/lineup or None."""
-    cap = (caption or "").strip()
+    cap = plain(caption).strip()
     if not cap:
         return None, {}, "no caption"
     score = SCORE.search(cap)
@@ -580,6 +592,52 @@ def check_live_score(state: dict, matches: list[dict], names: list[str] | None =
 
 
 # --------------------------------------------------------------------------- #
+# Half-time from the match data (back-up)
+# --------------------------------------------------------------------------- #
+def check_half_time(state: dict, matches: list[dict]) -> bool:
+    """Post the half-time story from the match data (arsenal.com, else football-data.org) if the
+    club's own post hasn't made it. Returns True if a final error happened."""
+    had_final_error = False
+    on = auto.enabled_types()
+    now = auto.now_utc()
+    for m in matches:
+        team = auto.team_of(m)
+        story = auto.kind_for("halftime", team)
+        ko = auto.parse_utc(m["utcDate"])
+        if story not in on or not (ko + timedelta(minutes=40) <= now <= ko + HALFTIME_LATEST):
+            continue
+        mid = auto.match_key(m)
+        ms = state["matches"].setdefault(mid, {})
+        rec = ms.setdefault("halftime", {})
+        if rec.get("state") in ("posted", "failed") or str(rec.get("source", "")).startswith("@"):
+            continue  # done, or being made from the club's post
+        saved = ms.get("halftime_score")
+        if not saved:
+            src = next((x for x in (live_club_match(m), m) if x and auto.due_match_story(x, "halftime", now)), None)
+            if not src:
+                continue
+            home, away, _ = auto.match_scores(src, "halftime")
+            if home is None or away is None:
+                continue
+            # kept, so a retry still works once the second half is under way
+            saved = ms["halftime_score"] = {"home": home, "away": away, "seen_at": ig.iso(now)}
+        if now < auto.parse_utc(saved["seen_at"]) + HALFTIME_WAIT:
+            continue
+        data = story_data(m, "halftime", {"home_goals": saved["home"], "away_goals": saved["away"]}, "", [])
+        rec["source"] = "match data"
+        meta = {"match_id": mid, "competition": data["competition"], "team": team, "source": "match data"}
+        had_final_error |= auto.attempt(state, story, data, f"{mid}-halftime", rec,
+                                        auto.match_label(m, data, "fulltime"), meta)
+        add_log(state, {"account": "match data", "state": rec.get("state", ""), "kind": story,
+                        "result": f"{'posted' if rec.get('state') == 'posted' else rec.get('state', '')} as "
+                                  f"{KIND_NAMES['halftime']}{' (women)' if team == 'women' else ''} "
+                                  f"({saved['home']}-{saved['away']}): no half-time post recognised"
+                                  + (f": {rec.get('error')}" if rec.get("error") else "")})
+        auto.save_state(state)
+    return had_final_error
+
+
+# --------------------------------------------------------------------------- #
 # Live mode
 # --------------------------------------------------------------------------- #
 def git(*args: str) -> bool:
@@ -647,6 +705,7 @@ def live() -> int:
             check_live_score(state, watching, names)   # first: sets the starting score if we joined mid-match
             check_club_posts(state, watching, names)
             check_live_score(state, watching, names)   # again: posts from the score if the club hasn't
+            check_half_time(state, watching)           # the same for half-time
             auto.save_state(state)
         if time.monotonic() - last_full >= (CHECK_EVERY if awaiting_result(matches) else FULL_PASS_EVERY):
             save_and_sync()
