@@ -1041,10 +1041,34 @@
   },
   "18044632328849194": {
    "competition": "Premier League",
+   "final": {
+    "navigation": 29,
+    "reach": 31,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 1,
+    "tap_exit": 2,
+    "tap_forward": 26,
+    "total_interactions": 0,
+    "views": 37
+   },
    "label": "Table: Premier League Table, 1st",
    "match_id": "men-2026-12-27",
    "posted_at": "2026-12-27T21:01:07Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-27T23:11:42Z",
+     "navigation": 29,
+     "reach": 31,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_exit": 2,
+     "tap_forward": 26,
+     "total_interactions": 0,
+     "views": 37
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "team": "men",
@@ -1775,16 +1799,16 @@
   "18125441210062836": {
    "competition": "Premier League",
    "final": {
-    "navigation": 36,
-    "reach": 32,
+    "navigation": 121,
+    "reach": 111,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 2,
-    "tap_back": 2,
-    "tap_exit": 1,
-    "tap_forward": 31,
-    "total_interactions": 0,
-    "views": 45
+    "swipe_forward": 3,
+    "tap_back": 6,
+    "tap_exit": 6,
+    "tap_forward": 106,
+    "total_interactions": 1,
+    "views": 129
    },
    "label": "Crystal Palace vs Arsenal (Premier League)",
    "match_id": "men-2026-12-27",
@@ -1803,6 +1827,19 @@
      "tap_forward": 31,
      "total_interactions": 0,
      "views": 45
+    },
+    "6h": {
+     "at": "2026-12-27T23:11:42Z",
+     "navigation": 121,
+     "reach": 111,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 3,
+     "tap_back": 6,
+     "tap_exit": 6,
+     "tap_forward": 106,
+     "total_interactions": 1,
+     "views": 129
     }
    },
    "source": "auto",
@@ -2141,6 +2178,15 @@
    "type": "headline",
    "variant": "A"
   },
+  "18141095632792344": {
+   "label": "s20261227-1800-brrk",
+   "posted_at": "2026-12-27T23:11:42Z",
+   "snapshots": {},
+   "source": "scheduled",
+   "status": "collecting",
+   "type": "scheduled",
+   "variant": "A"
+  },
   "18141324574737345": {
    "final": {
     "navigation": 133,
@@ -2297,10 +2343,34 @@
   },
   "18144094786631205": {
    "competition": "Premier League",
+   "final": {
+    "navigation": 36,
+    "reach": 35,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 4,
+    "tap_exit": 4,
+    "tap_forward": 28,
+    "total_interactions": 0,
+    "views": 43
+   },
    "label": "Crystal Palace 1–1 Arsenal (Premier League)",
    "match_id": "men-2026-12-27",
    "posted_at": "2026-12-27T20:55:27Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-27T23:11:42Z",
+     "navigation": 36,
+     "reach": 35,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 4,
+     "tap_exit": 4,
+     "tap_forward": 28,
+     "total_interactions": 0,
+     "views": 43
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "team": "men",
