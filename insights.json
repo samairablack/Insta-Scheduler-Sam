@@ -1,11 +1,11 @@
 {
  "analysis": {
-  "generated_at": "2026-12-28T20:56:46Z",
+  "generated_at": "2026-12-28T22:57:38Z",
   "recommendations": [],
   "source": "statistics",
   "stats": {
-   "avg_exit_rate": 0.0734,
-   "avg_reach": 86.7,
+   "avg_exit_rate": 0.0744,
+   "avg_reach": 87.8,
    "by_type": {
     "fulltime": {
      "avg_exit_rate": 0.0503,
@@ -29,8 +29,8 @@
      "stories": 1
     },
     "headline": {
-     "avg_exit_rate": 0.0751,
-     "avg_reach": 85.4,
+     "avg_exit_rate": 0.0764,
+     "avg_reach": 86.8,
      "avg_replies": 0,
      "name": "News headline",
      "stories": 36
@@ -65,7 +65,7 @@
     }
    },
    "experiments": [],
-   "generated_at": "2026-12-28T20:56:46Z",
+   "generated_at": "2026-12-28T22:57:38Z",
    "stories_measured": 48,
    "stories_posted": 61,
    "stories_too_few_viewers": 0,
@@ -103,7 +103,7 @@
    ],
    "window_days": 28
   },
-  "summary": "In the last 28 days, 48 stories were measured with an average reach of 86.7. Scheduled story stories reached the most people on average (133)."
+  "summary": "In the last 28 days, 48 stories were measured with an average reach of 87.8. Scheduled story stories reached the most people on average (133)."
  },
  "stories": {
   "17873659383661718": {
