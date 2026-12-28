@@ -317,16 +317,16 @@
   "17937018885165106": {
    "competition": "Premier League",
    "final": {
-    "navigation": 34,
-    "reach": 32,
+    "navigation": 80,
+    "reach": 75,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 6,
-    "tap_back": 1,
-    "tap_exit": 2,
-    "tap_forward": 25,
+    "swipe_forward": 7,
+    "tap_back": 3,
+    "tap_exit": 5,
+    "tap_forward": 65,
     "total_interactions": 0,
-    "views": 39
+    "views": 85
    },
    "label": "Goal, Crystal Palace vs Arsenal (Premier League)",
    "match_id": "men-2026-12-27",
@@ -344,6 +344,19 @@
      "tap_forward": 25,
      "total_interactions": 0,
      "views": 39
+    },
+    "6h": {
+     "at": "2026-12-28T02:53:16Z",
+     "navigation": 80,
+     "reach": 75,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 7,
+     "tap_back": 3,
+     "tap_exit": 5,
+     "tap_forward": 65,
+     "total_interactions": 0,
+     "views": 85
     }
    },
    "source": "live score",
@@ -1975,6 +1988,15 @@
    "type": "scheduled",
    "variant": "A"
   },
+  "18136053400889165": {
+   "label": "Two wins and no clean sheets in nine - Arsenal keep giving other clubs hope",
+   "posted_at": "2026-12-28T02:53:15Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
   "18136328035702150": {
    "final": {
     "navigation": 131,
@@ -2038,15 +2060,16 @@
   },
   "18138564514764409": {
    "final": {
-    "navigation": 34,
-    "reach": 31,
+    "navigation": 118,
+    "reach": 106,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 1,
-    "tap_exit": 8,
-    "tap_forward": 25,
-    "total_interactions": 0,
-    "views": 41
+    "swipe_forward": 4,
+    "tap_back": 4,
+    "tap_exit": 16,
+    "tap_forward": 94,
+    "total_interactions": 2,
+    "views": 128
    },
    "label": "Team news: Dowman one of four changes for Palace trip",
    "posted_at": "2026-12-27T17:50:17Z",
@@ -2062,6 +2085,19 @@
      "tap_forward": 25,
      "total_interactions": 0,
      "views": 41
+    },
+    "6h": {
+     "at": "2026-12-28T02:53:16Z",
+     "navigation": 118,
+     "reach": 106,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 4,
+     "tap_back": 4,
+     "tap_exit": 16,
+     "tap_forward": 94,
+     "total_interactions": 2,
+     "views": 128
     }
    },
    "source": "auto",
@@ -2179,9 +2215,35 @@
    "variant": "A"
   },
   "18141095632792344": {
+   "final": {
+    "navigation": 51,
+    "reach": 46,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 1,
+    "tap_back": 4,
+    "tap_exit": 8,
+    "tap_forward": 38,
+    "total_interactions": 0,
+    "views": 57
+   },
    "label": "s20261227-1800-brrk",
    "posted_at": "2026-12-27T23:11:42Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-28T02:53:16Z",
+     "navigation": 51,
+     "reach": 46,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 4,
+     "tap_exit": 8,
+     "tap_forward": 38,
+     "total_interactions": 0,
+     "views": 57
+    }
+   },
    "source": "scheduled",
    "status": "collecting",
    "type": "scheduled",

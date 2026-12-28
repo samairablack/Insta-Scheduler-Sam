@@ -482,6 +482,16 @@
         "variant": "A"
       }
     },
+    "men-2026-12-30": {
+      "branches1": {},
+      "branches2": {},
+      "fulltime": {},
+      "halftime": {},
+      "kickoff": "2026-12-30T19:30:00Z",
+      "opponent": {},
+      "preview": {},
+      "preview_hours": 3.0
+    },
     "women-2026-12-16": {
       "finished_seen_at": "2026-12-17T01:24:21Z",
       "fulltime": {
@@ -611,20 +621,11 @@
     }
   },
   "news": {
-    "day": "2026-12-27",
+    "day": "2026-12-28",
     "initialized": true,
     "pending": {},
     "posted_today": 1,
     "recent": [
-      {
-        "at": "2026-12-26T06:39:08.428530+00:00",
-        "people": [],
-        "source": "Arsenal FC",
-        "title": "Allen for Sansom: 1980's bizarre transfer saga",
-        "topics": [
-          "signing"
-        ]
-      },
       {
         "at": "2026-12-27T17:49:15.883617+00:00",
         "people": [
@@ -634,6 +635,15 @@
         "title": "Team news: Dowman one of four changes for Palace trip",
         "topics": [
           "teamnews"
+        ]
+      },
+      {
+        "at": "2026-12-28T02:52:10.701406+00:00",
+        "people": [],
+        "source": "BBC Sport",
+        "title": "Two wins and no clean sheets in nine - Arsenal keep giving other clubs hope",
+        "topics": [
+          "award"
         ]
       }
     ],
@@ -1232,7 +1242,9 @@
       "https://www.arsenal.com/news/arteta-we-need-to-lift-our-levels-aH73B9k6KTh2",
       "https://www.arsenal.com/news/every-word-from-mikel-artetas-post-crystal-palace-presser-adzmF4b9KoZU",
       "https://www.arsenal.com/news/merino-looks-ahead-after-draw-at-palace-aOwZ35H7RNv2",
-      "https://www.arsenal.com/news/highlights-crystal-palace-1-1-arsenal-acEAZ7C47XFl"
+      "https://www.arsenal.com/news/highlights-crystal-palace-1-1-arsenal-acEAZ7C47XFl",
+      "https://www.bbc.co.uk/sport/football/articles/ck86634eg437o#0",
+      "https://www.arsenal.com/news/watch-a-full-match-replay-of-our-crystal-palace-clash-a3HlM4E6WOim"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1812,6 +1824,16 @@
       "state": "posted",
       "type": "table",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-28T02:53:15Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/6d9e15963c8c6c4fe820dd27facee470e211342e/headline-https-www-bbc-co-uk-sport-football-articles-ck86634eg437o-0-1798426335.mp4",
+      "key": "https://www.bbc.co.uk/sport/football/articles/ck86634eg437o#0",
+      "label": "Two wins and no clean sheets in nine - Arsenal keep giving other clubs hope",
+      "media_id": "18136053400889165",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -1831,7 +1853,7 @@
       "B": 0
     },
     "headline": {
-      "A": 45,
+      "A": 46,
       "B": 0
     },
     "preview": {
