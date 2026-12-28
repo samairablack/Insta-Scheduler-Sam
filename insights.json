@@ -1,18 +1,18 @@
 {
  "analysis": {
-  "generated_at": "2026-12-22T12:57:48Z",
+  "generated_at": "2026-12-28T20:56:46Z",
   "recommendations": [],
   "source": "statistics",
   "stats": {
-   "avg_exit_rate": 0.0575,
-   "avg_reach": 69.8,
+   "avg_exit_rate": 0.0734,
+   "avg_reach": 86.7,
    "by_type": {
     "fulltime": {
-     "avg_exit_rate": 0.0484,
-     "avg_reach": 62,
+     "avg_exit_rate": 0.0503,
+     "avg_reach": 79,
      "avg_replies": 0,
      "name": "Full-time result",
-     "stories": 1
+     "stories": 2
     },
     "fulltime-women": {
      "avg_exit_rate": 0.0345,
@@ -21,26 +21,40 @@
      "name": "Women: Full-time result",
      "stories": 1
     },
+    "goal": {
+     "avg_exit_rate": 0.0667,
+     "avg_reach": 75,
+     "avg_replies": 0,
+     "name": "Goal",
+     "stories": 1
+    },
     "headline": {
-     "avg_exit_rate": 0.0549,
-     "avg_reach": 71.3,
+     "avg_exit_rate": 0.0751,
+     "avg_reach": 85.4,
      "avg_replies": 0,
      "name": "News headline",
-     "stories": 23
+     "stories": 36
     },
     "preview": {
-     "avg_exit_rate": 0.0921,
-     "avg_reach": 76,
+     "avg_exit_rate": 0.0731,
+     "avg_reach": 93.5,
      "avg_replies": 0,
      "name": "Matchday preview",
-     "stories": 1
+     "stories": 2
+    },
+    "scheduled": {
+     "avg_exit_rate": 0.082,
+     "avg_reach": 133,
+     "avg_replies": 0,
+     "name": "Scheduled story",
+     "stories": 3
     },
     "table": {
-     "avg_exit_rate": 0.05,
-     "avg_reach": 60,
+     "avg_exit_rate": 0.0519,
+     "avg_reach": 76.5,
      "avg_replies": 0,
      "name": "League table",
-     "stories": 1
+     "stories": 2
     },
     "table-women": {
      "avg_exit_rate": 0.1207,
@@ -51,45 +65,45 @@
     }
    },
    "experiments": [],
-   "generated_at": "2026-12-22T12:57:48Z",
-   "stories_measured": 28,
-   "stories_posted": 41,
+   "generated_at": "2026-12-28T20:56:46Z",
+   "stories_measured": 48,
+   "stories_posted": 61,
    "stories_too_few_viewers": 0,
    "top_stories": [
+    {
+     "label": "s20261230-1000-ejn5",
+     "posted_at": "2026-12-27T15:00:58Z",
+     "reach": 205,
+     "type": "scheduled"
+    },
+    {
+     "label": "From the vault: 7 classic wins at Crystal Palace",
+     "posted_at": "2026-12-25T01:17:31Z",
+     "reach": 186,
+     "type": "headline"
+    },
+    {
+     "label": "Date confirmed for Women's FA Cup trip to Southampton",
+     "posted_at": "2026-12-22T17:44:37Z",
+     "reach": 155,
+     "type": "headline"
+    },
+    {
+     "label": "Arsenal and Palace last U21 sides to exit EFL Trophy",
+     "posted_at": "2026-12-22T22:32:15Z",
+     "reach": 145,
+     "type": "headline"
+    },
     {
      "label": "The man who scored 100 for Arsenal and Man Utd",
      "posted_at": "2026-12-18T17:56:29Z",
      "reach": 134,
      "type": "headline"
-    },
-    {
-     "label": "UWCL play-off opposition confirmed",
-     "posted_at": "2026-12-18T17:56:42Z",
-     "reach": 118,
-     "type": "headline"
-    },
-    {
-     "label": "Every word of Mikel's pre-Manchester United press conference",
-     "posted_at": "2026-12-18T17:56:56Z",
-     "reach": 112,
-     "type": "headline"
-    },
-    {
-     "label": "Kepa on trophies and addiction to winning",
-     "posted_at": "2026-12-19T19:57:44Z",
-     "reach": 101,
-     "type": "headline"
-    },
-    {
-     "label": "Georgia Stanway joins The Official Arsenal Podcast!",
-     "posted_at": "2026-12-21T15:51:26Z",
-     "reach": 90,
-     "type": "headline"
     }
    ],
    "window_days": 28
   },
-  "summary": "In the last 28 days, 28 stories were measured with an average reach of 69.8. Matchday preview stories reached the most people on average (76)."
+  "summary": "In the last 28 days, 48 stories were measured with an average reach of 86.7. Scheduled story stories reached the most people on average (133)."
  },
  "stories": {
   "17873659383661718": {
