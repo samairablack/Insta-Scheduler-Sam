@@ -1,6 +1,6 @@
 {
   "milestones": {
-    "checked": "2026-12-27T23:10:59Z",
+    "checked": "2026-12-28T10:42:10Z",
     "posts": {},
     "seen": [
       "https://www.arsenal.com/news/the-best-stats-from-stinas-100-wsl-matches-azAIQ0G5aEZ5"
@@ -27,6 +27,16 @@
       "media_id": "18046350182889423",
       "state": "posted",
       "week": "2026-12-21"
+    },
+    {
+      "at": "2026-12-28T10:42:10Z",
+      "image_urls": [
+        "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/f594078924cd98a1300cc297ea3bd976d91b57ff/feed-men-2026-12-28-1798454516.jpg"
+      ],
+      "label": "Fixtures this week (28 DEC – 3 JAN): men 2",
+      "media_id": "18132736771858283",
+      "state": "posted",
+      "week": "2026-12-28"
     }
   ],
   "weeks": {
@@ -39,6 +49,20 @@
       "label": "Fixtures this week (21–27 DEC): men 1",
       "media_id": "18046350182889423",
       "posted_at": "2026-12-21T15:51:59Z",
+      "state": "posted"
+    },
+    "2026-12-28": {
+      "caption": "Fixtures this week 🔴⚪\n\nMen\nDec 30: Fulham (A)\nJan 2: Ipswich Town (H)\n\n#Arsenal #COYG #ArsenalWomen",
+      "error": null,
+      "image_urls": [
+        "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/f594078924cd98a1300cc297ea3bd976d91b57ff/feed-men-2026-12-28-1798454516.jpg"
+      ],
+      "label": "Fixtures this week (28 DEC – 3 JAN): men 2",
+      "media_id": "18132736771858283",
+      "photos": [
+        "7fe0fe9ab66a-gallery-cover.webp"
+      ],
+      "posted_at": "2026-12-28T10:42:10Z",
       "state": "posted"
     }
   }

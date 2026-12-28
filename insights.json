@@ -1055,15 +1055,16 @@
   "18044632328849194": {
    "competition": "Premier League",
    "final": {
-    "navigation": 29,
-    "reach": 31,
+    "navigation": 97,
+    "reach": 93,
     "replies": 0,
     "shares": 0,
     "swipe_forward": 1,
-    "tap_exit": 2,
-    "tap_forward": 26,
+    "tap_back": 2,
+    "tap_exit": 5,
+    "tap_forward": 89,
     "total_interactions": 0,
-    "views": 37
+    "views": 106
    },
    "label": "Table: Premier League Table, 1st",
    "match_id": "men-2026-12-27",
@@ -1080,6 +1081,19 @@
      "tap_forward": 26,
      "total_interactions": 0,
      "views": 37
+    },
+    "6h": {
+     "at": "2026-12-28T10:42:10Z",
+     "navigation": 97,
+     "reach": 93,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 2,
+     "tap_exit": 5,
+     "tap_forward": 89,
+     "total_interactions": 0,
+     "views": 106
     }
    },
    "source": "auto",
@@ -1989,9 +2003,35 @@
    "variant": "A"
   },
   "18136053400889165": {
+   "final": {
+    "navigation": 56,
+    "reach": 50,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 1,
+    "tap_back": 5,
+    "tap_exit": 5,
+    "tap_forward": 45,
+    "total_interactions": 0,
+    "views": 60
+   },
    "label": "Two wins and no clean sheets in nine - Arsenal keep giving other clubs hope",
    "posted_at": "2026-12-28T02:53:15Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-28T10:42:10Z",
+     "navigation": 56,
+     "reach": 50,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 5,
+     "tap_exit": 5,
+     "tap_forward": 45,
+     "total_interactions": 0,
+     "views": 60
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -2216,16 +2256,16 @@
   },
   "18141095632792344": {
    "final": {
-    "navigation": 51,
-    "reach": 46,
+    "navigation": 92,
+    "reach": 77,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 1,
-    "tap_back": 4,
-    "tap_exit": 8,
-    "tap_forward": 38,
-    "total_interactions": 0,
-    "views": 57
+    "swipe_forward": 2,
+    "tap_back": 9,
+    "tap_exit": 12,
+    "tap_forward": 69,
+    "total_interactions": 1,
+    "views": 101
    },
    "label": "s20261227-1800-brrk",
    "posted_at": "2026-12-27T23:11:42Z",
@@ -2242,6 +2282,19 @@
      "tap_forward": 38,
      "total_interactions": 0,
      "views": 57
+    },
+    "6h": {
+     "at": "2026-12-28T10:42:10Z",
+     "navigation": 92,
+     "reach": 77,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 9,
+     "tap_exit": 12,
+     "tap_forward": 69,
+     "total_interactions": 1,
+     "views": 101
     }
    },
    "source": "scheduled",
@@ -2406,15 +2459,16 @@
   "18144094786631205": {
    "competition": "Premier League",
    "final": {
-    "navigation": 36,
-    "reach": 35,
+    "navigation": 101,
+    "reach": 96,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 4,
-    "tap_exit": 4,
-    "tap_forward": 28,
+    "swipe_forward": 6,
+    "tap_back": 3,
+    "tap_exit": 5,
+    "tap_forward": 87,
     "total_interactions": 0,
-    "views": 43
+    "views": 106
    },
    "label": "Crystal Palace 1–1 Arsenal (Premier League)",
    "match_id": "men-2026-12-27",
@@ -2431,6 +2485,19 @@
      "tap_forward": 28,
      "total_interactions": 0,
      "views": 43
+    },
+    "6h": {
+     "at": "2026-12-28T10:42:10Z",
+     "navigation": 101,
+     "reach": 96,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 6,
+     "tap_back": 3,
+     "tap_exit": 5,
+     "tap_forward": 87,
+     "total_interactions": 0,
+     "views": 106
     }
    },
    "source": "auto",
