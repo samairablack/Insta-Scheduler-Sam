@@ -5,8 +5,8 @@
   "boxes": [
     {
       "text": "{scorer}",
-      "x": 140,
-      "y": 1389,
+      "x": 86,
+      "y": 1411,
       "w": 366,
       "h": 83,
       "font": "Anton",
@@ -36,20 +36,20 @@
     {
       "text": "{opponent}",
       "x": 584,
-      "y": 400,
-      "w": 442,
-      "h": 70,
-      "font": "Inter",
-      "weight": 700,
-      "size": 128,
-      "color": "#FA3234",
-      "align": "left",
+      "y": 396,
+      "w": 290,
+      "h": 74,
+      "font": "Archivo Black",
+      "weight": 400,
+      "size": 120,
+      "color": "#F83F3F",
+      "align": "center",
       "valign": "middle",
       "wrap": false,
       "upper": true
     }
   ],
   "video": "templates/goal-video-1798338874921.mp4",
-  "updated": "2026-12-27T02:38:22.310Z",
+  "updated": "2026-12-28T20:54:32.133Z",
   "music": "music/goal.m4a"
 }
