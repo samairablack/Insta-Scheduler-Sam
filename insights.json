@@ -374,7 +374,7 @@
     }
    },
    "source": "live score",
-   "status": "collecting",
+   "status": "done",
    "team": "men",
    "type": "goal",
    "variant": "A"
@@ -1022,7 +1022,7 @@
     }
    },
    "source": "scheduled",
-   "status": "collecting",
+   "status": "done",
    "type": "scheduled",
    "variant": "A"
   },
@@ -1111,7 +1111,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "team": "men",
    "type": "table",
    "variant": "A"
@@ -1884,7 +1884,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "team": "men",
    "type": "preview",
    "variant": "A"
@@ -2012,22 +2012,22 @@
     }
    },
    "source": "scheduled",
-   "status": "collecting",
+   "status": "done",
    "type": "scheduled",
    "variant": "A"
   },
   "18136053400889165": {
    "final": {
-    "navigation": 56,
-    "reach": 50,
+    "navigation": 107,
+    "reach": 101,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 1,
-    "tap_back": 5,
-    "tap_exit": 5,
-    "tap_forward": 45,
+    "swipe_forward": 5,
+    "tap_back": 8,
+    "tap_exit": 15,
+    "tap_forward": 79,
     "total_interactions": 0,
-    "views": 60
+    "views": 123
    },
    "label": "Two wins and no clean sheets in nine - Arsenal keep giving other clubs hope",
    "posted_at": "2026-12-28T02:53:15Z",
@@ -2044,6 +2044,19 @@
      "tap_forward": 45,
      "total_interactions": 0,
      "views": 60
+    },
+    "6h": {
+     "at": "2026-12-28T21:11:46Z",
+     "navigation": 107,
+     "reach": 101,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 5,
+     "tap_back": 8,
+     "tap_exit": 15,
+     "tap_forward": 79,
+     "total_interactions": 0,
+     "views": 123
     }
    },
    "source": "auto",
@@ -2155,7 +2168,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -2515,7 +2528,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "team": "men",
    "type": "fulltime",
    "variant": "A"
