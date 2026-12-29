@@ -488,7 +488,14 @@
       "fulltime": {},
       "halftime": {},
       "kickoff": "2026-12-30T19:30:00Z",
-      "opponent": {},
+      "opponent": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/a36627bf9ba3edfd9b7daaba0c6e48c3acff7bee/opponent-men-2026-12-30-opponent-1798571667.mp4",
+        "media_id": "17925632820241290",
+        "posted_at": "2026-12-29T19:16:05Z",
+        "state": "posted",
+        "variant": "A"
+      },
       "preview": {},
       "preview_hours": 3.0
     },
@@ -646,10 +653,6 @@
       }
     ],
     "seen": [
-      "https://www.nytimes.com/athletic/7747305/2026/11/02/declan-rice-arsenal-positioning/",
-      "https://www.nytimes.com/athletic/7747787/2026/11/02/the-bookkeeper-mailbag-questions/",
-      "https://www.nytimes.com/athletic/7738640/2026/11/03/champions-league-goals-explosion/",
-      "https://www.nytimes.com/athletic/7747448/2026/11/03/brighton-crystal-palace-premier-league-who-won-weekend/",
       "https://www.nytimes.com/athletic/7750097/2026/11/03/alexander-isak-shirt-pull-penalty/",
       "https://www.nytimes.com/athletic/7471397/2026/11/03/arsenal-william-saliba-training-return-back-injury/",
       "https://www.nytimes.com/athletic/7751283/2026/11/03/mikel-arteta-arsenal-shirt-pull-library-timber-isak/",
@@ -1245,7 +1248,11 @@
       "https://www.arsenal.com/ticket-information/ticket-information-manchester-city-v-arsenal-aGLDY8j69V3x",
       "https://www.arsenal.com/news/disabled-supporters-ticket-info-fulham-h-aULKw0L5j30b",
       "https://www.arsenal.com/news/disabled-supporters-ticket-info-manchester-city-a-aNAta0a5issO",
-      "https://www.arsenal.com/news/awfcs-best-goals-of-the-year-aHyXB7A60Ra4"
+      "https://www.arsenal.com/news/awfcs-best-goals-of-the-year-aHyXB7A60Ra4",
+      "https://www.nytimes.com/athletic/7885467/2026/12/29/transfer-tiers-attacking-midfielders-january-window-2027-latest-news/",
+      "https://www.nytimes.com/athletic/7895959/2026/12/29/havertz-arsenal-palace-premier-league-referee/",
+      "https://www.arsenal.com/news/hincapie-hungry-to-hunt-titles-after-signing-new-deal-aj8jK5q94nEC",
+      "https://www.arsenal.com/feature/arsenal-reach-6000-game-milestone-all-the-stats-aIutq3P0Woxr"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1845,6 +1852,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-29T19:16:05Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/a36627bf9ba3edfd9b7daaba0c6e48c3acff7bee/opponent-men-2026-12-30-opponent-1798571667.mp4",
+      "key": "men-2026-12-30-opponent",
+      "label": "Fulham vs Arsenal (Premier League)",
+      "media_id": "17925632820241290",
+      "state": "posted",
+      "type": "opponent",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -1865,6 +1882,10 @@
     },
     "headline": {
       "A": 47,
+      "B": 0
+    },
+    "opponent": {
+      "A": 1,
       "B": 0
     },
     "preview": {
