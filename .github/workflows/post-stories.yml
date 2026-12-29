@@ -22,6 +22,9 @@ jobs:
     timeout-minutes: 340       # long enough for match day mode (it hands over to a new run before this)
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main              # the newest records: a run that waited behind match day would
+                                 # otherwise start from old ones and post the same news twice
 
       - uses: actions/setup-python@v7
         with:
