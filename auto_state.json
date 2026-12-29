@@ -621,10 +621,10 @@
     }
   },
   "news": {
-    "day": "2026-12-28",
+    "day": "2026-12-29",
     "initialized": true,
     "pending": {},
-    "posted_today": 1,
+    "posted_today": 0,
     "recent": [
       {
         "at": "2026-12-27T17:49:15.883617+00:00",

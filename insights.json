@@ -2060,7 +2060,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -2325,7 +2325,7 @@
     }
    },
    "source": "scheduled",
-   "status": "collecting",
+   "status": "done",
    "type": "scheduled",
    "variant": "A"
   },
