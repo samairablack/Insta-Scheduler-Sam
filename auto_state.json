@@ -624,19 +624,8 @@
     "day": "2026-12-29",
     "initialized": true,
     "pending": {},
-    "posted_today": 0,
+    "posted_today": 1,
     "recent": [
-      {
-        "at": "2026-12-27T17:49:15.883617+00:00",
-        "people": [
-          "palace"
-        ],
-        "source": "Arsenal FC",
-        "title": "Team news: Dowman one of four changes for Palace trip",
-        "topics": [
-          "teamnews"
-        ]
-      },
       {
         "at": "2026-12-28T02:52:10.701406+00:00",
         "people": [],
@@ -645,18 +634,18 @@
         "topics": [
           "award"
         ]
+      },
+      {
+        "at": "2026-12-29T11:44:25.484931+00:00",
+        "people": [],
+        "source": "BBC Sport",
+        "title": "Youth, exits and a left-side issue - Arsenal's transfer dilemmas",
+        "topics": [
+          "signing"
+        ]
       }
     ],
     "seen": [
-      "https://www.nytimes.com/athletic/7080626/2026/10/31/goalkeepers-hands-injuries-tape/",
-      "https://www.nytimes.com/athletic/7741958/2026/10/31/next-premier-league-manager-sacked-debate/",
-      "https://www.nytimes.com/athletic/7741881/2026/11/01/liverpool-arsenal-manchester-city-judgment-commentary/",
-      "https://www.nytimes.com/athletic/7741258/2026/11/01/liverpool-arsenal-isak-timber-havertz/",
-      "https://www.nytimes.com/athletic/7744900/2026/11/01/alexis-mac-allister-embarrassing-carragher-neville-liverpool-arsenal-madueke/",
-      "https://www.nytimes.com/athletic/7745006/2026/11/02/premier-league-best-transfer-konsa-rogers-jacquet/",
-      "https://www.nytimes.com/athletic/7745442/2026/11/02/arsenal-liverpool-arteta-solid/",
-      "https://www.nytimes.com/athletic/7746964/2026/11/02/graham-scott-referee-isak-martinez/",
-      "https://www.nytimes.com/athletic/7744437/2026/11/02/premier-league-title-race-relegation-battle-analysis-talking-points/",
       "https://www.nytimes.com/athletic/7747305/2026/11/02/declan-rice-arsenal-positioning/",
       "https://www.nytimes.com/athletic/7747787/2026/11/02/the-bookkeeper-mailbag-questions/",
       "https://www.nytimes.com/athletic/7738640/2026/11/03/champions-league-goals-explosion/",
@@ -1247,7 +1236,16 @@
       "https://www.bbc.co.uk/sport/football/articles/c6700jl72718o#0",
       "https://www.bbc.co.uk/sport/football/videos/c81ddgwdq6lvo#0",
       "https://www.arsenal.com/feature/fpl-focus-top-tips-for-the-final-round-of-2026-ar0Jp6l6qlfQ",
-      "https://www.arsenal.com/news/berta-and-raya-win-globe-soccer-awards-aiGGm8X25Qct"
+      "https://www.arsenal.com/news/berta-and-raya-win-globe-soccer-awards-aiGGm8X25Qct",
+      "https://www.nytimes.com/athletic/7894000/2026/12/29/vinicius-junior-nusa-tactical-analysis-arsenal/",
+      "https://www.nytimes.com/athletic/7894181/2026/12/29/premier-league-predictions-gw18/",
+      "https://www.nytimes.com/athletic/7884122/2026/12/29/transfer-tiers-central-midfielders-january-window-2027-latest-news/",
+      "https://www.bbc.co.uk/sport/football/articles/cqvggey73kp7o#0",
+      "https://www.arsenal.com/ticket-information/ticket-information-arsenal-v-fulham-aJCbf0x7gg3Z",
+      "https://www.arsenal.com/ticket-information/ticket-information-manchester-city-v-arsenal-aGLDY8j69V3x",
+      "https://www.arsenal.com/news/disabled-supporters-ticket-info-fulham-h-aULKw0L5j30b",
+      "https://www.arsenal.com/news/disabled-supporters-ticket-info-manchester-city-a-aNAta0a5issO",
+      "https://www.arsenal.com/news/awfcs-best-goals-of-the-year-aHyXB7A60Ra4"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1837,6 +1835,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-29T11:45:21Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/3812c88b0c575bf223af1bb25be94d3b5d9d9216/headline-https-www-bbc-co-uk-sport-football-articles-cqvggey73kp7o-0-1798544668.mp4",
+      "key": "https://www.bbc.co.uk/sport/football/articles/cqvggey73kp7o#0",
+      "label": "Youth, exits and a left-side issue - Arsenal's transfer dilemmas",
+      "media_id": "18207924115387667",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -1856,7 +1864,7 @@
       "B": 0
     },
     "headline": {
-      "A": 46,
+      "A": 47,
       "B": 0
     },
     "preview": {
