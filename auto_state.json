@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-30T21:50:41Z",
+    "last_ok": "2026-12-30T21:55:55Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -279,6 +279,15 @@
         "posted": "2026-12-30T21:42:14+0000",
         "result": "skipped: not a goal, half-time, full-time or line-up post",
         "state": "skipped"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-30T21:52:51Z",
+        "caption": "Thank you for your support in 2026, Gooners 👏",
+        "link": "https://www.instagram.com/reel/DhlqRttvv9B/",
+        "posted": "2026-12-30T21:52:31+0000",
+        "result": "skipped: not a goal, half-time, full-time or line-up post",
+        "state": "skipped"
       }
     ],
     "pending": {},
@@ -336,7 +345,8 @@
         "18124899734328943",
         "17998866270095275",
         "18490651837113799",
-        "18103204193110179"
+        "18103204193110179",
+        "18037239503687410"
       ],
       "arsenalwfc": [
         "18122987062789942",
