@@ -934,7 +934,7 @@
     "day": "2026-12-30",
     "initialized": true,
     "pending": {},
-    "posted_today": 1,
+    "posted_today": 2,
     "recent": [
       {
         "at": "2026-12-29T11:44:25.484931+00:00",
@@ -953,16 +953,21 @@
         "topics": [
           "teamnews"
         ]
+      },
+      {
+        "at": "2026-12-30T23:15:26.355780+00:00",
+        "people": [
+          "arteta",
+          "mikel arteta"
+        ],
+        "source": "Arsenal",
+        "title": "Mikel Arteta on Lewis-Skelly's Arsenal future: 'Myles will play games, he's a player I love'",
+        "topics": [
+          "manager"
+        ]
       }
     ],
     "seen": [
-      "https://www.nytimes.com/athletic/7761778/2026/11/08/man-city-forest-arsenal-leeds-tottenham/",
-      "https://www.nytimes.com/athletic/7761888/2026/11/08/arsenal-madueke-attack-hull-arteta/",
-      "https://www.nytimes.com/athletic/7759267/2026/11/09/bukayo-saka-workload-arsenal-england/",
-      "https://www.nytimes.com/athletic/7764801/2026/11/09/premier-league-briefing-man-united-liverpool/",
-      "https://www.nytimes.com/athletic/7763579/2026/11/09/our-league-nottingham-forest-hugs-sack-race/",
-      "https://www.nytimes.com/athletic/7767211/2026/11/09/havertz-offside-bogle-tackle-kerkez-penalty/",
-      "https://www.nytimes.com/athletic/7767898/2026/11/09/ben-white-england-arsenal/",
       "https://www.nytimes.com/athletic/7768456/2026/11/09/arsene-wenger-fifa-president/",
       "https://www.nytimes.com/athletic/7767407/2026/11/10/arsenal-premier-league-rice-arteta/",
       "https://www.nytimes.com/athletic/7767295/2026/11/10/premier-league-best-worst-performance-rankings-table-gameweek-10/",
@@ -1555,7 +1560,14 @@
       "https://www.nytimes.com/athletic/7889105/2026/12/30/aaron-ramsey-bristol-city-oxford/",
       "https://www.arsenal.com/news/team-news-guimaraes-returns-to-face-fulham-a3S1o4G6jSyE",
       "https://www.nytimes.com/athletic/7895828/2026/12/30/arsenal-hincapie-raya-lewis-skelly/",
-      "https://www.arsenal.com/news/match-report-fulham-1-2-arsenal-aKyZq7B1hDuI"
+      "https://www.arsenal.com/news/match-report-fulham-1-2-arsenal-aKyZq7B1hDuI",
+      "https://www.bbc.co.uk/sport/football/videos/c5gm3eeepypro#0",
+      "https://www.nytimes.com/athletic/7899412/2026/12/30/mikel-arteta-myles-lewis-skelly-future-arsenal/",
+      "https://www.bbc.co.uk/sport/football/videos/cwdrrjx0nry1o#0",
+      "https://www.bbc.co.uk/sport/football/videos/cjwyyld39d6po#0",
+      "https://www.arsenal.com/news/arteta-on-finishing-the-year-on-a-high-akpeH8G4Tzlj",
+      "https://www.arsenal.com/news/every-word-from-artetas-post-fulham-presser-aCfXs1y15rkc",
+      "https://www.arsenal.com/news/bruno-on-what-steps-the-team-need-to-make-next-aIWE89u5Wrx1"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1566,16 +1578,6 @@
     ]
   },
   "posts": [
-    {
-      "at": "2026-12-18T21:49:05Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/ac70cd8a0af5c7c1e6ea52a04cce665e1a7146b8/headline-https-www-arsenal-com-news-nick-cushing-appointed-arsenal-wo-1797630532.jpg",
-      "key": "https://www.arsenal.com/news/nick-cushing-appointed-arsenal-women-head-coach-abCBG9C5mLjq",
-      "label": "Nick Cushing appointed Arsenal Women head coach",
-      "media_id": "18461832664130186",
-      "state": "posted",
-      "type": "headline",
-      "variant": "A"
-    },
     {
       "at": "2026-12-19T00:56:18Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/3e89a180f1653c1ba7b2e1a0f04bac8698c97979/headline-https-www-arsenal-com-news-full-match-inter-milan-1-6-arsena-1797641750.jpg",
@@ -2165,6 +2167,16 @@
       "state": "posted",
       "type": "table",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-30T23:16:31Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/7144174c2108c779deea6b400cfd8fff331908d3/headline-https-www-nytimes-com-athletic-7899412-2026-12-30-mikel-arte-1798672530.mp4",
+      "key": "https://www.nytimes.com/athletic/7899412/2026/12/30/mikel-arteta-myles-lewis-skelly-future-arsenal/",
+      "label": "Mikel Arteta on Lewis-Skelly's Arsenal future: 'Myles will play games, he's a player I love'",
+      "media_id": "17951255451086866",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -2196,7 +2208,7 @@
       "B": 0
     },
     "headline": {
-      "A": 48,
+      "A": 49,
       "B": 0
     },
     "lineup": {

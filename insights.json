@@ -568,6 +568,15 @@
    "type": "headline",
    "variant": "A"
   },
+  "17951255451086866": {
+   "label": "Mikel Arteta on Lewis-Skelly's Arsenal future: 'Myles will play games, he's a player I love'",
+   "posted_at": "2026-12-30T23:16:31Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
+   "variant": "A"
+  },
   "17960004150036203": {
    "final": {
     "navigation": 46,
@@ -1325,10 +1334,34 @@
   },
   "18076475177613389": {
    "competition": "Premier League",
+   "final": {
+    "navigation": 23,
+    "reach": 22,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 1,
+    "tap_exit": 1,
+    "tap_forward": 21,
+    "total_interactions": 1,
+    "views": 27
+   },
    "label": "Fulham 1–2 Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
    "posted_at": "2026-12-30T21:23:40Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-30T23:16:34Z",
+     "navigation": 23,
+     "reach": 22,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_exit": 1,
+     "tap_forward": 21,
+     "total_interactions": 1,
+     "views": 27
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "team": "men",
@@ -2444,14 +2477,16 @@
   "18139416244674691": {
    "competition": "Premier League",
    "final": {
-    "navigation": 21,
-    "reach": 21,
+    "navigation": 69,
+    "reach": 68,
     "replies": 0,
     "shares": 0,
-    "tap_exit": 6,
-    "tap_forward": 15,
-    "total_interactions": 0,
-    "views": 24
+    "swipe_forward": 2,
+    "tap_back": 1,
+    "tap_exit": 10,
+    "tap_forward": 56,
+    "total_interactions": 2,
+    "views": 74
    },
    "label": "Fulham vs Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
@@ -2468,6 +2503,19 @@
      "tap_forward": 15,
      "total_interactions": 0,
      "views": 24
+    },
+    "6h": {
+     "at": "2026-12-30T23:16:34Z",
+     "navigation": 69,
+     "reach": 68,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 1,
+     "tap_exit": 10,
+     "tap_forward": 56,
+     "total_interactions": 2,
+     "views": 74
     }
    },
    "source": "auto",
@@ -2681,10 +2729,32 @@
   },
   "18142677424782008": {
    "competition": "Premier League",
+   "final": {
+    "navigation": 19,
+    "reach": 21,
+    "replies": 0,
+    "shares": 0,
+    "tap_exit": 4,
+    "tap_forward": 15,
+    "total_interactions": 1,
+    "views": 26
+   },
    "label": "Table: Premier League Table, 1st",
    "match_id": "men-2026-12-30",
    "posted_at": "2026-12-30T21:29:39Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-30T23:16:34Z",
+     "navigation": 19,
+     "reach": 21,
+     "replies": 0,
+     "shares": 0,
+     "tap_exit": 4,
+     "tap_forward": 15,
+     "total_interactions": 1,
+     "views": 26
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "team": "men",
