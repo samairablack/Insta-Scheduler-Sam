@@ -483,8 +483,22 @@
       }
     },
     "men-2026-12-30": {
-      "branches1": {},
-      "branches2": {},
+      "branches1": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/accee0e6e9eda370a0611d1be7f0c8d0b9fd5cb9/branches1-men-2026-12-30-branches1-1798651879.mp4",
+        "media_id": "18127609232290500",
+        "posted_at": "2026-12-30T17:32:05Z",
+        "state": "posted",
+        "variant": "A"
+      },
+      "branches2": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/fcc5e6ee5ed5480c3c34bf9bfeb3e75366c7b79c/branches2-men-2026-12-30-branches2-1798651925.mp4",
+        "media_id": "18126158236987481",
+        "posted_at": "2026-12-30T17:32:51Z",
+        "state": "posted",
+        "variant": "A"
+      },
       "fulltime": {},
       "halftime": {},
       "kickoff": "2026-12-30T19:30:00Z",
@@ -1271,26 +1285,6 @@
   },
   "posts": [
     {
-      "at": "2026-12-16T20:05:55Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/d0a778cfd875868ed037625b90c8dd2d8cac8d8c/headline-https-www-arsenal-com-news-team-news-maanum-makes-200th-appe-1797451542.jpg",
-      "key": "https://www.arsenal.com/news/team-news-maanum-makes-200th-appearance-asKOv8U7WWAf",
-      "label": "Team news: Maanum makes 200th appearance",
-      "media_id": "18197704957402053",
-      "state": "posted",
-      "type": "headline",
-      "variant": "A"
-    },
-    {
-      "at": "2026-12-17T01:24:36Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/b3ef17b725c1907866035a89222f06348c59371a/fulltime-women-women-2026-12-16-fulltime-1797470663.jpg",
-      "key": "women-2026-12-16-fulltime",
-      "label": "Women: Internazionale 1–6 Arsenal (UEFA Women's Champions League)",
-      "media_id": "18020437250968442",
-      "state": "posted",
-      "type": "fulltime-women",
-      "variant": "A"
-    },
-    {
       "at": "2026-12-17T01:24:50Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/ddfa6ec699dfac3c5d16cdcb71207750fde72041/headline-https-www-arsenal-com-news-report-inter-milan-1-6-arsenal-wo-1797470677.jpg",
       "key": "https://www.arsenal.com/news/report-inter-milan-1-6-arsenal-women-aYUFh6J3MFyC",
@@ -1869,12 +1863,40 @@
       "state": "posted",
       "type": "preview",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-30T17:32:05Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/accee0e6e9eda370a0611d1be7f0c8d0b9fd5cb9/branches1-men-2026-12-30-branches1-1798651879.mp4",
+      "key": "men-2026-12-30-branches1",
+      "label": "Fulham vs Arsenal (Premier League)",
+      "media_id": "18127609232290500",
+      "state": "posted",
+      "type": "branches1",
+      "variant": "A"
+    },
+    {
+      "at": "2026-12-30T17:32:51Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/fcc5e6ee5ed5480c3c34bf9bfeb3e75366c7b79c/branches2-men-2026-12-30-branches2-1798651925.mp4",
+      "key": "men-2026-12-30-branches2",
+      "label": "Fulham vs Arsenal (Premier League)",
+      "media_id": "18126158236987481",
+      "state": "posted",
+      "type": "branches2",
+      "variant": "A"
     }
   ],
   "timing_counts": {
     "3": 3
   },
   "variant_counts": {
+    "branches1": {
+      "A": 1,
+      "B": 0
+    },
+    "branches2": {
+      "A": 1,
+      "B": 0
+    },
     "fulltime": {
       "A": 2,
       "B": 0

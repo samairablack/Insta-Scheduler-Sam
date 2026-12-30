@@ -2001,6 +2001,30 @@
    "type": "headline",
    "variant": "A"
   },
+  "18126158236987481": {
+   "competition": "Premier League",
+   "label": "Fulham vs Arsenal (Premier League)",
+   "match_id": "men-2026-12-30",
+   "posted_at": "2026-12-30T17:32:51Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "men",
+   "type": "branches2",
+   "variant": "A"
+  },
+  "18127609232290500": {
+   "competition": "Premier League",
+   "label": "Fulham vs Arsenal (Premier League)",
+   "match_id": "men-2026-12-30",
+   "posted_at": "2026-12-30T17:32:05Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "men",
+   "type": "branches1",
+   "variant": "A"
+  },
   "18131484269296660": {
    "label": "Stream U21s against Manchester City on Friday night",
    "posted_at": "2026-12-17T07:33:17Z",
