@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-30T18:27:20Z",
+    "last_ok": "2026-12-30T18:32:32Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -191,6 +191,15 @@
         "posted": "2026-12-30T18:15:21+0000",
         "result": "posted as Team line-up",
         "state": "posted"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-30T18:30:30Z",
+        "caption": "Opportunity beckons.",
+        "link": "https://www.instagram.com/p/DhlTLtamDGK/",
+        "posted": "2026-12-30T18:30:16+0000",
+        "result": "skipped: not a goal, half-time, full-time or line-up post",
+        "state": "skipped"
       }
     ],
     "pending": {},
@@ -240,7 +249,8 @@
         "18135130742489939",
         "18015305861779085",
         "18151502902594960",
-        "18163768840528923"
+        "18163768840528923",
+        "18243165589321189"
       ],
       "arsenalwfc": [
         "18122987062789942",
