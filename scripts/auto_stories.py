@@ -1169,9 +1169,9 @@ def test(kind: str, post: bool) -> int:
             except (ig.ApiError, ig.StillProcessing) as e:
                 log(f"⚠️  @{u}: {e}")
                 continue
-            post = next((m for m in acct["media"] if player_posts.usable(m.get("caption", ""))[0]), None)
-            if post:
-                data = player_posts.story_data(acct, post, arts)
+            found = next((m for m in acct["media"] if player_posts.usable(m.get("caption", ""))[0]), None)
+            if found:  # not called "post": that says whether to publish
+                data = player_posts.story_data(acct, found, arts)
                 label = f"{data['author_name']}: {data['post_text'][:60]}"
                 break
         if not data:
