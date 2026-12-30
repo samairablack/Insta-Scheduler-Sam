@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-30T19:40:16Z",
+    "last_ok": "2026-12-30T19:45:31Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -561,7 +561,7 @@
       },
       "club_score": {
         "ours": 0,
-        "theirs": 0
+        "theirs": 1
       },
       "fulltime": {},
       "halftime": {},
