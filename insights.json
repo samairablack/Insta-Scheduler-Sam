@@ -2125,14 +2125,15 @@
   "18126158236987481": {
    "competition": "Premier League",
    "final": {
-    "navigation": 18,
-    "reach": 17,
+    "navigation": 68,
+    "reach": 59,
     "replies": 0,
     "shares": 0,
-    "tap_back": 1,
-    "tap_forward": 17,
-    "total_interactions": 0,
-    "views": 21
+    "tap_back": 4,
+    "tap_exit": 2,
+    "tap_forward": 62,
+    "total_interactions": 1,
+    "views": 75
    },
    "label": "Fulham vs Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
@@ -2148,6 +2149,18 @@
      "tap_forward": 17,
      "total_interactions": 0,
      "views": 21
+    },
+    "6h": {
+     "at": "2026-12-30T23:45:32Z",
+     "navigation": 68,
+     "reach": 59,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 4,
+     "tap_exit": 2,
+     "tap_forward": 62,
+     "total_interactions": 1,
+     "views": 75
     }
    },
    "source": "auto",
@@ -2159,15 +2172,15 @@
   "18127609232290500": {
    "competition": "Premier League",
    "final": {
-    "navigation": 20,
-    "reach": 18,
+    "navigation": 65,
+    "reach": 60,
     "replies": 0,
     "shares": 0,
-    "tap_back": 1,
-    "tap_exit": 2,
-    "tap_forward": 17,
-    "total_interactions": 0,
-    "views": 23
+    "tap_back": 3,
+    "tap_exit": 4,
+    "tap_forward": 58,
+    "total_interactions": 1,
+    "views": 72
    },
    "label": "Fulham vs Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
@@ -2184,6 +2197,18 @@
      "tap_forward": 17,
      "total_interactions": 0,
      "views": 23
+    },
+    "6h": {
+     "at": "2026-12-30T23:45:32Z",
+     "navigation": 65,
+     "reach": 60,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 3,
+     "tap_exit": 4,
+     "tap_forward": 58,
+     "total_interactions": 1,
+     "views": 72
     }
    },
    "source": "auto",
@@ -2861,16 +2886,16 @@
   },
   "18146648818714211": {
    "final": {
-    "navigation": 80,
-    "reach": 75,
+    "navigation": 118,
+    "reach": 115,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 6,
+    "swipe_forward": 10,
     "tap_back": 9,
-    "tap_exit": 7,
-    "tap_forward": 58,
-    "total_interactions": 0,
-    "views": 90
+    "tap_exit": 10,
+    "tap_forward": 89,
+    "total_interactions": 1,
+    "views": 136
    },
    "label": "Sabah tickets: city roll call",
    "posted_at": "2026-12-30T00:49:07Z",
@@ -2888,6 +2913,19 @@
      "total_interactions": 0,
      "views": 62
     },
+    "23h": {
+     "at": "2026-12-30T23:45:32Z",
+     "navigation": 118,
+     "reach": 115,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 10,
+     "tap_back": 9,
+     "tap_exit": 10,
+     "tap_forward": 89,
+     "total_interactions": 1,
+     "views": 136
+    },
     "6h": {
      "at": "2026-12-30T15:27:49Z",
      "navigation": 80,
@@ -2903,7 +2941,7 @@
     }
    },
    "source": "scheduled",
-   "status": "collecting",
+   "status": "done",
    "type": "scheduled",
    "variant": "A"
   },
