@@ -2974,10 +2974,32 @@
   },
   "18195088330443186": {
    "competition": "Premier League",
+   "final": {
+    "navigation": 13,
+    "reach": 13,
+    "replies": 0,
+    "shares": 0,
+    "tap_exit": 1,
+    "tap_forward": 12,
+    "total_interactions": 0,
+    "views": 17
+   },
    "label": "Goal: Tzolis 41', Fulham vs Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
    "posted_at": "2026-12-30T20:15:09Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-30T21:15:30Z",
+     "navigation": 13,
+     "reach": 13,
+     "replies": 0,
+     "shares": 0,
+     "tap_exit": 1,
+     "tap_forward": 12,
+     "total_interactions": 0,
+     "views": 17
+    }
+   },
    "source": "instagram",
    "status": "collecting",
    "team": "men",
