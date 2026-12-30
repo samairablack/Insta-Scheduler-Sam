@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-30T18:14:04Z",
+    "last_ok": "2026-12-30T18:19:59Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -181,6 +181,16 @@
         "posted": "2026-12-30T17:44:58+0000",
         "result": "skipped: not a goal, half-time, full-time or line-up post",
         "state": "skipped"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-30T18:16:58Z",
+        "caption": "🔴 TEAMNEWS ⚪️\n\nThe Arsenal, for one final time in 2026 👊 \n\n🤝 getdeel",
+        "kind": "lineup",
+        "link": "https://www.instagram.com/p/DhlRdkZD-Vg/",
+        "posted": "2026-12-30T18:15:21+0000",
+        "result": "posted as Team line-up",
+        "state": "posted"
       }
     ],
     "pending": {},
@@ -229,7 +239,8 @@
         "18084447554416722",
         "18135130742489939",
         "18015305861779085",
-        "18151502902594960"
+        "18151502902594960",
+        "18163768840528923"
       ],
       "arsenalwfc": [
         "18122987062789942",
@@ -518,9 +529,22 @@
         "state": "posted",
         "variant": "A"
       },
+      "club_score": {
+        "ours": 0,
+        "theirs": 0
+      },
       "fulltime": {},
       "halftime": {},
       "kickoff": "2026-12-30T19:30:00Z",
+      "lineup": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/4cd9a0fb2269225ff2b244d42b8da500335afb1f/lineup-men-2026-12-30-lineup-18163768840528923-1798654573.mp4",
+        "media_id": "18095630255273314",
+        "posted_at": "2026-12-30T18:16:58Z",
+        "source": "@arsenal",
+        "state": "posted",
+        "variant": "A"
+      },
       "opponent": {
         "error": null,
         "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/a36627bf9ba3edfd9b7daaba0c6e48c3acff7bee/opponent-men-2026-12-30-opponent-1798571667.mp4",
@@ -1304,16 +1328,6 @@
   },
   "posts": [
     {
-      "at": "2026-12-17T01:24:50Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/ddfa6ec699dfac3c5d16cdcb71207750fde72041/headline-https-www-arsenal-com-news-report-inter-milan-1-6-arsenal-wo-1797470677.jpg",
-      "key": "https://www.arsenal.com/news/report-inter-milan-1-6-arsenal-women-aYUFh6J3MFyC",
-      "label": "Report: Inter Milan 1-6 Arsenal Women",
-      "media_id": "18122431924803305",
-      "state": "posted",
-      "type": "headline",
-      "variant": "A"
-    },
-    {
       "at": "2026-12-17T01:25:02Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/64e248c13e222d8879b16dd483f208f7d2ab80d7/headline-https-www-arsenal-com-news-russo-one-of-the-best-assists-eve-1797470690.jpg",
       "key": "https://www.arsenal.com/news/russo-one-of-the-best-assists-ever-from-frida-a5kMh3E5eQdd",
@@ -1902,6 +1916,16 @@
       "state": "posted",
       "type": "branches2",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-30T18:16:58Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/4cd9a0fb2269225ff2b244d42b8da500335afb1f/lineup-men-2026-12-30-lineup-18163768840528923-1798654573.mp4",
+      "key": "men-2026-12-30-lineup-18163768840528923",
+      "label": "Team line-up: Fulham vs Arsenal (Premier League)",
+      "media_id": "18095630255273314",
+      "state": "posted",
+      "type": "lineup",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -1930,6 +1954,10 @@
     },
     "headline": {
       "A": 47,
+      "B": 0
+    },
+    "lineup": {
+      "A": 1,
       "B": 0
     },
     "opponent": {
