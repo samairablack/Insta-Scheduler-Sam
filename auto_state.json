@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-30T20:12:30Z",
+    "last_ok": "2026-12-30T20:18:14Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -240,6 +240,16 @@
         "at": "2026-12-30T20:11:28Z",
         "result": "Arsenal scored (2-1): waiting up to 300s for the club's post with the scorer",
         "state": "info"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-30T20:15:09Z",
+        "caption": "WE'RE AHEAD! ⚡️\n\nRaya starts the attack with a big throw to Havertz who flicks it on to Tzolis to give us the lead!\n\n⚪️ 1-2 🔴 (41)",
+        "kind": "goal",
+        "link": "https://www.instagram.com/p/Dhle7N1j9-x/",
+        "posted": "2026-12-30T20:13:04+0000",
+        "result": "posted as Goal",
+        "state": "posted"
       }
     ],
     "pending": {},
@@ -293,7 +303,8 @@
         "18243165589321189",
         "18125503720956282",
         "17909633157608500",
-        "18393410215238188"
+        "18393410215238188",
+        "18124899734328943"
       ],
       "arsenalwfc": [
         "18122987062789942",
@@ -583,11 +594,20 @@
         "variant": "A"
       },
       "club_score": {
-        "ours": 1,
+        "ours": 2,
         "theirs": 1
       },
       "fulltime": {},
       "goals": {
+        "18124899734328943": {
+          "error": null,
+          "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/e630a606a57d5c6bbf60babb7cce0ab460d7aacb/goal-men-2026-12-30-goal-18124899734328943-1798661620.mp4",
+          "media_id": "18195088330443186",
+          "posted_at": "2026-12-30T20:15:09Z",
+          "source": "@arsenal",
+          "state": "posted",
+          "variant": "A"
+        },
         "18393410215238188": {
           "error": null,
           "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/272a0e78af24f43d465038549513185bbfc216bc/goal-men-2026-12-30-goal-18393410215238188-1798660313.mp4",
@@ -599,6 +619,11 @@
         }
       },
       "halftime": {},
+      "halftime_score": {
+        "away": 2,
+        "home": 1,
+        "seen_at": "2026-12-30T20:18:14Z"
+      },
       "kickoff": "2026-12-30T19:30:00Z",
       "lineup": {
         "error": null,
@@ -608,11 +633,6 @@
         "source": "@arsenal",
         "state": "posted",
         "variant": "A"
-      },
-      "live_goal_pending": {
-        "ours": 2,
-        "seen_at": "2026-12-30T20:11:28Z",
-        "theirs": 1
       },
       "opponent": {
         "error": null,
@@ -1397,16 +1417,6 @@
   },
   "posts": [
     {
-      "at": "2026-12-17T07:33:17Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/ff0ca475de0780e781f41263c9e7bb8ecf8674a5/headline-https-www-arsenal-com-news-stream-u21s-against-manchester-ci-1797492783.jpg",
-      "key": "https://www.arsenal.com/news/stream-u21s-against-manchester-city-on-friday-night-aW0K27y3dzXH",
-      "label": "Stream U21s against Manchester City on Friday night",
-      "media_id": "18131484269296660",
-      "state": "posted",
-      "type": "headline",
-      "variant": "A"
-    },
-    {
       "at": "2026-12-18T17:56:29Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/dd11548a5381d21129ddb52564b56c5f21ae67a1/headline-https-www-arsenal-com-feature-the-man-who-scored-100-for-ars-1797616575.jpg",
       "key": "https://www.arsenal.com/feature/the-man-who-scored-100-for-arsenal-and-man-utd-aBi1G1w2kHTZ",
@@ -1995,6 +2005,16 @@
       "state": "posted",
       "type": "goal",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-30T20:15:09Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/e630a606a57d5c6bbf60babb7cce0ab460d7aacb/goal-men-2026-12-30-goal-18124899734328943-1798661620.mp4",
+      "key": "men-2026-12-30-goal-18124899734328943",
+      "label": "Goal: Tzolis 41', Fulham vs Arsenal (Premier League)",
+      "media_id": "18195088330443186",
+      "state": "posted",
+      "type": "goal",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -2018,7 +2038,7 @@
       "B": 0
     },
     "goal": {
-      "A": 3,
+      "A": 4,
       "B": 0
     },
     "headline": {
