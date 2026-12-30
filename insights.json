@@ -283,16 +283,16 @@
   "17925632820241290": {
    "competition": "Premier League",
    "final": {
-    "navigation": 76,
-    "reach": 69,
+    "navigation": 99,
+    "reach": 88,
     "replies": 0,
     "shares": 0,
     "swipe_forward": 5,
-    "tap_back": 3,
-    "tap_exit": 7,
-    "tap_forward": 61,
+    "tap_back": 8,
+    "tap_exit": 9,
+    "tap_forward": 77,
     "total_interactions": 0,
-    "views": 74
+    "views": 104
    },
    "label": "Fulham vs Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
@@ -310,6 +310,19 @@
      "tap_forward": 61,
      "total_interactions": 0,
      "views": 74
+    },
+    "6h": {
+     "at": "2026-12-30T07:25:38Z",
+     "navigation": 99,
+     "reach": 88,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 5,
+     "tap_back": 8,
+     "tap_exit": 9,
+     "tap_forward": 77,
+     "total_interactions": 0,
+     "views": 104
     }
    },
    "source": "auto",
@@ -2572,9 +2585,35 @@
    "variant": "A"
   },
   "18146648818714211": {
+   "final": {
+    "navigation": 53,
+    "reach": 51,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 3,
+    "tap_back": 6,
+    "tap_exit": 7,
+    "tap_forward": 37,
+    "total_interactions": 0,
+    "views": 62
+   },
    "label": "Sabah tickets: city roll call",
    "posted_at": "2026-12-30T00:49:07Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-30T07:25:38Z",
+     "navigation": 53,
+     "reach": 51,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 3,
+     "tap_back": 6,
+     "tap_exit": 7,
+     "tap_forward": 37,
+     "total_interactions": 0,
+     "views": 62
+    }
+   },
    "source": "scheduled",
    "status": "collecting",
    "type": "scheduled",
