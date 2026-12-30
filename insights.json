@@ -2813,6 +2813,18 @@
    "type": "scheduled",
    "variant": "A"
   },
+  "18147790714721539": {
+   "competition": "Premier League",
+   "label": "Fulham 1–2 Arsenal (Premier League)",
+   "match_id": "men-2026-12-30",
+   "posted_at": "2026-12-30T20:20:07Z",
+   "snapshots": {},
+   "source": "instagram",
+   "status": "collecting",
+   "team": "men",
+   "type": "halftime",
+   "variant": "A"
+  },
   "18151996381594909": {
    "final": {
     "navigation": 73,
