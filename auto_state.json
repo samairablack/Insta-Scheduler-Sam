@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-30T19:19:19Z",
+    "last_ok": "2026-12-30T19:24:33Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -209,6 +209,15 @@
         "posted": "2026-12-30T18:45:52+0000",
         "result": "skipped: not a goal, half-time, full-time or line-up post",
         "state": "skipped"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-30T19:20:30Z",
+        "caption": "Seize the chance.\n\n🤝 Lorealparis",
+        "link": "https://www.instagram.com/p/DhlY5z7D1bV/",
+        "posted": "2026-12-30T19:20:22+0000",
+        "result": "skipped: not a goal, half-time, full-time or line-up post",
+        "state": "skipped"
       }
     ],
     "pending": {},
@@ -260,7 +269,8 @@
         "18151502902594960",
         "18163768840528923",
         "18243165589321189",
-        "18125503720956282"
+        "18125503720956282",
+        "17909633157608500"
       ],
       "arsenalwfc": [
         "18122987062789942",
