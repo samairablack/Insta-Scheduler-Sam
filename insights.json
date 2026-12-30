@@ -2586,16 +2586,16 @@
   },
   "18146648818714211": {
    "final": {
-    "navigation": 53,
-    "reach": 51,
+    "navigation": 80,
+    "reach": 75,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 3,
-    "tap_back": 6,
+    "swipe_forward": 6,
+    "tap_back": 9,
     "tap_exit": 7,
-    "tap_forward": 37,
+    "tap_forward": 58,
     "total_interactions": 0,
-    "views": 62
+    "views": 90
    },
    "label": "Sabah tickets: city roll call",
    "posted_at": "2026-12-30T00:49:07Z",
@@ -2612,6 +2612,19 @@
      "tap_forward": 37,
      "total_interactions": 0,
      "views": 62
+    },
+    "6h": {
+     "at": "2026-12-30T15:27:49Z",
+     "navigation": 80,
+     "reach": 75,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 6,
+     "tap_back": 9,
+     "tap_exit": 7,
+     "tap_forward": 58,
+     "total_interactions": 0,
+     "views": 90
     }
    },
    "source": "scheduled",
@@ -2768,7 +2781,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "missed",
    "type": "headline",
    "variant": "A"
   },
