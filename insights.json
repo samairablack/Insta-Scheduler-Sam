@@ -2815,10 +2815,32 @@
   },
   "18147790714721539": {
    "competition": "Premier League",
+   "final": {
+    "navigation": 12,
+    "reach": 12,
+    "replies": 0,
+    "shares": 0,
+    "tap_exit": 2,
+    "tap_forward": 10,
+    "total_interactions": 0,
+    "views": 15
+   },
    "label": "Fulham 1–2 Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
    "posted_at": "2026-12-30T20:20:07Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-30T21:20:46Z",
+     "navigation": 12,
+     "reach": 12,
+     "replies": 0,
+     "shares": 0,
+     "tap_exit": 2,
+     "tap_forward": 10,
+     "total_interactions": 0,
+     "views": 15
+    }
+   },
    "source": "instagram",
    "status": "collecting",
    "team": "men",
