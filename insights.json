@@ -282,10 +282,36 @@
   },
   "17925632820241290": {
    "competition": "Premier League",
+   "final": {
+    "navigation": 76,
+    "reach": 69,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 5,
+    "tap_back": 3,
+    "tap_exit": 7,
+    "tap_forward": 61,
+    "total_interactions": 0,
+    "views": 74
+   },
    "label": "Fulham vs Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
    "posted_at": "2026-12-29T19:16:05Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-30T00:49:07Z",
+     "navigation": 76,
+     "reach": 69,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 5,
+     "tap_back": 3,
+     "tap_exit": 7,
+     "tap_forward": 61,
+     "total_interactions": 0,
+     "views": 74
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "team": "men",
@@ -2545,6 +2571,15 @@
    "type": "fulltime",
    "variant": "A"
   },
+  "18146648818714211": {
+   "label": "Sabah tickets: city roll call",
+   "posted_at": "2026-12-30T00:49:07Z",
+   "snapshots": {},
+   "source": "scheduled",
+   "status": "collecting",
+   "type": "scheduled",
+   "variant": "A"
+  },
   "18151996381594909": {
    "final": {
     "navigation": 73,
@@ -2686,6 +2721,10 @@
    "snapshots": {
     "1h": {
      "at": "2026-12-29T19:16:10Z",
+     "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
+    },
+    "6h": {
+     "at": "2026-12-30T00:49:07Z",
      "error": "No insights returned (does the token have the instagram_manage_insights permission?)"
     }
    },

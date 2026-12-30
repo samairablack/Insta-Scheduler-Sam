@@ -628,10 +628,10 @@
     }
   },
   "news": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "initialized": true,
     "pending": {},
-    "posted_today": 1,
+    "posted_today": 0,
     "recent": [
       {
         "at": "2026-12-28T02:52:10.701406+00:00",
@@ -653,10 +653,6 @@
       }
     ],
     "seen": [
-      "https://www.nytimes.com/athletic/7750097/2026/11/03/alexander-isak-shirt-pull-penalty/",
-      "https://www.nytimes.com/athletic/7471397/2026/11/03/arsenal-william-saliba-training-return-back-injury/",
-      "https://www.nytimes.com/athletic/7751283/2026/11/03/mikel-arteta-arsenal-shirt-pull-library-timber-isak/",
-      "https://www.nytimes.com/athletic/7750679/2026/11/04/arsenal-defence-without-saliba-konsa-gabriel/",
       "https://www.nytimes.com/athletic/7747897/2026/11/04/arsenal-champions-league-arteta/",
       "https://www.nytimes.com/athletic/7754017/2026/11/04/liverpool-como-bellingham-champions-league/",
       "https://www.nytimes.com/athletic/7753540/2026/11/05/expected-premier-league-table-shots-on-target-analysis/",
@@ -1252,7 +1248,11 @@
       "https://www.nytimes.com/athletic/7885467/2026/12/29/transfer-tiers-attacking-midfielders-january-window-2027-latest-news/",
       "https://www.nytimes.com/athletic/7895959/2026/12/29/havertz-arsenal-palace-premier-league-referee/",
       "https://www.arsenal.com/news/hincapie-hungry-to-hunt-titles-after-signing-new-deal-aj8jK5q94nEC",
-      "https://www.arsenal.com/feature/arsenal-reach-6000-game-milestone-all-the-stats-aIutq3P0Woxr"
+      "https://www.arsenal.com/feature/arsenal-reach-6000-game-milestone-all-the-stats-aIutq3P0Woxr",
+      "https://www.bbc.co.uk/sport/football/articles/cm3vvwn7z75wo#0",
+      "https://www.arsenal.com/news/mikel-on-fulham-and-dowmans-importance-awtEL3m2GcBF",
+      "https://www.arsenal.com/news/preview-fulham-v-arsenal-aIWmK3v7r2Gc",
+      "https://www.arsenal.com/feature/the-story-of-how-arsenal-and-fulham-nearly-merged-aLWn32C03JJi"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",

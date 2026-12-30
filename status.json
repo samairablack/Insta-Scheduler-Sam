@@ -15,7 +15,10 @@
   },
   "s20261229-1800-roll": {
     "attempts": 0,
-    "state": "pending"
+    "error": null,
+    "media_id": "18146648818714211",
+    "posted_at": "2026-12-30T00:49:07Z",
+    "state": "posted"
   },
   "s20261230-1000-ejn5": {
     "attempts": 0,
