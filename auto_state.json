@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-30T19:45:31Z",
+    "last_ok": "2026-12-30T19:50:44Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -218,6 +218,12 @@
         "posted": "2026-12-30T19:20:22+0000",
         "result": "skipped: not a goal, half-time, full-time or line-up post",
         "state": "skipped"
+      },
+      {
+        "account": "arsenal.com",
+        "at": "2026-12-30T19:50:43Z",
+        "result": "Arsenal scored (1-1): waiting up to 300s for the club's post with the scorer",
+        "state": "info"
       }
     ],
     "pending": {},
@@ -574,6 +580,11 @@
         "source": "@arsenal",
         "state": "posted",
         "variant": "A"
+      },
+      "live_goal_pending": {
+        "ours": 1,
+        "seen_at": "2026-12-30T19:50:43Z",
+        "theirs": 1
       },
       "opponent": {
         "error": null,
