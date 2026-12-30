@@ -2309,11 +2309,33 @@
   },
   "18139416244674691": {
    "competition": "Premier League",
+   "final": {
+    "navigation": 21,
+    "reach": 21,
+    "replies": 0,
+    "shares": 0,
+    "tap_exit": 6,
+    "tap_forward": 15,
+    "total_interactions": 0,
+    "views": 24
+   },
    "label": "Fulham vs Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
    "posted_at": "2026-12-30T16:35:04Z",
    "preview_hours": 3.0,
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-30T17:38:03Z",
+     "navigation": 21,
+     "reach": 21,
+     "replies": 0,
+     "shares": 0,
+     "tap_exit": 6,
+     "tap_forward": 15,
+     "total_interactions": 0,
+     "views": 24
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "team": "men",
