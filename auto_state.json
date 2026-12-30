@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-30T18:42:59Z",
+    "last_ok": "2026-12-30T18:48:10Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -200,6 +200,15 @@
         "posted": "2026-12-30T18:30:16+0000",
         "result": "skipped: not a goal, half-time, full-time or line-up post",
         "state": "skipped"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-30T18:46:09Z",
+        "caption": "Relentless energy.\n\n🤝 ComAve",
+        "link": "https://www.instagram.com/reel/DhlU4rmheAh/",
+        "posted": "2026-12-30T18:45:52+0000",
+        "result": "skipped: not a goal, half-time, full-time or line-up post",
+        "state": "skipped"
       }
     ],
     "pending": {},
@@ -250,7 +259,8 @@
         "18015305861779085",
         "18151502902594960",
         "18163768840528923",
-        "18243165589321189"
+        "18243165589321189",
+        "18125503720956282"
       ],
       "arsenalwfc": [
         "18122987062789942",
