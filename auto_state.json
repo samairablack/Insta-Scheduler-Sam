@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-30T19:50:44Z",
+    "last_ok": "2026-12-30T19:56:43Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -224,6 +224,16 @@
         "at": "2026-12-30T19:50:43Z",
         "result": "Arsenal scored (1-1): waiting up to 300s for the club's post with the scorer",
         "state": "info"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-30T19:52:38Z",
+        "caption": "LEVEL! 👊\n\nMadueke fizzes a ball across goal to Hincapie who pokes it home! \n\n⚪️ 1-1 🔴 (20)",
+        "kind": "goal",
+        "link": "https://www.instagram.com/p/DhlcdAkjxUK/",
+        "posted": "2026-12-30T19:51:28+0000",
+        "result": "posted as Goal",
+        "state": "posted"
       }
     ],
     "pending": {},
@@ -276,7 +286,8 @@
         "18163768840528923",
         "18243165589321189",
         "18125503720956282",
-        "17909633157608500"
+        "17909633157608500",
+        "18393410215238188"
       ],
       "arsenalwfc": [
         "18122987062789942",
@@ -566,10 +577,21 @@
         "variant": "A"
       },
       "club_score": {
-        "ours": 0,
+        "ours": 1,
         "theirs": 1
       },
       "fulltime": {},
+      "goals": {
+        "18393410215238188": {
+          "error": null,
+          "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/272a0e78af24f43d465038549513185bbfc216bc/goal-men-2026-12-30-goal-18393410215238188-1798660313.mp4",
+          "media_id": "18166653154507677",
+          "posted_at": "2026-12-30T19:52:38Z",
+          "source": "@arsenal",
+          "state": "posted",
+          "variant": "A"
+        }
+      },
       "halftime": {},
       "kickoff": "2026-12-30T19:30:00Z",
       "lineup": {
@@ -580,11 +602,6 @@
         "source": "@arsenal",
         "state": "posted",
         "variant": "A"
-      },
-      "live_goal_pending": {
-        "ours": 1,
-        "seen_at": "2026-12-30T19:50:43Z",
-        "theirs": 1
       },
       "opponent": {
         "error": null,
@@ -1369,16 +1386,6 @@
   },
   "posts": [
     {
-      "at": "2026-12-17T01:25:14Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/00dfe1bf60bfe402d655a44ca678aa714e6128a3/headline-https-www-arsenal-com-news-gallery-29-snaps-from-our-thumpin-1797470702.jpg",
-      "key": "https://www.arsenal.com/news/gallery-29-snaps-from-our-thumping-win-over-inter-akeeQ8r1BLrb",
-      "label": "Gallery: 29 snaps from our thumping win over Inter",
-      "media_id": "18043435163895671",
-      "state": "posted",
-      "type": "headline",
-      "variant": "A"
-    },
-    {
       "at": "2026-12-17T07:33:17Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/ff0ca475de0780e781f41263c9e7bb8ecf8674a5/headline-https-www-arsenal-com-news-stream-u21s-against-manchester-ci-1797492783.jpg",
       "key": "https://www.arsenal.com/news/stream-u21s-against-manchester-city-on-friday-night-aW0K27y3dzXH",
@@ -1967,6 +1974,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-30T19:52:38Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/272a0e78af24f43d465038549513185bbfc216bc/goal-men-2026-12-30-goal-18393410215238188-1798660313.mp4",
+      "key": "men-2026-12-30-goal-18393410215238188",
+      "label": "Goal: Piero Hincapie 20', Fulham vs Arsenal (Premier League)",
+      "media_id": "18166653154507677",
+      "state": "posted",
+      "type": "goal",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -1990,7 +2007,7 @@
       "B": 0
     },
     "goal": {
-      "A": 2,
+      "A": 3,
       "B": 0
     },
     "headline": {
