@@ -695,17 +695,8 @@
     "day": "2026-12-30",
     "initialized": true,
     "pending": {},
-    "posted_today": 0,
+    "posted_today": 1,
     "recent": [
-      {
-        "at": "2026-12-28T02:52:10.701406+00:00",
-        "people": [],
-        "source": "BBC Sport",
-        "title": "Two wins and no clean sheets in nine - Arsenal keep giving other clubs hope",
-        "topics": [
-          "award"
-        ]
-      },
       {
         "at": "2026-12-29T11:44:25.484931+00:00",
         "people": [],
@@ -714,10 +705,18 @@
         "topics": [
           "signing"
         ]
+      },
+      {
+        "at": "2026-12-30T18:20:01.935772+00:00",
+        "people": [],
+        "source": "Arsenal FC",
+        "title": "Team news: Guimaraes returns to face Fulham",
+        "topics": [
+          "teamnews"
+        ]
       }
     ],
     "seen": [
-      "https://www.nytimes.com/athletic/7758732/2026/11/06/ezri-konsa-arsenal-injury-update/",
       "https://www.nytimes.com/athletic/7759583/2026/11/06/declan-rice-fitness-arsenal-arteta/",
       "https://www.nytimes.com/athletic/7755651/2026/11/07/arsenal-1-hull-0-odegaard-premier-league-result/",
       "https://www.nytimes.com/athletic/7761778/2026/11/08/man-city-forest-arsenal-leeds-tottenham/",
@@ -1316,7 +1315,8 @@
       "https://www.arsenal.com/news/go-inside-training-as-we-focus-on-fulham-aRYYF8o8IkmL",
       "https://www.arsenal.com/feature/defining-moments-charlie-nicholas-agX3Z5q0zvUq",
       "https://www.arsenal.com/news/get-your-tickets-for-wsl-clash-with-man-city-a9cIW8S7u3ur",
-      "https://www.nytimes.com/athletic/7889105/2026/12/30/aaron-ramsey-bristol-city-oxford/"
+      "https://www.nytimes.com/athletic/7889105/2026/12/30/aaron-ramsey-bristol-city-oxford/",
+      "https://www.arsenal.com/news/team-news-guimaraes-returns-to-face-fulham-a3S1o4G6jSyE"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1327,16 +1327,6 @@
     ]
   },
   "posts": [
-    {
-      "at": "2026-12-17T01:25:02Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/64e248c13e222d8879b16dd483f208f7d2ab80d7/headline-https-www-arsenal-com-news-russo-one-of-the-best-assists-eve-1797470690.jpg",
-      "key": "https://www.arsenal.com/news/russo-one-of-the-best-assists-ever-from-frida-a5kMh3E5eQdd",
-      "label": "Russo: “One of the best assists ever from Frida!”",
-      "media_id": "17980625592177374",
-      "state": "posted",
-      "type": "headline",
-      "variant": "A"
-    },
     {
       "at": "2026-12-17T01:25:14Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/00dfe1bf60bfe402d655a44ca678aa714e6128a3/headline-https-www-arsenal-com-news-gallery-29-snaps-from-our-thumpin-1797470702.jpg",
@@ -1926,6 +1916,16 @@
       "state": "posted",
       "type": "lineup",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-30T18:22:11Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/8d11690e41e8599c21355713f729387524ab69eb/headline-https-www-arsenal-com-news-team-news-guimaraes-returns-to-fa-1798654806.mp4",
+      "key": "https://www.arsenal.com/news/team-news-guimaraes-returns-to-face-fulham-a3S1o4G6jSyE",
+      "label": "Team news: Guimaraes returns to face Fulham",
+      "media_id": "17948324037095798",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -1953,7 +1953,7 @@
       "B": 0
     },
     "headline": {
-      "A": 47,
+      "A": 48,
       "B": 0
     },
     "lineup": {
