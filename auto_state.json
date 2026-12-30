@@ -689,7 +689,98 @@
         "variant": "A"
       },
       "preview_hours": 3.0,
-      "result_post_seen_at": "2026-12-30T21:22:10Z"
+      "result_post_seen_at": "2026-12-30T21:22:10Z",
+      "table": {
+        "error": null,
+        "fields": {
+          "after_match": "After Fulham 1–2 Arsenal",
+          "arsenal_crest": "https://crests.football-data.org/57.png",
+          "arsenal_points": "41",
+          "arsenal_position": "1st",
+          "arsenal_score": "2",
+          "away_score": "2",
+          "away_scorers": "",
+          "away_short": "Arsenal",
+          "away_team": "Arsenal FC",
+          "away_tla": "ARS",
+          "competition": "Premier League",
+          "date": "Wed 30 Dec",
+          "date_long": "Wednesday 30 December",
+          "home_away": "AWAY",
+          "home_score": "1",
+          "home_scorers": "",
+          "home_short": "Fulham",
+          "home_team": "Fulham FC",
+          "home_tla": "FUL",
+          "kickoff_est": "2:30 PM EST",
+          "kickoff_time": "2:30 PM",
+          "kickoff_times": "7:30 PM UTC · 2:30 PM EST",
+          "kickoff_uk": "7:30 PM",
+          "kickoff_utc": "7:30 PM UTC",
+          "matchday": "Matchday 18",
+          "opponent": "Fulham",
+          "opponent_crest": "https://crests.football-data.org/63.png",
+          "opponent_full": "Fulham FC",
+          "opponent_score": "1",
+          "penalties": "",
+          "result": "WIN",
+          "row1_draw": "5",
+          "row1_gd": "+15",
+          "row1_lost": "1",
+          "row1_played": "18",
+          "row1_pos": "1",
+          "row1_pts": "41",
+          "row1_team": "Arsenal",
+          "row1_us": "1",
+          "row1_won": "12",
+          "row2_draw": "5",
+          "row2_gd": "+12",
+          "row2_lost": "3",
+          "row2_played": "18",
+          "row2_pos": "2",
+          "row2_pts": "35",
+          "row2_team": "Man City",
+          "row2_us": "",
+          "row2_won": "10",
+          "row3_draw": "4",
+          "row3_gd": "+25",
+          "row3_lost": "4",
+          "row3_played": "18",
+          "row3_pos": "3",
+          "row3_pts": "34",
+          "row3_team": "Brighton Hove",
+          "row3_us": "",
+          "row3_won": "10",
+          "row4_draw": "7",
+          "row4_gd": "+9",
+          "row4_lost": "3",
+          "row4_played": "18",
+          "row4_pos": "4",
+          "row4_pts": "31",
+          "row4_team": "Aston Villa",
+          "row4_us": "",
+          "row4_won": "8",
+          "row5_draw": "6",
+          "row5_gd": "+13",
+          "row5_lost": "4",
+          "row5_played": "18",
+          "row5_pos": "5",
+          "row5_pts": "30",
+          "row5_team": "Leeds United",
+          "row5_us": "",
+          "row5_won": "8",
+          "score": "1–2",
+          "table_title": "PREMIER LEAGUE TABLE",
+          "team": "Arsenal",
+          "tz": "EST",
+          "venue": ""
+        },
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/c36480a805ed10fdb1d74fa3b258f4f796cc0e22/table-men-2026-12-30-table-1798666136.mp4",
+        "media_id": "18142677424782008",
+        "posted_at": "2026-12-30T21:29:39Z",
+        "state": "posted",
+        "variant": "A"
+      }
     },
     "women-2026-12-16": {
       "finished_seen_at": "2026-12-17T01:24:21Z",
@@ -845,7 +936,6 @@
       }
     ],
     "seen": [
-      "https://www.nytimes.com/athletic/7755651/2026/11/07/arsenal-1-hull-0-odegaard-premier-league-result/",
       "https://www.nytimes.com/athletic/7761778/2026/11/08/man-city-forest-arsenal-leeds-tottenham/",
       "https://www.nytimes.com/athletic/7761888/2026/11/08/arsenal-madueke-attack-hull-arteta/",
       "https://www.nytimes.com/athletic/7759267/2026/11/09/bukayo-saka-workload-arsenal-england/",
@@ -1444,7 +1534,8 @@
       "https://www.arsenal.com/news/get-your-tickets-for-wsl-clash-with-man-city-a9cIW8S7u3ur",
       "https://www.nytimes.com/athletic/7889105/2026/12/30/aaron-ramsey-bristol-city-oxford/",
       "https://www.arsenal.com/news/team-news-guimaraes-returns-to-face-fulham-a3S1o4G6jSyE",
-      "https://www.nytimes.com/athletic/7895828/2026/12/30/arsenal-hincapie-raya-lewis-skelly/"
+      "https://www.nytimes.com/athletic/7895828/2026/12/30/arsenal-hincapie-raya-lewis-skelly/",
+      "https://www.arsenal.com/news/match-report-fulham-1-2-arsenal-aKyZq7B1hDuI"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1455,16 +1546,6 @@
     ]
   },
   "posts": [
-    {
-      "at": "2026-12-18T17:56:56Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/fe10871f6b835479e185e1e901f83e2e35c5cb75/headline-https-www-arsenal-com-news-every-word-of-mikels-pre-manchest-1797616603.jpg",
-      "key": "https://www.arsenal.com/news/every-word-of-mikels-pre-manchester-united-press-conference-aP4sq3h9x6Mk",
-      "label": "Every word of Mikel's pre-Manchester United press conference",
-      "media_id": "17974441902230019",
-      "state": "posted",
-      "type": "headline",
-      "variant": "A"
-    },
     {
       "at": "2026-12-18T21:49:05Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/ac70cd8a0af5c7c1e6ea52a04cce665e1a7146b8/headline-https-www-arsenal-com-news-nick-cushing-appointed-arsenal-wo-1797630532.jpg",
@@ -2054,6 +2135,16 @@
       "state": "posted",
       "type": "fulltime",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-30T21:29:39Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/c36480a805ed10fdb1d74fa3b258f4f796cc0e22/table-men-2026-12-30-table-1798666136.mp4",
+      "key": "men-2026-12-30-table",
+      "label": "Table: Premier League Table, 1st",
+      "media_id": "18142677424782008",
+      "state": "posted",
+      "type": "table",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -2105,7 +2196,7 @@
       "B": 0
     },
     "table": {
-      "A": 2,
+      "A": 3,
       "B": 0
     },
     "table-women": {

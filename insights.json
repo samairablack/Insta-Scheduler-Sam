@@ -2679,6 +2679,18 @@
    "type": "headline",
    "variant": "A"
   },
+  "18142677424782008": {
+   "competition": "Premier League",
+   "label": "Table: Premier League Table, 1st",
+   "match_id": "men-2026-12-30",
+   "posted_at": "2026-12-30T21:29:39Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "men",
+   "type": "table",
+   "variant": "A"
+  },
   "18143498191727692": {
    "final": {
     "navigation": 59,
