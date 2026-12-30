@@ -1424,10 +1424,30 @@
   },
   "18095630255273314": {
    "competition": "Premier League",
+   "final": {
+    "navigation": 16,
+    "reach": 16,
+    "replies": 0,
+    "shares": 0,
+    "tap_forward": 16,
+    "total_interactions": 1,
+    "views": 19
+   },
    "label": "Team line-up: Fulham vs Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
    "posted_at": "2026-12-30T18:16:58Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-30T19:19:24Z",
+     "navigation": 16,
+     "reach": 16,
+     "replies": 0,
+     "shares": 0,
+     "tap_forward": 16,
+     "total_interactions": 1,
+     "views": 19
+    }
+   },
    "source": "instagram",
    "status": "collecting",
    "team": "men",
