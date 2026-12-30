@@ -496,7 +496,14 @@
         "state": "posted",
         "variant": "A"
       },
-      "preview": {},
+      "preview": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/72db23a4c540168fcc2852e5ada6aeab9ac3b61d/preview-men-2026-12-30-preview-1798648458.mp4",
+        "media_id": "18139416244674691",
+        "posted_at": "2026-12-30T16:35:04Z",
+        "state": "posted",
+        "variant": "A"
+      },
       "preview_hours": 3.0
     },
     "women-2026-12-16": {
@@ -1264,16 +1271,6 @@
   },
   "posts": [
     {
-      "at": "2026-12-16T17:15:47Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/00123f7d9b5897d94c20bfdcfd1d7e99a6b271ab/preview-women-women-2026-12-16-preview-1797441333.jpg",
-      "key": "women-2026-12-16-preview",
-      "label": "Women: Internazionale vs Arsenal (UEFA Women's Champions League)",
-      "media_id": "18032704358863078",
-      "state": "posted",
-      "type": "preview-women",
-      "variant": "A"
-    },
-    {
       "at": "2026-12-16T20:05:55Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/d0a778cfd875868ed037625b90c8dd2d8cac8d8c/headline-https-www-arsenal-com-news-team-news-maanum-makes-200th-appe-1797451542.jpg",
       "key": "https://www.arsenal.com/news/team-news-maanum-makes-200th-appearance-asKOv8U7WWAf",
@@ -1862,10 +1859,20 @@
       "state": "posted",
       "type": "opponent",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-30T16:35:04Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/72db23a4c540168fcc2852e5ada6aeab9ac3b61d/preview-men-2026-12-30-preview-1798648458.mp4",
+      "key": "men-2026-12-30-preview",
+      "label": "Fulham vs Arsenal (Premier League)",
+      "media_id": "18139416244674691",
+      "state": "posted",
+      "type": "preview",
+      "variant": "A"
     }
   ],
   "timing_counts": {
-    "3": 2
+    "3": 3
   },
   "variant_counts": {
     "fulltime": {
@@ -1889,7 +1896,7 @@
       "B": 0
     },
     "preview": {
-      "A": 2,
+      "A": 3,
       "B": 0
     },
     "preview-women": {

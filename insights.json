@@ -2283,6 +2283,19 @@
    "type": "headline",
    "variant": "A"
   },
+  "18139416244674691": {
+   "competition": "Premier League",
+   "label": "Fulham vs Arsenal (Premier League)",
+   "match_id": "men-2026-12-30",
+   "posted_at": "2026-12-30T16:35:04Z",
+   "preview_hours": 3.0,
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "men",
+   "type": "preview",
+   "variant": "A"
+  },
   "18140415391663540": {
    "final": {
     "navigation": 60,
