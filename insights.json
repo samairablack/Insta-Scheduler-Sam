@@ -1323,6 +1323,18 @@
    "type": "table-women",
    "variant": "A"
   },
+  "18076475177613389": {
+   "competition": "Premier League",
+   "label": "Fulham 1–2 Arsenal (Premier League)",
+   "match_id": "men-2026-12-30",
+   "posted_at": "2026-12-30T21:23:40Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "men",
+   "type": "fulltime",
+   "variant": "A"
+  },
   "18082384334444426": {
    "final": {
     "navigation": 130,

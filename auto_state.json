@@ -619,7 +619,15 @@
         "ours": 2,
         "theirs": 1
       },
-      "fulltime": {},
+      "finished_seen_at": "2026-12-30T21:22:54Z",
+      "fulltime": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/fe771af7a1c40097b6a7c2a4d97c91927bd6636c/fulltime-men-2026-12-30-fulltime-1798665776.mp4",
+        "media_id": "18076475177613389",
+        "posted_at": "2026-12-30T21:23:40Z",
+        "state": "posted",
+        "variant": "A"
+      },
       "goals": {
         "18124899734328943": {
           "error": null,
@@ -837,7 +845,6 @@
       }
     ],
     "seen": [
-      "https://www.nytimes.com/athletic/7759583/2026/11/06/declan-rice-fitness-arsenal-arteta/",
       "https://www.nytimes.com/athletic/7755651/2026/11/07/arsenal-1-hull-0-odegaard-premier-league-result/",
       "https://www.nytimes.com/athletic/7761778/2026/11/08/man-city-forest-arsenal-leeds-tottenham/",
       "https://www.nytimes.com/athletic/7761888/2026/11/08/arsenal-madueke-attack-hull-arteta/",
@@ -1436,7 +1443,8 @@
       "https://www.arsenal.com/feature/defining-moments-charlie-nicholas-agX3Z5q0zvUq",
       "https://www.arsenal.com/news/get-your-tickets-for-wsl-clash-with-man-city-a9cIW8S7u3ur",
       "https://www.nytimes.com/athletic/7889105/2026/12/30/aaron-ramsey-bristol-city-oxford/",
-      "https://www.arsenal.com/news/team-news-guimaraes-returns-to-face-fulham-a3S1o4G6jSyE"
+      "https://www.arsenal.com/news/team-news-guimaraes-returns-to-face-fulham-a3S1o4G6jSyE",
+      "https://www.nytimes.com/athletic/7895828/2026/12/30/arsenal-hincapie-raya-lewis-skelly/"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1447,16 +1455,6 @@
     ]
   },
   "posts": [
-    {
-      "at": "2026-12-18T17:56:42Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/3e99d042971952b62f8fc84c67e55dc839a61fee/headline-https-www-arsenal-com-news-uwcl-play-off-opposition-confirme-1797616589.jpg",
-      "key": "https://www.arsenal.com/news/uwcl-play-off-opposition-confirmed-aVpb08i9LuUE",
-      "label": "UWCL play-off opposition confirmed",
-      "media_id": "18139225925510189",
-      "state": "posted",
-      "type": "headline",
-      "variant": "A"
-    },
     {
       "at": "2026-12-18T17:56:56Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/fe10871f6b835479e185e1e901f83e2e35c5cb75/headline-https-www-arsenal-com-news-every-word-of-mikels-pre-manchest-1797616603.jpg",
@@ -2046,6 +2044,16 @@
       "state": "posted",
       "type": "halftime",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-30T21:23:40Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/fe771af7a1c40097b6a7c2a4d97c91927bd6636c/fulltime-men-2026-12-30-fulltime-1798665776.mp4",
+      "key": "men-2026-12-30-fulltime",
+      "label": "Fulham 1–2 Arsenal (Premier League)",
+      "media_id": "18076475177613389",
+      "state": "posted",
+      "type": "fulltime",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -2061,7 +2069,7 @@
       "B": 0
     },
     "fulltime": {
-      "A": 2,
+      "A": 3,
       "B": 0
     },
     "fulltime-women": {
