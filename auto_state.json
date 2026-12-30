@@ -1,6 +1,6 @@
 {
   "club_posts": {
-    "last_ok": "2026-12-30T21:20:41Z",
+    "last_ok": "2026-12-30T21:22:53Z",
     "log": [
       {
         "account": "arsenalwfc",
@@ -260,6 +260,16 @@
         "posted": "2026-12-30T20:18:12+0000",
         "result": "posted as Half-time score",
         "state": "posted"
+      },
+      {
+        "account": "arsenal",
+        "at": "2026-12-30T21:22:53Z",
+        "caption": "W in west London ✅",
+        "kind": "fulltime",
+        "link": "https://www.instagram.com/p/Dhlm1Prj6UJ/",
+        "posted": "2026-12-30T21:22:10+0000",
+        "result": "looks like the full-time post: the full-time story goes out with arsenal.com's score as soon as the result is in",
+        "state": "info"
       }
     ],
     "pending": {},
@@ -315,7 +325,8 @@
         "17909633157608500",
         "18393410215238188",
         "18124899734328943",
-        "17998866270095275"
+        "17998866270095275",
+        "18490651837113799"
       ],
       "arsenalwfc": [
         "18122987062789942",
@@ -669,7 +680,8 @@
         "state": "posted",
         "variant": "A"
       },
-      "preview_hours": 3.0
+      "preview_hours": 3.0,
+      "result_post_seen_at": "2026-12-30T21:22:10Z"
     },
     "women-2026-12-16": {
       "finished_seen_at": "2026-12-17T01:24:21Z",
