@@ -444,9 +444,31 @@
    "variant": "A"
   },
   "17948324037095798": {
+   "final": {
+    "navigation": 17,
+    "reach": 16,
+    "replies": 0,
+    "shares": 0,
+    "tap_exit": 1,
+    "tap_forward": 16,
+    "total_interactions": 1,
+    "views": 21
+   },
    "label": "Team news: Guimaraes returns to face Fulham",
    "posted_at": "2026-12-30T18:22:11Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-30T19:24:39Z",
+     "navigation": 17,
+     "reach": 16,
+     "replies": 0,
+     "shares": 0,
+     "tap_exit": 1,
+     "tap_forward": 16,
+     "total_interactions": 1,
+     "views": 21
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
