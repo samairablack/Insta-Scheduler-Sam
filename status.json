@@ -29,7 +29,10 @@
   },
   "s20261231-1800-tear": {
     "attempts": 0,
-    "state": "pending"
+    "error": null,
+    "media_id": "18200154340398550",
+    "posted_at": "2026-12-31T23:01:44Z",
+    "state": "posted"
   },
   "s20270102-1800-dept": {
     "attempts": 0,
