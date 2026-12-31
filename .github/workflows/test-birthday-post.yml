@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write   # pictures by way of the scheduler app, see scripts/app_media.py
 
 concurrency:
   group: post-stories
@@ -26,6 +27,8 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      PRIVATE_MODE: ${{ vars.PRIVATE_MODE }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v7

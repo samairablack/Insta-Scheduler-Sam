@@ -60,6 +60,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import app_media  # noqa: E402  (pictures by way of the scheduler app, for a private repository)
 import arsenal_api  # noqa: E402  (arsenal.com match data: cups and the women's team)
 import club_logos  # noqa: E402  (logos for the opponent preview)
 import news_filter  # noqa: E402  (which news articles become headline stories)
@@ -675,7 +676,16 @@ def host_image(jpeg: bytes, name: str) -> str:
 
 
 def host_images(files: list[tuple[bytes, str]]) -> list[str]:
-    """Upload images in one commit on the media branch; returns their public URLs."""
+    """Upload images in one commit on the media branch; returns their public URLs.
+    With PRIVATE_MODE on they go to the scheduler app's storage instead."""
+    links = []
+    for data, name in files:
+        link = app_media.host(data, name)
+        if not link:
+            break
+        links.append(link)
+    else:
+        return links
     if not (GH_TOKEN and REPO):
         raise ig.ApiError("GITHUB_TOKEN/GITHUB_REPOSITORY missing; can't host the image")
     entries = []
@@ -837,7 +847,7 @@ def make_story(kind: str, data: dict, key: str, rec: dict, post: bool = True) ->
     if not Ctx.ig_id:
         acct = ig.get_account()
         Ctx.ig_id = acct["user_id"]
-    media_id = ig.publish_story(rec, Ctx.ig_id, url, is_video=is_video or url.endswith(".mp4"))
+    media_id = ig.publish_story(rec, Ctx.ig_id, url, is_video=is_video or url.split("?")[0].endswith(".mp4"))
     rec.update(state="posted", posted_at=ig.iso(now_utc()), error=None)
     rec.pop("container_id", None)
     if media_id:
