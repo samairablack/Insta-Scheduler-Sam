@@ -1937,9 +1937,29 @@
    "variant": "A"
   },
   "18118661603125414": {
+   "final": {
+    "navigation": 6,
+    "reach": 6,
+    "replies": 0,
+    "shares": 0,
+    "tap_forward": 6,
+    "total_interactions": 0,
+    "views": 7
+   },
    "label": "Maguire penalty award at Arsenal was incorrect - panel",
    "posted_at": "2026-12-31T10:06:36Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-31T11:35:36Z",
+     "navigation": 6,
+     "reach": 6,
+     "replies": 0,
+     "shares": 0,
+     "tap_forward": 6,
+     "total_interactions": 0,
+     "views": 7
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
