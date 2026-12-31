@@ -41,6 +41,9 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import app_media  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 SCHEDULE_FILE = ROOT / "schedule.csv"
 STATUS_FILE = ROOT / "status.json"
@@ -393,10 +396,11 @@ def run() -> int:
             log(f"{label}: too late, marked missed")
             continue
 
-        url = base + quote(media)
+        link = None if DRY_RUN else app_media.host((ROOT / media).read_bytes(), Path(media).name)
+        url = link or base + quote(media)
         try:
-            head = requests.head(url, allow_redirects=True, timeout=30)
-            reachable = head.status_code == 200
+            # A link from the app comes straight from the upload, and is signed for GET, so HEAD can't try it.
+            reachable = bool(link) or requests.head(url, allow_redirects=True, timeout=30).status_code == 200
         except requests.RequestException:
             reachable = False
         if not reachable:

@@ -73,7 +73,11 @@ GOAL_WAIT = timedelta(seconds=float(os.environ.get("CLUB_GOAL_WAIT_SECONDS") or 
 LIVE_SCORE_ON = (os.environ.get("LIVE_SCORE_GOALS") or "on").strip().lower() not in ("off", "0", "false", "no")
 CHECK_EVERY = 60          # seconds between Instagram checks in live mode
 FULL_PASS_EVERY = 300     # seconds between the bot's normal jobs in live mode
-MAX_LIVE = timedelta(hours=5, minutes=20)                 # stay inside the job's time limit
+# How long one run stays awake. Small one-processor machines stop after 15 minutes, whatever they are doing,
+# so there the runs hand over to each other more often (MATCH_RUN_MINUTES, set in the workflow).
+MAX_LIVE = timedelta(minutes=float(os.environ.get("MATCH_RUN_MINUTES") or 320))
+SHORT_RUNS = MAX_LIVE < timedelta(minutes=60)
+LAST_PASS = timedelta(minutes=2, seconds=30)              # in short runs: no new round of normal jobs this close to the end
 LOOKAHEAD = timedelta(hours=float(os.environ.get("LIVE_LOOKAHEAD_HOURS") or 5))  # stay awake this early
 PREVIEW_MARGIN = timedelta(minutes=10)                    # be running a little before the preview is due
 STATUS_FILES = ["status.json", "auto_state.json", "insights.json", "feed_state.json"]
@@ -346,8 +350,14 @@ def preview_hours_for(m: dict, state: dict | None = None) -> float:
 
 
 def busy_span(m: dict, state: dict | None = None) -> tuple[datetime, datetime]:
-    """From just before the preview is due until the end of the live window."""
+    """From just before the preview is due until the end of the live window. Short runs cost money in a private
+    repository, so there it is only the live window, until the full-time story is out. The app starts a run every
+    half hour, which posts the preview."""
     ko = auto.parse_utc(m["utcDate"])
+    if SHORT_RUNS:
+        done = (((state or {}).get("matches") or {}).get(auto.match_key(m)) or {}).get("fulltime") or {}
+        end = auto.parse_utc(done["posted_at"]) if done.get("state") == "posted" and done.get("posted_at") else ko + WINDOW[1]
+        return ko - WINDOW[0], min(end, ko + WINDOW[1])
     start = min(ko - timedelta(hours=preview_hours_for(m, state)) - PREVIEW_MARGIN, ko - WINDOW[0])
     return start, ko + WINDOW[1]
 
@@ -764,6 +774,7 @@ def live() -> int:
     names = None
     last_full = time.monotonic()
     timed_out = False
+    last_post = auto.load_state().get("posts", [])[-1:]
     while True:
         now = auto.now_utc()
         watching = [m for m in matches if in_live_window(m, now)] if ENABLED else []
@@ -776,7 +787,11 @@ def live() -> int:
             check_live_score(state, watching, names)   # again: posts from the score if the club hasn't
             check_half_time(state, watching)           # the same for half-time
             auto.save_state(state)
-        if time.monotonic() - last_full >= (CHECK_EVERY if awaiting_result(matches) else FULL_PASS_EVERY):
+            if SHORT_RUNS and state.get("posts", [])[-1:] != last_post:
+                save_and_sync()  # a story just went out: record it now, so a run that is cut short can't post it twice
+            last_post = state.get("posts", [])[-1:]
+        ending = SHORT_RUNS and now - start > MAX_LIVE - LAST_PASS
+        if not ending and time.monotonic() - last_full >= (CHECK_EVERY if awaiting_result(matches) else FULL_PASS_EVERY):
             save_and_sync()
             full_pass()
             save_and_sync()
@@ -794,8 +809,9 @@ def live() -> int:
         time.sleep(CHECK_EVERY)
     if timed_out:
         save_and_sync()
-        full_pass()
-        save_and_sync()
+        if not SHORT_RUNS:  # otherwise the next run, which begins with the normal jobs, does this
+            full_pass()
+            save_and_sync()
         start_next_run()
         log("⚽ Match day mode: handing over to the next run (GitHub's time limit)")
     else:

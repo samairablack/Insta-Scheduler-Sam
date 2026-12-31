@@ -2,23 +2,34 @@ name: Post scheduled stories
 
 on:
   schedule:
-    # Every 5 minutes, off the busy top of the hour. GitHub treats this as best effort and
-    # can skip hours at a time, so match days are covered by "match day mode" (last step),
-    # and an outside timer (README: "Make it run on time") can start runs reliably.
+    # Every 5 minutes, off the busy top of the hour. GitHub treats this as best effort and can skip hours at a
+    # time, so the scheduler app also starts runs: when a story is due, and every half hour.
+    # With PRIVATE_MODE on, every run uses up the free allowance, so these are skipped (a skipped run is free).
     - cron: "2-59/5 * * * *"
+    # The back-up that always runs, in case the app can't be reached.
+    - cron: "0 */3 * * *"
   workflow_dispatch:          # the dashboard's "Check now" button, an outside timer, or match day mode
 
 permissions:
   contents: write             # save status files, and host auto-story images on the auto-media branch
+  id-token: write             # shows the scheduler app that a picture comes from here (scripts/app_media.py)
   actions: write              # match day mode starts a fresh run before GitHub's time limit
 
 concurrency:
-  group: post-stories
+  # Runs wait for each other. Skipped ones get a line of their own: a newly waiting run replaces the one that
+  # waits already, and that could be match day mode's next run.
+  group: ${{ (vars.PRIVATE_MODE == 'on' && github.event.schedule == '2-59/5 * * * *') && 'post-stories-skipped' || 'post-stories' }}
   cancel-in-progress: false
 
 jobs:
   post:
-    runs-on: ubuntu-latest
+    if: vars.PRIVATE_MODE != 'on' || github.event.schedule != '2-59/5 * * * *'
+    # PRIVATE_MODE=on: a one-processor machine, at a third of the price. GitHub stops those after 15 minutes,
+    # so match day mode hands over to a new run after 11.
+    runs-on: ${{ vars.PRIVATE_MODE == 'on' && 'ubuntu-slim' || 'ubuntu-latest' }}
+    env:
+      PRIVATE_MODE: ${{ vars.PRIVATE_MODE }}
+      MATCH_RUN_MINUTES: ${{ vars.PRIVATE_MODE == 'on' && '11' || '' }}
     timeout-minutes: 340       # long enough for match day mode (it hands over to a new run before this)
     steps:
       - uses: actions/checkout@v4
@@ -134,7 +145,7 @@ jobs:
           FEED_PHOTOS: ${{ vars.FEED_PHOTOS }}
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
           LATE_LIMIT_HOURS: ${{ vars.LATE_LIMIT_HOURS }}
-          LIVE_LOOKAHEAD_HOURS: ${{ vars.LIVE_LOOKAHEAD_HOURS }}
+          LIVE_LOOKAHEAD_HOURS: ${{ vars.PRIVATE_MODE == 'on' && '0.5' || vars.LIVE_LOOKAHEAD_HOURS }}
           LIVE_SCORE_GOALS: ${{ vars.LIVE_SCORE_GOALS }}
           CLUB_GOAL_WAIT_SECONDS: ${{ vars.CLUB_GOAL_WAIT_SECONDS }}
           PLAYER_ACCOUNTS: ${{ vars.PLAYER_ACCOUNTS }}

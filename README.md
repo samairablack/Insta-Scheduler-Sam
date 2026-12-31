@@ -445,6 +445,7 @@ free under the SIL Open Font License; the licences are in `fonts/`.
 | `FEED_PHOTOS` | `club` | `club`: feed slides use the newest arsenal.com photo for that team; `off`: always the template's photo |
 | `CLUB_POSTS` | `on` | `off`: no club-post stories; half-time and full-time come from arsenal.com's data |
 | `CLUB_IG_MEN` / `CLUB_IG_WOMEN` | `arsenal` / `arsenalwfc` | Instagram accounts watched during matches |
+| `PRIVATE_MODE` | – | `on`: works with a private repository, see [Privacy](#privacy) |
 | `LIVE_LOOKAHEAD_HOURS` | `5` | Match day mode starts when a preview is due within this many hours |
 | `PLAYER_ACCOUNTS` | – | Players' Instagram usernames for player post stories, comma-separated |
 | `MAX_QUOTES_PER_DAY` | `4` | Most player post (quote) stories a day |
@@ -716,10 +717,19 @@ promo2,2027-01-10 18:30,media/promo2.mp4,uses the TIMEZONE variable
 
 * Your **Instagram and GitHub tokens are never public**. They live in encrypted GitHub
   secrets or only in your own browser.
-* Because the repo is public, **anyone who finds it can see upcoming media and the
-  schedule before it's posted**. If that matters, either keep surprise content out until
-  close to posting time, or upgrade to GitHub Pro (Pages from a private repo) and keep the
-  repo private.
+* While the repo is public, **anyone who finds it can see upcoming media, the numbers and the
+  schedule before it's posted**.
+* It can be made private without paying, with the scheduler app's help. Do it in this order, away from a match:
+  1. Install the newest version of the scheduler app.
+  2. Add a repository variable `PRIVATE_MODE` with the value `on`. Instagram now gets its pictures from the app,
+     and the robot runs on GitHub's smallest machine in runs of at most 15 minutes.
+  3. Let a scheduled story and a whole match go by while the repo is still public, and check that they posted.
+  4. **Settings → General → Danger zone → Change visibility → Private**. The old dashboard page stops working; the
+     app does everything it did.
+* To go back: make the repo public first, then delete the variable.
+* A private repo has a free allowance of minutes each month (**Settings → Billing** in your account shows what is
+  used). When it runs out, posting stops until the next month unless a budget allows a little spending.
+* The code is not free to reuse: see [COPYRIGHT.md](COPYRIGHT.md).
 
 ## Troubleshooting
 
