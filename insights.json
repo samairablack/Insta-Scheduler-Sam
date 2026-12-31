@@ -2824,14 +2824,15 @@
   "18142677424782008": {
    "competition": "Premier League",
    "final": {
-    "navigation": 19,
-    "reach": 21,
+    "navigation": 44,
+    "reach": 45,
     "replies": 0,
     "shares": 0,
-    "tap_exit": 4,
-    "tap_forward": 15,
+    "tap_back": 1,
+    "tap_exit": 5,
+    "tap_forward": 38,
     "total_interactions": 1,
-    "views": 26
+    "views": 48
    },
    "label": "Table: Premier League Table, 1st",
    "match_id": "men-2026-12-30",
@@ -2847,6 +2848,18 @@
      "tap_forward": 15,
      "total_interactions": 1,
      "views": 26
+    },
+    "6h": {
+     "at": "2026-12-31T03:55:33Z",
+     "navigation": 44,
+     "reach": 45,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 1,
+     "tap_exit": 5,
+     "tap_forward": 38,
+     "total_interactions": 1,
+     "views": 48
     }
    },
    "source": "auto",
