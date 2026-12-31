@@ -445,14 +445,16 @@
   },
   "17948324037095798": {
    "final": {
-    "navigation": 17,
-    "reach": 16,
+    "navigation": 63,
+    "reach": 57,
     "replies": 0,
     "shares": 0,
-    "tap_exit": 1,
-    "tap_forward": 16,
-    "total_interactions": 1,
-    "views": 21
+    "swipe_forward": 2,
+    "tap_back": 1,
+    "tap_exit": 3,
+    "tap_forward": 57,
+    "total_interactions": 0,
+    "views": 64
    },
    "label": "Team news: Guimaraes returns to face Fulham",
    "posted_at": "2026-12-30T18:22:11Z",
@@ -467,6 +469,19 @@
      "tap_forward": 16,
      "total_interactions": 1,
      "views": 21
+    },
+    "6h": {
+     "at": "2026-12-31T00:45:32Z",
+     "navigation": 63,
+     "reach": 57,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 1,
+     "tap_exit": 3,
+     "tap_forward": 57,
+     "total_interactions": 0,
+     "views": 64
     }
    },
    "source": "auto",
@@ -1518,13 +1533,15 @@
   "18095630255273314": {
    "competition": "Premier League",
    "final": {
-    "navigation": 16,
-    "reach": 16,
+    "navigation": 62,
+    "reach": 60,
     "replies": 0,
     "shares": 0,
-    "tap_forward": 16,
-    "total_interactions": 1,
-    "views": 19
+    "tap_back": 2,
+    "tap_exit": 1,
+    "tap_forward": 59,
+    "total_interactions": 0,
+    "views": 64
    },
    "label": "Team line-up: Fulham vs Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
@@ -1539,6 +1556,18 @@
      "tap_forward": 16,
      "total_interactions": 1,
      "views": 19
+    },
+    "6h": {
+     "at": "2026-12-31T00:45:32Z",
+     "navigation": 62,
+     "reach": 60,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 2,
+     "tap_exit": 1,
+     "tap_forward": 59,
+     "total_interactions": 0,
+     "views": 64
     }
    },
    "source": "instagram",
