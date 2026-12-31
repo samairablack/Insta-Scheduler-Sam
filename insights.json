@@ -3182,9 +3182,33 @@
    "variant": "A"
   },
   "18169692556433911": {
+   "final": {
+    "navigation": 13,
+    "reach": 11,
+    "replies": 0,
+    "shares": 0,
+    "tap_back": 2,
+    "tap_exit": 2,
+    "tap_forward": 9,
+    "total_interactions": 0,
+    "views": 14
+   },
    "label": "'He's a player I love' - Arteta rules out Lewis-Skelly move",
    "posted_at": "2026-12-31T00:16:42Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-31T01:45:38Z",
+     "navigation": 13,
+     "reach": 11,
+     "replies": 0,
+     "shares": 0,
+     "tap_back": 2,
+     "tap_exit": 2,
+     "tap_forward": 9,
+     "total_interactions": 0,
+     "views": 14
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
