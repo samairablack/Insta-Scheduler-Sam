@@ -944,7 +944,7 @@
     "day": "2026-12-31",
     "initialized": true,
     "pending": {},
-    "posted_today": 1,
+    "posted_today": 2,
     "recent": [
       {
         "at": "2026-12-30T18:20:01.935772+00:00",
@@ -977,11 +977,18 @@
         "topics": [
           "signing"
         ]
+      },
+      {
+        "at": "2026-12-31T10:05:25.769391+00:00",
+        "people": [],
+        "source": "BBC Sport",
+        "title": "Maguire penalty award at Arsenal was incorrect - panel",
+        "topics": [
+          "award"
+        ]
       }
     ],
     "seen": [
-      "https://www.nytimes.com/athletic/7772878/2026/11/11/martin-zubimendi-transfer-arsenal-future/",
-      "https://www.nytimes.com/athletic/7773841/2026/11/12/martin-zubimendi-arsenal-arteta-spain/",
       "https://www.nytimes.com/athletic/7758753/2026/11/12/premier-league-50-best-players-season-form/",
       "https://www.nytimes.com/athletic/7775836/2026/11/12/billy-vigar-coronors-court-fa/",
       "https://www.nytimes.com/athletic/7762321/2026/11/13/paul-davis-interview-arsenal/",
@@ -1579,7 +1586,9 @@
       "https://www.nytimes.com/athletic/7899847/2026/12/31/arsenal-fulham-midfield-bruno-guimaraes-myles-lewis-skelly-mikel-arteta/",
       "https://www.bbc.co.uk/sport/football/videos/cwd00279g5v8o#0",
       "https://www.arsenal.com/news/how-to-watch-arsenal-v-ipswich-town-live-on-tv-agQ0j4F8M7F4",
-      "https://www.arsenal.com/news/best-awfc-saves-of-2026-a6Jb29e2jRDt"
+      "https://www.arsenal.com/news/best-awfc-saves-of-2026-a6Jb29e2jRDt",
+      "https://www.bbc.co.uk/sport/football/articles/cjlyyzd6nl5lo#0",
+      "https://www.arsenal.com/news/every-premier-league-goal-scored-on-new-years-eve-aPFxi6a9m65L"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1590,16 +1599,6 @@
     ]
   },
   "posts": [
-    {
-      "at": "2026-12-19T11:53:47Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/034a5d3730be5dfc49627dd1890c5dd81fa378c1/headline-https-www-arsenal-com-news-preview-arsenal-v-manchester-unit-1797681215.jpg",
-      "key": "https://www.arsenal.com/news/preview-arsenal-v-manchester-united-ag0cd6c4vAeK",
-      "label": "Preview: Arsenal v Manchester United",
-      "media_id": "18141617413636877",
-      "state": "posted",
-      "type": "headline",
-      "variant": "A"
-    },
     {
       "at": "2026-12-19T16:35:48Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/b3588db802abc5bce3e0bb5cf3d2b26922bacd4a/headline-https-www-arsenal-com-news-preview-charlton-athletic-v-arsen-1797698134.jpg",
@@ -2189,6 +2188,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-31T10:06:36Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/be276b5e1ca6270b6df18ccbb2329bce8e639867/headline-https-www-bbc-co-uk-sport-football-articles-cjlyyzd6nl5lo-0-1798711529.mp4",
+      "key": "https://www.bbc.co.uk/sport/football/articles/cjlyyzd6nl5lo#0",
+      "label": "Maguire penalty award at Arsenal was incorrect - panel",
+      "media_id": "18118661603125414",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -2220,7 +2229,7 @@
       "B": 0
     },
     "headline": {
-      "A": 50,
+      "A": 51,
       "B": 0
     },
     "lineup": {
