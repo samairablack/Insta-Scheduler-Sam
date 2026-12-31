@@ -2911,9 +2911,29 @@
    "variant": "A"
   },
   "18143375452647429": {
+   "final": {
+    "navigation": 13,
+    "reach": 13,
+    "replies": 0,
+    "shares": 0,
+    "tap_forward": 13,
+    "total_interactions": 0,
+    "views": 14
+   },
    "label": "Max Dowman signs first Arsenal professional contract, deal until 2029",
    "posted_at": "2026-12-31T12:06:45Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-31T13:35:30Z",
+     "navigation": 13,
+     "reach": 13,
+     "replies": 0,
+     "shares": 0,
+     "tap_forward": 13,
+     "total_interactions": 0,
+     "views": 14
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
