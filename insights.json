@@ -3199,16 +3199,16 @@
   "18147790714721539": {
    "competition": "Premier League",
    "final": {
-    "navigation": 52,
-    "reach": 51,
+    "navigation": 80,
+    "reach": 81,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 1,
+    "swipe_forward": 2,
     "tap_back": 1,
     "tap_exit": 7,
-    "tap_forward": 43,
+    "tap_forward": 70,
     "total_interactions": 1,
-    "views": 54
+    "views": 83
    },
    "label": "Fulham 1–2 Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
@@ -3225,6 +3225,19 @@
      "total_interactions": 0,
      "views": 15
     },
+    "23h": {
+     "at": "2026-12-31T18:58:03Z",
+     "navigation": 80,
+     "reach": 81,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 1,
+     "tap_exit": 7,
+     "tap_forward": 70,
+     "total_interactions": 1,
+     "views": 83
+    },
     "6h": {
      "at": "2026-12-31T02:25:32Z",
      "navigation": 52,
@@ -3240,7 +3253,7 @@
     }
    },
    "source": "instagram",
-   "status": "collecting",
+   "status": "done",
    "team": "men",
    "type": "halftime",
    "variant": "A"
@@ -3468,15 +3481,16 @@
   "18195088330443186": {
    "competition": "Premier League",
    "final": {
-    "navigation": 54,
-    "reach": 52,
+    "navigation": 81,
+    "reach": 80,
     "replies": 0,
     "shares": 0,
-    "tap_back": 2,
-    "tap_exit": 1,
-    "tap_forward": 51,
+    "swipe_forward": 1,
+    "tap_back": 3,
+    "tap_exit": 2,
+    "tap_forward": 75,
     "total_interactions": 1,
-    "views": 57
+    "views": 86
    },
    "label": "Goal: Tzolis 41', Fulham vs Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
@@ -3493,6 +3507,19 @@
      "total_interactions": 0,
      "views": 17
     },
+    "23h": {
+     "at": "2026-12-31T18:58:03Z",
+     "navigation": 81,
+     "reach": 80,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 3,
+     "tap_exit": 2,
+     "tap_forward": 75,
+     "total_interactions": 1,
+     "views": 86
+    },
     "6h": {
      "at": "2026-12-31T02:25:32Z",
      "navigation": 54,
@@ -3507,7 +3534,7 @@
     }
    },
    "source": "instagram",
-   "status": "collecting",
+   "status": "done",
    "team": "men",
    "type": "goal",
    "variant": "A"
