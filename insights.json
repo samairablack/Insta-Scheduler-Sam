@@ -106,12 +106,36 @@
   "summary": "In the last 28 days, 48 stories were measured with an average reach of 87.8. Scheduled story stories reached the most people on average (133)."
  },
  "feed": {
+  "17883177666668862": {
+   "kind": "REEL",
+   "label": "Despite a disappointing result yesterday for the Canadian Men’s National Team, their performances on the pitch this Worl",
+   "link": "https://www.instagram.com/reel/Daa-tmmvpEY/",
+   "posted_at": "2026-07-05T18:43:49Z",
+   "readings": [],
+   "video": true
+  },
   "17914258422311029": {
    "kind": "FEED",
    "label": "Upcoming This Week !",
    "link": "https://www.instagram.com/p/DgQV8ZuklkS/",
    "posted_at": "2026-11-27T16:05:27Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": "28d",
+     "at": "2026-12-31T20:00:37Z",
+     "values": {
+      "comments": 0,
+      "follows": 1,
+      "likes": 8,
+      "profile_visits": 2,
+      "reach": 609,
+      "saved": 1,
+      "shares": 1,
+      "total_interactions": 12,
+      "views": 1022
+     }
+    }
+   ],
    "video": false
   },
   "17933864259425396": {
@@ -119,7 +143,23 @@
    "label": "This week on Northbank North ! ",
    "link": "https://www.instagram.com/reel/DgPA7LBOYx4/",
    "posted_at": "2026-11-27T06:17:58Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": "28d",
+     "at": "2026-12-31T20:00:37Z",
+     "values": {
+      "comments": 2,
+      "ig_reels_avg_watch_time": 6252,
+      "likes": 9,
+      "reach": 624,
+      "reels_skip_rate": 76.7,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 13,
+      "views": 865
+     }
+    }
+   ],
    "video": true
   },
   "17935213218447394": {
@@ -146,6 +186,22 @@
    ],
    "video": true
   },
+  "17937178506390275": {
+   "kind": "FEED",
+   "label": "If you wish to join, please fill out the form (link in bio) to indicate your party size. You will hear back from the Com",
+   "link": "https://www.instagram.com/p/Dd9K-wuCaLC/",
+   "posted_at": "2026-10-01T14:54:52Z",
+   "readings": [],
+   "video": false
+  },
+  "17953131126048963": {
+   "kind": "REEL",
+   "label": "Happy Friday! Closing off this amazing October with one of highlights of our month! ",
+   "link": "https://www.instagram.com/reel/DfImxSACc9p/",
+   "posted_at": "2026-10-30T22:06:51Z",
+   "readings": [],
+   "video": true
+  },
   "17955559215054235": {
    "kind": "REEL",
    "label": "​1,000 ARSENAL CANADA MEMBERS! 🔴⚪️🇨🇦",
@@ -168,6 +224,30 @@
      }
     }
    ],
+   "video": true
+  },
+  "17980341831129959": {
+   "kind": "REEL",
+   "label": "We’ve been bringing #Arsenal Fans together across Canada since 2005. ",
+   "link": "https://www.instagram.com/reel/DfQQNzaSbqx/",
+   "posted_at": "2026-11-02T21:23:38Z",
+   "readings": [],
+   "video": true
+  },
+  "17983398543060097": {
+   "kind": "REEL",
+   "label": "Hey Arsenal Canada members,",
+   "link": "https://www.instagram.com/reel/DcJfdT7uCCF/",
+   "posted_at": "2026-08-17T16:43:25Z",
+   "readings": [],
+   "video": true
+  },
+  "17986534818007626": {
+   "kind": "REEL",
+   "label": "Ahead of a tasty Brazil vs Norway knock out match in the World Cup, Oli and Ricky admit that they’ve been enjoying watch",
+   "link": "https://www.instagram.com/reel/Daa9dDril1J/",
+   "posted_at": "2026-07-05T18:35:41Z",
+   "readings": [],
    "video": true
   },
   "17991446412120632": {
@@ -194,12 +274,36 @@
    ],
    "video": false
   },
+  "17992959191859631": {
+   "kind": "REEL",
+   "label": "Welcome to Arsenal ",
+   "link": "https://www.instagram.com/reel/DfYTTLjOEL4/",
+   "posted_at": "2026-11-06T00:19:21Z",
+   "readings": [],
+   "video": true
+  },
   "17995173711096265": {
    "kind": "FEED",
    "label": "Where to watch #Arsenal games in Canada ?",
    "link": "https://www.instagram.com/p/Dg49hcTG08y/",
    "posted_at": "2026-12-13T13:14:22Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": null,
+     "at": "2026-12-31T20:00:37Z",
+     "values": {
+      "comments": 1,
+      "follows": 2,
+      "likes": 59,
+      "profile_visits": 16,
+      "reach": 1507,
+      "saved": 15,
+      "shares": 11,
+      "total_interactions": 90,
+      "views": 3688
+     }
+    }
+   ],
    "video": false
   },
   "18003331983052370": {
@@ -231,14 +335,70 @@
    "label": "Thank you Renée Slegers for the memories, from making gus the first ever winners of the FIFA Women's Champion Cup to wit",
    "link": "https://www.instagram.com/reel/DgQhW9Ni7Xd/",
    "posted_at": "2026-11-27T20:19:07Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": "28d",
+     "at": "2026-12-31T20:00:37Z",
+     "values": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 3127,
+      "likes": 16,
+      "reach": 624,
+      "reels_skip_rate": 79,
+      "saved": 1,
+      "shares": 2,
+      "total_interactions": 21,
+      "views": 824
+     }
+    }
+   ],
    "video": true
+  },
+  "18016307375943276": {
+   "kind": "FEED",
+   "label": "Yeti mugs back in stock for Arsenal Canada full members",
+   "link": "https://www.instagram.com/p/DdhTnTyC2Jn/",
+   "posted_at": "2026-09-20T19:11:33Z",
+   "readings": [],
+   "video": false
+  },
+  "18026884139879306": {
+   "kind": "FEED",
+   "label": "Massive point on the road, but the kits back home took all three. 🔴⚪️✨",
+   "link": "https://www.instagram.com/p/DexdFs1jmxX/",
+   "posted_at": "2026-10-21T22:13:29Z",
+   "readings": [],
+   "video": false
   },
   "18030094826929789": {
    "kind": "FEED",
    "label": "#COYG",
    "link": "https://www.instagram.com/p/Dg4_OudixaT/",
    "posted_at": "2026-12-13T13:29:23Z",
+   "readings": [
+    {
+     "age": null,
+     "at": "2026-12-31T20:00:37Z",
+     "values": {
+      "comments": 0,
+      "follows": 0,
+      "likes": 9,
+      "profile_visits": 1,
+      "reach": 512,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 11,
+      "views": 944
+     }
+    }
+   ],
+   "video": false
+  },
+  "18042424940830905": {
+   "kind": "FEED",
+   "label": "UPDATE: this event is now from 6-9 PM",
+   "link": "https://www.instagram.com/p/Deb5u7vuM3J/",
+   "posted_at": "2026-10-13T13:29:39Z",
    "readings": [],
    "video": false
   },
@@ -266,6 +426,22 @@
    ],
    "video": false
   },
+  "18071136014721414": {
+   "kind": "FEED",
+   "label": "Our ballot for our #UCL home match against Lille is now live. Head to arsenalcanada.ca to enter. Open to all members. Ve",
+   "link": "https://www.instagram.com/p/DdCSXPHqBLG/",
+   "posted_at": "2026-09-08T18:06:04Z",
+   "readings": [],
+   "video": false
+  },
+  "18078454892436466": {
+   "kind": "REEL",
+   "label": "New Arsenal gear, vintage heat, and even the rival kits. 👕🔥",
+   "link": "https://www.instagram.com/reel/DdumWcyOm1K/",
+   "posted_at": "2026-09-25T23:10:20Z",
+   "readings": [],
+   "video": true
+  },
   "18090141941301235": {
    "kind": "REEL",
    "label": "On the latest #NorthbankNorth podcast. Oil and Ricky discuss how many kits are the right amount to bring on holiday. Let",
@@ -287,8 +463,32 @@
    "label": "Oli and Ricky unpack an incident-heavy game at home to Manchester City and how the team fared without Declan Rice amongs",
    "link": "https://www.instagram.com/reel/Dgbw3iPCH9S/",
    "posted_at": "2026-12-02T05:06:17Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": "28d",
+     "at": "2026-12-31T20:00:37Z",
+     "values": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 6906,
+      "likes": 22,
+      "reach": 1038,
+      "reels_skip_rate": 60.4,
+      "saved": 1,
+      "shares": 3,
+      "total_interactions": 33,
+      "views": 1384
+     }
+    }
+   ],
    "video": true
+  },
+  "18104931110229255": {
+   "kind": "FEED",
+   "label": "***LINK IN BIO***",
+   "link": "https://www.instagram.com/p/DcZNWiwizRE/",
+   "posted_at": "2026-08-23T19:11:30Z",
+   "readings": [],
+   "video": false
   },
   "18110625014144908": {
    "kind": "FEED",
@@ -338,12 +538,36 @@
    ],
    "video": false
   },
+  "18115407938513193": {
+   "kind": "REEL",
+   "label": "Were the Northbank North boys on to something 3 weeks ago after the round of 16? Vini Jr manifesting?",
+   "link": "https://www.instagram.com/reel/DbXCkOVupQv/",
+   "posted_at": "2026-07-29T02:28:29Z",
+   "readings": [],
+   "video": true
+  },
   "18116743451144046": {
    "kind": "FEED",
    "label": "Arsenal Canada celebrating our @arsenalwfc legend, a player that has Arsenal in her veins and makes us so proud !",
    "link": "https://www.instagram.com/p/DgIFZiBRJJK/",
    "posted_at": "2026-11-24T13:44:30Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": null,
+     "at": "2026-12-31T20:00:37Z",
+     "values": {
+      "comments": 0,
+      "follows": 0,
+      "likes": 26,
+      "profile_visits": 0,
+      "reach": 627,
+      "saved": 0,
+      "shares": 3,
+      "total_interactions": 31,
+      "views": 1048
+     }
+    }
+   ],
    "video": false
   },
   "18128087155904128": {
@@ -399,6 +623,54 @@
    "label": "Arsenal Canada Official Supporter's Pub Series : Volume 1 : Saint John's Tavern.",
    "link": "https://www.instagram.com/reel/DgGzlXwCBsf/",
    "posted_at": "2026-11-24T01:46:04Z",
+   "readings": [
+    {
+     "age": null,
+     "at": "2026-12-31T20:00:37Z",
+     "values": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 5364,
+      "likes": 28,
+      "reach": 841,
+      "reels_skip_rate": 74,
+      "saved": 1,
+      "shares": 5,
+      "total_interactions": 39,
+      "views": 1385
+     }
+    }
+   ],
+   "video": true
+  },
+  "18138054490562430": {
+   "kind": "FEED",
+   "label": "New ballots open at arsenalcanada.ca, head over for your chance to see our reigning champions at the Emirates. ",
+   "link": "https://www.instagram.com/p/Dag1w1XOlqs/",
+   "posted_at": "2026-07-08T01:20:59Z",
+   "readings": [],
+   "video": false
+  },
+  "18138999349540998": {
+   "kind": "REEL",
+   "label": "🚨 NEW EPISODE ALERT 🚨",
+   "link": "https://www.instagram.com/reel/Db6g1ApiIjJ/",
+   "posted_at": "2026-08-11T21:05:34Z",
+   "readings": [],
+   "video": true
+  },
+  "18141425869570329": {
+   "kind": "REEL",
+   "label": "New #NorthBankNorth episode dropping tomorrow, here's a little preview. We chat all the transfer business with CJ from @",
+   "link": "https://www.instagram.com/reel/Db2CjiCubaZ/",
+   "posted_at": "2026-08-10T03:28:12Z",
+   "readings": [],
+   "video": true
+  },
+  "18144700408552518": {
+   "kind": "REEL",
+   "label": "Can Arsenal go back to back? Would you prefer another Premier League title or Champions League or both? ",
+   "link": "https://www.instagram.com/reel/DcE4tbRqL1C/",
+   "posted_at": "2026-08-15T21:48:31Z",
    "readings": [],
    "video": true
   },
@@ -407,7 +679,23 @@
    "label": "This week, the women are back ! They take on Everton away and the men have the North London Derby away and a Champions L",
    "link": "https://www.instagram.com/p/Dgk8dkOEiVT/",
    "posted_at": "2026-12-05T15:00:02Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": null,
+     "at": "2026-12-31T20:00:37Z",
+     "values": {
+      "comments": 0,
+      "follows": 0,
+      "likes": 16,
+      "profile_visits": 3,
+      "reach": 963,
+      "saved": 0,
+      "shares": 2,
+      "total_interactions": 21,
+      "views": 1944
+     }
+    }
+   ],
    "video": false
   },
   "18161050495450149": {
@@ -415,6 +703,22 @@
    "label": "Volume 1: Introducing one of our Downtown Toronto Official Supporters’ Pubs : Saint John’s Tavern!",
    "link": "https://www.instagram.com/reel/DgGFTlcCwsS/",
    "posted_at": "2026-11-23T19:04:21Z",
+   "readings": [],
+   "video": true
+  },
+  "18168365818459909": {
+   "kind": "REEL",
+   "label": "On the latest episode of Northbank North...",
+   "link": "https://www.instagram.com/reel/Dc00O7lBQoO/",
+   "posted_at": "2026-09-03T12:30:07Z",
+   "readings": [],
+   "video": true
+  },
+  "18168636391468533": {
+   "kind": "REEL",
+   "label": "Find the membership section on our website! ",
+   "link": "https://www.instagram.com/reel/DfQSJcJSwDL/",
+   "posted_at": "2026-11-02T21:35:06Z",
    "readings": [],
    "video": true
   },
@@ -426,12 +730,36 @@
    "readings": [],
    "video": false
   },
+  "18231370333326606": {
+   "kind": "REEL",
+   "label": "What's better than one Arsenal jersey? Two. ✌️🔴⚪️",
+   "link": "https://www.instagram.com/reel/DfQKKgWSiVf/",
+   "posted_at": "2026-11-02T20:31:34Z",
+   "readings": [],
+   "video": true
+  },
   "18256104625309183": {
    "kind": "REEL",
    "label": "Being official means more than a badge.",
    "link": "https://www.instagram.com/reel/DgLP9ziCVf3/",
    "posted_at": "2026-11-25T19:10:45Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": null,
+     "at": "2026-12-31T20:00:37Z",
+     "values": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 2449,
+      "likes": 18,
+      "reach": 775,
+      "reels_skip_rate": 83.2,
+      "saved": 0,
+      "shares": 1,
+      "total_interactions": 22,
+      "views": 1518
+     }
+    }
+   ],
    "video": true
   },
   "18345535288277502": {
@@ -458,6 +786,38 @@
    ],
    "video": true
   },
+  "18374561326212628": {
+   "kind": "FEED",
+   "label": "We've got some new match ballots open at arsenalcanada.ca! ",
+   "link": "https://www.instagram.com/p/DfZsKR1iWdg/",
+   "posted_at": "2026-11-06T13:17:40Z",
+   "readings": [],
+   "video": false
+  },
+  "18418886557147968": {
+   "kind": "REEL",
+   "label": "It's ok not to be ok. Despite what you think of the Alvarez saga, we can all get behind this message. Arsenal chairperso",
+   "link": "https://www.instagram.com/reel/DdFwPp8uVc4/",
+   "posted_at": "2026-09-10T02:28:49Z",
+   "readings": [],
+   "video": true
+  },
+  "18428364769197942": {
+   "kind": "REEL",
+   "label": "🚨 Watch Alexis Sanchez LIVE at BMO Field! 🚨",
+   "link": "https://www.instagram.com/reel/DeF6CKfuEhC/",
+   "posted_at": "2026-10-05T00:21:35Z",
+   "readings": [],
+   "video": true
+  },
+  "18618122419040582": {
+   "kind": "REEL",
+   "label": "On the latest episode of #NorthBankNorth. Oil & Ricky marvel how clean everything looked to start the season - from Cala",
+   "link": "https://www.instagram.com/reel/DchyOVNOCSp/",
+   "posted_at": "2026-08-27T03:10:13Z",
+   "readings": [],
+   "video": true
+  },
   "18639633607065128": {
    "kind": "REEL",
    "label": "BTS with @saintjohnstavern and the excellent promo shoot we did today.",
@@ -467,7 +827,7 @@
    "video": true
   }
  },
- "feed_older_from": "QVFIVFBLcFEtR1dpVkhIY2J6aVpxRWgtZAmZAQcXhqbF9NRnlmLXIzY1Y0cG1hOF9NWlZAEYXdseXh5TG9zLVppbEZAuN1BIZA2lrbGc2dDFuVlFhbUxQM0Q4Wkt3",
+ "feed_older_from": "QVFIVDEyeXc5Tlhzemxha0l2UlhlSkdicVNGOE5ldGRZANFZAqZAmR3NmRXQVpZATTBrOGdHdC1wS2hYWmlyMTBQTVQ5NWVtbS1qYlc4OTl5bjlfempFZAmZA4Vk5R",
  "followers": {
   "2026-12-31": 6311
  },
@@ -1768,16 +2128,16 @@
   "18076475177613389": {
    "competition": "Premier League",
    "final": {
-    "navigation": 47,
-    "reach": 45,
+    "navigation": 80,
+    "reach": 80,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 1,
+    "swipe_forward": 3,
     "tap_back": 1,
-    "tap_exit": 2,
-    "tap_forward": 43,
-    "total_interactions": 1,
-    "views": 49
+    "tap_exit": 3,
+    "tap_forward": 73,
+    "total_interactions": 0,
+    "views": 84
    },
    "label": "Fulham 1–2 Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
@@ -1795,6 +2155,19 @@
      "total_interactions": 1,
      "views": 27
     },
+    "23h": {
+     "at": "2026-12-31T20:00:33Z",
+     "navigation": 80,
+     "reach": 80,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 3,
+     "tap_back": 1,
+     "tap_exit": 3,
+     "tap_forward": 73,
+     "total_interactions": 0,
+     "views": 84
+    },
     "6h": {
      "at": "2026-12-31T03:25:34Z",
      "navigation": 47,
@@ -1810,7 +2183,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "team": "men",
    "type": "fulltime",
    "variant": "A"
@@ -3316,15 +3689,16 @@
   "18142677424782008": {
    "competition": "Premier League",
    "final": {
-    "navigation": 44,
-    "reach": 45,
+    "navigation": 77,
+    "reach": 79,
     "replies": 0,
     "shares": 0,
+    "swipe_forward": 3,
     "tap_back": 1,
-    "tap_exit": 5,
-    "tap_forward": 38,
-    "total_interactions": 1,
-    "views": 48
+    "tap_exit": 6,
+    "tap_forward": 67,
+    "total_interactions": 0,
+    "views": 85
    },
    "label": "Table: Premier League Table, 1st",
    "match_id": "men-2026-12-30",
@@ -3341,6 +3715,19 @@
      "total_interactions": 1,
      "views": 26
     },
+    "23h": {
+     "at": "2026-12-31T20:00:33Z",
+     "navigation": 77,
+     "reach": 79,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 3,
+     "tap_back": 1,
+     "tap_exit": 6,
+     "tap_forward": 67,
+     "total_interactions": 0,
+     "views": 85
+    },
     "6h": {
      "at": "2026-12-31T03:55:33Z",
      "navigation": 44,
@@ -3355,7 +3742,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "team": "men",
    "type": "table",
    "variant": "A"
