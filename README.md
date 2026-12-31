@@ -29,7 +29,8 @@ for free, even when your computer is off.
   "Fixtures this week" carousel on your feed, with a men's and a women's slide. See
   [Feed posts](#feed-posts-fixtures-this-week).
 * **Insights & experiments** (`scripts/insights.py`): saves every story's numbers before
-  Instagram deletes them, runs A/B tests on designs and preview timing, and writes a
+  Instagram deletes them, reads feed posts and Reels at 1, 3, 7 and 28 days, counts
+  followers daily, runs A/B tests on designs and preview timing, and writes a
   weekly summary with Claude. Recommendations appear in the dashboard with an **Apply**
   button; nothing changes until you click it. See [Insights](#insights-and-experiments).
 * **Token keeper** (`refresh-token.yml`): refreshes your Instagram token weekly so it
