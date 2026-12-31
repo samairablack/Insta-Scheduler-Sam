@@ -1376,15 +1376,16 @@
   "18076475177613389": {
    "competition": "Premier League",
    "final": {
-    "navigation": 23,
-    "reach": 22,
+    "navigation": 47,
+    "reach": 45,
     "replies": 0,
     "shares": 0,
     "swipe_forward": 1,
-    "tap_exit": 1,
-    "tap_forward": 21,
+    "tap_back": 1,
+    "tap_exit": 2,
+    "tap_forward": 43,
     "total_interactions": 1,
-    "views": 27
+    "views": 49
    },
    "label": "Fulham 1–2 Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
@@ -1401,6 +1402,19 @@
      "tap_forward": 21,
      "total_interactions": 1,
      "views": 27
+    },
+    "6h": {
+     "at": "2026-12-31T03:25:34Z",
+     "navigation": 47,
+     "reach": 45,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 1,
+     "tap_exit": 2,
+     "tap_forward": 43,
+     "total_interactions": 1,
+     "views": 49
     }
    },
    "source": "auto",
