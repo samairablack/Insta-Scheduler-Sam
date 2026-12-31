@@ -944,7 +944,7 @@
     "day": "2026-12-31",
     "initialized": true,
     "pending": {},
-    "posted_today": 2,
+    "posted_today": 3,
     "recent": [
       {
         "at": "2026-12-30T18:20:01.935772+00:00",
@@ -986,15 +986,21 @@
         "topics": [
           "award"
         ]
+      },
+      {
+        "at": "2026-12-31T12:05:38.888646+00:00",
+        "people": [
+          "dowman",
+          "max dowman"
+        ],
+        "source": "Arsenal",
+        "title": "Max Dowman signs first Arsenal professional contract, deal until 2029",
+        "topics": [
+          "contract"
+        ]
       }
     ],
     "seen": [
-      "https://www.nytimes.com/athletic/7762321/2026/11/13/paul-davis-interview-arsenal/",
-      "https://www.nytimes.com/athletic/7578094/2026/11/13/football-academy-transfers-premier-league/",
-      "https://www.nytimes.com/athletic/7780195/2026/11/13/max-dowman-england-under-21s-youngest-player/",
-      "https://www.nytimes.com/athletic/7779798/2026/11/14/premier-league-referee-qa-graham-scott/",
-      "https://www.nytimes.com/athletic/7781590/2026/11/14/england-football-declan-rice-world-cup/",
-      "https://www.nytimes.com/athletic/7770203/2026/11/14/arsene-wenger-fifa-president-election-infantino/",
       "https://www.nytimes.com/athletic/7784917/2026/11/16/arsenal-wsl-uwcl-race/",
       "https://www.nytimes.com/athletic/7756172/2026/11/16/arsenal-squad-ladder-noni-madueke-flying-delcan-rice-or-martin-odegaard-top/",
       "https://www.nytimes.com/athletic/7786612/2026/11/16/vinicius-junior-form-real-madrid-arsenal/",
@@ -1588,7 +1594,13 @@
       "https://www.bbc.co.uk/sport/football/articles/cjlyyzd6nl5lo#0",
       "https://www.arsenal.com/news/every-premier-league-goal-scored-on-new-years-eve-aPFxi6a9m65L",
       "https://www.nytimes.com/athletic/7899841/2026/12/31/premier-league-briefing-talking-points-arsenal-rashford-relegation-battle/",
-      "https://www.arsenal.com/news/watch-all-of-our-goals-from-2026-aYYDs0e2tZnk"
+      "https://www.arsenal.com/news/watch-all-of-our-goals-from-2026-aYYDs0e2tZnk",
+      "https://www.nytimes.com/athletic/7816488/2026/12/31/arsenal-max-dowman-professional-contract/",
+      "https://www.bbc.co.uk/sport/football/articles/crq55z5j50vjo#0",
+      "https://www.arsenal.com/news/dowman-delights-maxs-magic-moments-so-far-aAoyV9x7BvYx",
+      "https://www.arsenal.com/news/max-dowmans-incredible-list-of-records-for-club-and-country-azbFG5M3BWVo",
+      "https://www.arsenal.com/news/max-dowman-signs-long-term-professional-contract-aL1Nb9Z1SiD3",
+      "https://www.arsenal.com/news/dowman-aims-to-keep-making-history-after-crazy-start-aMWQe6S16OKt"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1599,16 +1611,6 @@
     ]
   },
   "posts": [
-    {
-      "at": "2026-12-19T16:35:48Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/b3588db802abc5bce3e0bb5cf3d2b26922bacd4a/headline-https-www-arsenal-com-news-preview-charlton-athletic-v-arsen-1797698134.jpg",
-      "key": "https://www.arsenal.com/news/preview-charlton-athletic-v-arsenal-women-a4fvH0D8j94K",
-      "label": "Preview: Charlton Athletic v Arsenal Women",
-      "media_id": "18018782468995688",
-      "state": "posted",
-      "type": "headline",
-      "variant": "A"
-    },
     {
       "at": "2026-12-19T16:36:15Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/c54b4eb64552341c6bdc5d5e90606fc33edbbfa2/headline-https-www-arsenal-com-news-inside-training-watch-us-prepare--1797698149.jpg",
@@ -2198,6 +2200,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-31T12:06:45Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/d4c7fb8fae464c3ed0c54f372c491591721e7ddf/headline-https-www-nytimes-com-athletic-7816488-2026-12-31-arsenal-ma-1798718743.mp4",
+      "key": "https://www.nytimes.com/athletic/7816488/2026/12/31/arsenal-max-dowman-professional-contract/",
+      "label": "Max Dowman signs first Arsenal professional contract, deal until 2029",
+      "media_id": "18143375452647429",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -2229,7 +2241,7 @@
       "B": 0
     },
     "headline": {
-      "A": 51,
+      "A": 52,
       "B": 0
     },
     "lineup": {
