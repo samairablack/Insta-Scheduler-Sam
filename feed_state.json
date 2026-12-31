@@ -1,4 +1,16 @@
 {
+  "birthdays": {
+    "2026-12-31:max-dowman": {
+      "caption": "Happy birthday, Max Dowman! 🎂🔴⚪\n\nOur youngest ever goalscorer, and he's only just getting started. Happy birthday, Max!\n\n#Arsenal #COYG",
+      "error": null,
+      "image_urls": [
+        "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/fcffdbee542e11b4c55b9220e201b4f786f0911b/birthday-max-dowman-1798725935.jpg"
+      ],
+      "media_id": "18200667220401538",
+      "posted_at": "2026-12-31T14:06:04Z",
+      "state": "posted"
+    }
+  },
   "milestones": {
     "checked": "2026-12-31T10:06:37Z",
     "posts": {},
@@ -37,6 +49,15 @@
       "media_id": "18132736771858283",
       "state": "posted",
       "week": "2026-12-28"
+    },
+    {
+      "at": "2026-12-31T14:06:04Z",
+      "image_urls": [
+        "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/fcffdbee542e11b4c55b9220e201b4f786f0911b/birthday-max-dowman-1798725935.jpg"
+      ],
+      "label": "Birthday: Max Dowman",
+      "media_id": "18200667220401538",
+      "state": "posted"
     }
   ],
   "weeks": {
