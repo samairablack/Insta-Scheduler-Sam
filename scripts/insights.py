@@ -9,6 +9,8 @@ How it works
   * Every posted story (scheduled or automatic) is registered in insights.json.
   * Instagram keeps story numbers for only 24 hours, so "collect" saves snapshots
     about 1, 6 and 23 hours after posting. The 23-hour snapshot is the final one.
+  * Feed posts and Reels are read 1, 3, 7 and 28 days after posting, and followers are
+    counted once a day. Trouble here never stops the stories or anything else.
   * Experiments: a template can have a "B" version (templates/<type>-b.json), and
     the preview story can test two lead times (settings.json). The bot alternates,
     and "analyze" compares them with a permutation test. A winner is only named
@@ -29,6 +31,7 @@ import os
 import random
 import re
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from statistics import mean
@@ -245,6 +248,118 @@ def collect() -> int:
 
 
 # --------------------------------------------------------------------------- #
+# Feed posts, Reels and followers
+# --------------------------------------------------------------------------- #
+FEED_AGES = (("1d", 24), ("3d", 72), ("7d", 168), ("28d", 672))  # hours after posting
+FEED_KEEP_DAYS = 365
+FEED_FIELDS = "id,caption,media_type,media_product_type,timestamp,permalink"
+FEED_METRICS = {
+    "REEL": ("reach", "views", "likes", "comments", "saved", "shares", "total_interactions",
+             "ig_reels_avg_watch_time", "reels_skip_rate"),
+    "FEED": ("reach", "views", "likes", "comments", "saved", "shares", "total_interactions",
+             "follows", "profile_visits"),
+}
+FEED_BUDGET = 60          # seconds per run
+FEED_AT_ONCE = 10         # posts read per run
+FEED_PAGE = 25
+
+
+def _feed_values(media_id: str, metrics) -> dict:
+    """Numbers Instagram gives. One it leaves out is left out here too, never written as 0."""
+    data = ig.api("GET", f"{media_id}/insights", {"metric": ",".join(metrics)}).get("data", [])
+    return {i["name"]: _value(i) for i in data if isinstance(_value(i), (int, float))}
+
+
+def fetch_feed_metrics(media_id: str, kind: str) -> dict:
+    try:
+        return _feed_values(media_id, FEED_METRICS[kind])
+    except ig.ApiError as e:
+        if "(code 100)" not in str(e):
+            raise
+    out: dict = {}
+    for i, m in enumerate(FEED_METRICS[kind]):  # one unsupported metric fails the whole request
+        try:
+            out.update(_feed_values(media_id, (m,)))
+        except ig.ApiError as e:
+            if "(code 100)" not in str(e):
+                raise
+        if i == 2 and not out:
+            break  # it's the post, not the metric: for example from before the account was a business one
+    return out
+
+
+def feed_due(post: dict, now: datetime) -> tuple[bool, str | None]:
+    """Whether an age has passed since the last reading, and which age a reading now stands for.
+    A reading more than a quarter late stands for none, so posts are only compared like with like."""
+    posted = parse(post["posted_at"])
+    last = parse(post["readings"][-1]["at"]) if post["readings"] else None
+    passed = [(name, h) for name, h in FEED_AGES if now >= posted + timedelta(hours=h)]
+    due = any(last is None or last < posted + timedelta(hours=h) for _, h in passed)
+    if not due:
+        return False, None
+    name, hours = passed[-1]
+    return True, name if now <= posted + timedelta(hours=hours * 1.25) else None
+
+
+def _add_feed(d: dict, items: list[dict], oldest: datetime) -> bool:
+    """Remember posts we haven't seen. False once they are too old to keep."""
+    for m in items:
+        at = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+        if at < oldest:
+            return False
+        if m["id"] in d["feed"]:
+            continue
+        caption = (m.get("caption") or "").strip()
+        d["feed"][m["id"]] = {"kind": "REEL" if m.get("media_product_type") == "REELS" else "FEED",
+                              "video": m.get("media_type") == "VIDEO", "posted_at": ig.iso(at),
+                              "label": caption.splitlines()[0][:120] if caption else "",
+                              "link": m.get("permalink"), "readings": []}
+    return True
+
+
+def collect_feed() -> None:
+    if not ig.TOKEN:
+        return
+    stop = time.monotonic() + FEED_BUDGET
+    d, now = load(), now_utc()
+    d.setdefault("feed", {})
+    followers = d.setdefault("followers", {})
+    oldest = now - timedelta(days=FEED_KEEP_DAYS)
+    try:
+        user = ig.get_account()["user_id"]
+        today = now.astimezone(ig.TZ).date().isoformat()
+        if today not in followers:
+            count = ig.api("GET", user, {"fields": "followers_count"}).get("followers_count")
+            if isinstance(count, int):
+                followers[today] = count
+        _add_feed(d, ig.api("GET", f"{user}/media", {"fields": FEED_FIELDS, "limit": FEED_PAGE}).get("data", []), oldest)
+        if not d.get("feed_older_done"):  # one page of older posts per run
+            ask = {"fields": FEED_FIELDS, "limit": FEED_PAGE}
+            if d.get("feed_older_from"):
+                ask["after"] = d["feed_older_from"]
+            page = ig.api("GET", f"{user}/media", ask)
+            more = _add_feed(d, page.get("data", []), oldest)
+            paging = page.get("paging") or {}
+            d["feed_older_from"] = (paging.get("cursors") or {}).get("after")
+            if not more or not paging.get("next") or not d["feed_older_from"]:
+                d["feed_older_done"] = True
+                d.pop("feed_older_from", None)
+        read = 0
+        for mid, p in sorted(d["feed"].items(), key=lambda kv: kv[1]["posted_at"], reverse=True):
+            due, age = feed_due(p, now)
+            if not due:
+                continue
+            if read >= FEED_AT_ONCE or time.monotonic() > stop:
+                break
+            p["readings"].append({"age": age, "at": ig.iso(now), "values": fetch_feed_metrics(mid, p["kind"])})
+            read += 1
+        log(f"Feed posts: {len(d['feed'])} known, {read} read.")
+    finally:
+        d["feed"] = {k: v for k, v in d["feed"].items() if parse(v["posted_at"]) >= oldest}
+        save(d)
+
+
+# --------------------------------------------------------------------------- #
 # Statistics
 # --------------------------------------------------------------------------- #
 def derived(final: dict) -> dict:
@@ -455,4 +570,11 @@ def analyze() -> int:
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "collect"
-    sys.exit(analyze() if cmd == "analyze" else collect())
+    if cmd == "analyze":
+        sys.exit(analyze())
+    code = collect()
+    try:
+        collect_feed()
+    except Exception as e:  # noqa: BLE001 - extra numbers must never fail the run
+        log(f"⚠️  Feed numbers: {e}")
+    sys.exit(code)
