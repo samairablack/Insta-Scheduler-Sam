@@ -2236,15 +2236,16 @@
   "18126158236987481": {
    "competition": "Premier League",
    "final": {
-    "navigation": 68,
-    "reach": 59,
+    "navigation": 115,
+    "reach": 99,
     "replies": 0,
     "shares": 0,
-    "tap_back": 4,
-    "tap_exit": 2,
-    "tap_forward": 62,
+    "swipe_forward": 5,
+    "tap_back": 7,
+    "tap_exit": 6,
+    "tap_forward": 97,
     "total_interactions": 1,
-    "views": 75
+    "views": 128
    },
    "label": "Fulham vs Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
@@ -2261,6 +2262,19 @@
      "total_interactions": 0,
      "views": 21
     },
+    "23h": {
+     "at": "2026-12-31T16:05:32Z",
+     "navigation": 115,
+     "reach": 99,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 5,
+     "tap_back": 7,
+     "tap_exit": 6,
+     "tap_forward": 97,
+     "total_interactions": 1,
+     "views": 128
+    },
     "6h": {
      "at": "2026-12-30T23:45:32Z",
      "navigation": 68,
@@ -2275,7 +2289,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "team": "men",
    "type": "branches2",
    "variant": "A"
@@ -2283,15 +2297,16 @@
   "18127609232290500": {
    "competition": "Premier League",
    "final": {
-    "navigation": 65,
-    "reach": 60,
+    "navigation": 109,
+    "reach": 102,
     "replies": 0,
     "shares": 0,
-    "tap_back": 3,
-    "tap_exit": 4,
-    "tap_forward": 58,
+    "swipe_forward": 2,
+    "tap_back": 4,
+    "tap_exit": 7,
+    "tap_forward": 96,
     "total_interactions": 1,
-    "views": 72
+    "views": 122
    },
    "label": "Fulham vs Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
@@ -2309,6 +2324,19 @@
      "total_interactions": 0,
      "views": 23
     },
+    "23h": {
+     "at": "2026-12-31T16:05:32Z",
+     "navigation": 109,
+     "reach": 102,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 4,
+     "tap_exit": 7,
+     "tap_forward": 96,
+     "total_interactions": 1,
+     "views": 122
+    },
     "6h": {
      "at": "2026-12-30T23:45:32Z",
      "navigation": 65,
@@ -2323,7 +2351,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "team": "men",
    "type": "branches1",
    "variant": "A"
