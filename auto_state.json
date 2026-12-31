@@ -802,6 +802,16 @@
         "variant": "A"
       }
     },
+    "men-2027-01-02": {
+      "branches1": {},
+      "branches2": {},
+      "fulltime": {},
+      "halftime": {},
+      "kickoff": "2027-01-02T15:00:00Z",
+      "opponent": {},
+      "preview": {},
+      "preview_hours": 3.0
+    },
     "women-2026-12-16": {
       "finished_seen_at": "2026-12-17T01:24:21Z",
       "fulltime": {
@@ -931,20 +941,11 @@
     }
   },
   "news": {
-    "day": "2026-12-30",
+    "day": "2026-12-31",
     "initialized": true,
     "pending": {},
-    "posted_today": 2,
+    "posted_today": 1,
     "recent": [
-      {
-        "at": "2026-12-29T11:44:25.484931+00:00",
-        "people": [],
-        "source": "BBC Sport",
-        "title": "Youth, exits and a left-side issue - Arsenal's transfer dilemmas",
-        "topics": [
-          "signing"
-        ]
-      },
       {
         "at": "2026-12-30T18:20:01.935772+00:00",
         "people": [],
@@ -965,12 +966,20 @@
         "topics": [
           "manager"
         ]
+      },
+      {
+        "at": "2026-12-31T00:15:26.457437+00:00",
+        "people": [
+          "arteta"
+        ],
+        "source": "BBC Sport",
+        "title": "'He's a player I love' - Arteta rules out Lewis-Skelly move",
+        "topics": [
+          "signing"
+        ]
       }
     ],
     "seen": [
-      "https://www.nytimes.com/athletic/7768456/2026/11/09/arsene-wenger-fifa-president/",
-      "https://www.nytimes.com/athletic/7767407/2026/11/10/arsenal-premier-league-rice-arteta/",
-      "https://www.nytimes.com/athletic/7767295/2026/11/10/premier-league-best-worst-performance-rankings-table-gameweek-10/",
       "https://www.nytimes.com/athletic/7769941/2026/11/10/ask-the-ref-havertz-thiago-kerkez-lammens/",
       "https://www.nytimes.com/athletic/7770477/2026/11/10/arsene-wenger-fifa-president-candidate-infantino-column/",
       "https://www.nytimes.com/athletic/7768670/2026/11/11/eberechi-eze-mikel-arteta-arsenal/",
@@ -1567,7 +1576,10 @@
       "https://www.bbc.co.uk/sport/football/videos/cjwyyld39d6po#0",
       "https://www.arsenal.com/news/arteta-on-finishing-the-year-on-a-high-akpeH8G4Tzlj",
       "https://www.arsenal.com/news/every-word-from-artetas-post-fulham-presser-aCfXs1y15rkc",
-      "https://www.arsenal.com/news/bruno-on-what-steps-the-team-need-to-make-next-aIWE89u5Wrx1"
+      "https://www.arsenal.com/news/bruno-on-what-steps-the-team-need-to-make-next-aIWE89u5Wrx1",
+      "https://www.bbc.co.uk/sport/football/articles/cx4gg2mj93lvo#0",
+      "https://www.bbc.co.uk/sport/football/videos/cjdxxnq7k22qo#0",
+      "https://www.arsenal.com/news/highlights-fulham-1-2-arsenal-amhau2p8JSYI"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1578,16 +1590,6 @@
     ]
   },
   "posts": [
-    {
-      "at": "2026-12-19T00:56:18Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/3e89a180f1653c1ba7b2e1a0f04bac8698c97979/headline-https-www-arsenal-com-news-full-match-inter-milan-1-6-arsena-1797641750.jpg",
-      "key": "https://www.arsenal.com/news/full-match-inter-milan-1-6-arsenal-women-aAJxz8M5MqbN",
-      "label": "Full match: Inter Milan 1-6 Arsenal Women",
-      "media_id": "18143498191727692",
-      "state": "posted",
-      "type": "headline",
-      "variant": "A"
-    },
     {
       "at": "2026-12-19T11:53:47Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/034a5d3730be5dfc49627dd1890c5dd81fa378c1/headline-https-www-arsenal-com-news-preview-arsenal-v-manchester-unit-1797681215.jpg",
@@ -2177,6 +2179,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2026-12-31T00:16:42Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/a9e2570aca08caec663609fa63647913c7785894/headline-https-www-bbc-co-uk-sport-football-articles-cx4gg2mj93lvo-0-1798676131.mp4",
+      "key": "https://www.bbc.co.uk/sport/football/articles/cx4gg2mj93lvo#0",
+      "label": "'He's a player I love' - Arteta rules out Lewis-Skelly move",
+      "media_id": "18169692556433911",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -2208,7 +2220,7 @@
       "B": 0
     },
     "headline": {
-      "A": 49,
+      "A": 50,
       "B": 0
     },
     "lineup": {

@@ -569,9 +569,35 @@
    "variant": "A"
   },
   "17951255451086866": {
+   "final": {
+    "navigation": 13,
+    "reach": 17,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 1,
+    "tap_back": 1,
+    "tap_exit": 1,
+    "tap_forward": 10,
+    "total_interactions": 0,
+    "views": 23
+   },
    "label": "Mikel Arteta on Lewis-Skelly's Arsenal future: 'Myles will play games, he's a player I love'",
    "posted_at": "2026-12-30T23:16:31Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2026-12-31T00:16:43Z",
+     "navigation": 13,
+     "reach": 17,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 1,
+     "tap_back": 1,
+     "tap_exit": 1,
+     "tap_forward": 10,
+     "total_interactions": 0,
+     "views": 23
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
@@ -3124,6 +3150,15 @@
    "status": "collecting",
    "team": "men",
    "type": "goal",
+   "variant": "A"
+  },
+  "18169692556433911": {
+   "label": "'He's a player I love' - Arteta rules out Lewis-Skelly move",
+   "posted_at": "2026-12-31T00:16:42Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
    "variant": "A"
   },
   "18195088330443186": {
