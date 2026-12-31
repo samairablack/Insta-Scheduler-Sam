@@ -3361,16 +3361,16 @@
   "18166653154507677": {
    "competition": "Premier League",
    "final": {
-    "navigation": 56,
-    "reach": 54,
+    "navigation": 89,
+    "reach": 88,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 2,
+    "swipe_forward": 4,
     "tap_back": 3,
-    "tap_exit": 5,
-    "tap_forward": 46,
-    "total_interactions": 1,
-    "views": 62
+    "tap_exit": 10,
+    "tap_forward": 72,
+    "total_interactions": 0,
+    "views": 99
    },
    "label": "Goal: Piero Hincapie 20', Fulham vs Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
@@ -3387,6 +3387,19 @@
      "total_interactions": 0,
      "views": 15
     },
+    "23h": {
+     "at": "2026-12-31T18:40:50Z",
+     "navigation": 89,
+     "reach": 88,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 4,
+     "tap_back": 3,
+     "tap_exit": 10,
+     "tap_forward": 72,
+     "total_interactions": 0,
+     "views": 99
+    },
     "6h": {
      "at": "2026-12-31T01:56:13Z",
      "navigation": 56,
@@ -3402,7 +3415,7 @@
     }
    },
    "source": "instagram",
-   "status": "collecting",
+   "status": "done",
    "team": "men",
    "type": "goal",
    "variant": "A"
