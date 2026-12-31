@@ -135,7 +135,23 @@
    "label": "Despite a disappointing result yesterday for the Canadian Men’s National Team, their performances on the pitch this Worl",
    "link": "https://www.instagram.com/reel/Daa-tmmvpEY/",
    "posted_at": "2026-07-05T18:43:49Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": null,
+     "at": "2026-12-31T21:30:34Z",
+     "values": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 7289,
+      "likes": 17,
+      "reach": 945,
+      "reels_skip_rate": 54.5,
+      "saved": 1,
+      "shares": 0,
+      "total_interactions": 18,
+      "views": 1095
+     }
+    }
+   ],
    "video": true
   },
   "17885747106434100": {
@@ -169,6 +185,14 @@
    "posted_at": "2026-02-21T19:34:43Z",
    "readings": [],
    "video": false
+  },
+  "17907477369298136": {
+   "kind": "REEL",
+   "label": "Another win, a new year and another episode of #NorthBankNorth is out with it. We had an incredible December at Arsenal ",
+   "link": "https://www.instagram.com/reel/DS_DU42EozW/",
+   "posted_at": "2026-01-01T22:45:34Z",
+   "readings": [],
+   "video": true
   },
   "17913648285384553": {
    "kind": "FEED",
@@ -391,7 +415,23 @@
    "label": "Hey Arsenal Canada members,",
    "link": "https://www.instagram.com/reel/DcJfdT7uCCF/",
    "posted_at": "2026-08-17T16:43:25Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": null,
+     "at": "2026-12-31T21:30:34Z",
+     "values": {
+      "comments": 1,
+      "ig_reels_avg_watch_time": 7144,
+      "likes": 105,
+      "reach": 5295,
+      "reels_skip_rate": 0,
+      "saved": 51,
+      "shares": 49,
+      "total_interactions": 209,
+      "views": 13743
+     }
+    }
+   ],
    "video": true
   },
   "17986388222945814": {
@@ -407,8 +447,32 @@
    "label": "Ahead of a tasty Brazil vs Norway knock out match in the World Cup, Oli and Ricky admit that they’ve been enjoying watch",
    "link": "https://www.instagram.com/reel/Daa9dDril1J/",
    "posted_at": "2026-07-05T18:35:41Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": null,
+     "at": "2026-12-31T21:30:34Z",
+     "values": {
+      "comments": 1,
+      "ig_reels_avg_watch_time": 30960,
+      "likes": 171,
+      "reach": 18285,
+      "reels_skip_rate": 19.3,
+      "saved": 7,
+      "shares": 23,
+      "total_interactions": 203,
+      "views": 23557
+     }
+    }
+   ],
    "video": true
+  },
+  "17991416708746786": {
+   "kind": "FEED",
+   "label": "🚨🚨 Ticketing Alert 🚨🚨",
+   "link": "https://www.instagram.com/p/DTjcHwoDnDW/",
+   "posted_at": "2026-01-16T01:50:20Z",
+   "readings": [],
+   "video": false
   },
   "17991446412120632": {
    "kind": "FEED",
@@ -489,6 +553,14 @@
     }
    ],
    "video": false
+  },
+  "17998170977895285": {
+   "kind": "REEL",
+   "label": "One of our #NorthBankNorth hosts, @your416 visited the new downtown Soccerworld store at Spadina and Wellington as he ch",
+   "link": "https://www.instagram.com/reel/DT3s0k7kvA7/",
+   "posted_at": "2026-01-23T22:46:09Z",
+   "readings": [],
+   "video": true
   },
   "17999446169875988": {
    "kind": "REEL",
@@ -943,7 +1015,23 @@
    "label": "***LINK IN BIO***",
    "link": "https://www.instagram.com/p/DcZNWiwizRE/",
    "posted_at": "2026-08-23T19:11:30Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": null,
+     "at": "2026-12-31T21:30:34Z",
+     "values": {
+      "comments": 8,
+      "follows": 69,
+      "likes": 210,
+      "profile_visits": 743,
+      "reach": 14038,
+      "saved": 151,
+      "shares": 415,
+      "total_interactions": 787,
+      "views": 25474
+     }
+    }
+   ],
    "video": false
   },
   "18110625014144908": {
@@ -1015,7 +1103,23 @@
    "label": "Were the Northbank North boys on to something 3 weeks ago after the round of 16? Vini Jr manifesting?",
    "link": "https://www.instagram.com/reel/DbXCkOVupQv/",
    "posted_at": "2026-07-29T02:28:29Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": null,
+     "at": "2026-12-31T21:30:34Z",
+     "values": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 9697,
+      "likes": 20,
+      "reach": 1251,
+      "reels_skip_rate": 66.4,
+      "saved": 0,
+      "shares": 2,
+      "total_interactions": 22,
+      "views": 1741
+     }
+    }
+   ],
    "video": true
   },
   "18116743451144046": {
@@ -1119,7 +1223,23 @@
    "label": "New ballots open at arsenalcanada.ca, head over for your chance to see our reigning champions at the Emirates. ",
    "link": "https://www.instagram.com/p/Dag1w1XOlqs/",
    "posted_at": "2026-07-08T01:20:59Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": null,
+     "at": "2026-12-31T21:30:34Z",
+     "values": {
+      "comments": 0,
+      "follows": 0,
+      "likes": 44,
+      "profile_visits": 36,
+      "reach": 2279,
+      "saved": 3,
+      "shares": 6,
+      "total_interactions": 54,
+      "views": 4512
+     }
+    }
+   ],
    "video": false
   },
   "18138999349540998": {
@@ -1127,7 +1247,23 @@
    "label": "🚨 NEW EPISODE ALERT 🚨",
    "link": "https://www.instagram.com/reel/Db6g1ApiIjJ/",
    "posted_at": "2026-08-11T21:05:34Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": null,
+     "at": "2026-12-31T21:30:34Z",
+     "values": {
+      "comments": 2,
+      "ig_reels_avg_watch_time": 11214,
+      "likes": 28,
+      "reach": 1518,
+      "reels_skip_rate": 49,
+      "saved": 0,
+      "shares": 2,
+      "total_interactions": 32,
+      "views": 1948
+     }
+    }
+   ],
    "video": true
   },
   "18141425869570329": {
@@ -1135,7 +1271,23 @@
    "label": "New #NorthBankNorth episode dropping tomorrow, here's a little preview. We chat all the transfer business with CJ from @",
    "link": "https://www.instagram.com/reel/Db2CjiCubaZ/",
    "posted_at": "2026-08-10T03:28:12Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": null,
+     "at": "2026-12-31T21:30:34Z",
+     "values": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 6845,
+      "likes": 19,
+      "reach": 1526,
+      "reels_skip_rate": 65,
+      "saved": 0,
+      "shares": 2,
+      "total_interactions": 21,
+      "views": 2177
+     }
+    }
+   ],
    "video": true
   },
   "18144700408552518": {
@@ -1143,7 +1295,23 @@
    "label": "Can Arsenal go back to back? Would you prefer another Premier League title or Champions League or both? ",
    "link": "https://www.instagram.com/reel/DcE4tbRqL1C/",
    "posted_at": "2026-08-15T21:48:31Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": null,
+     "at": "2026-12-31T21:30:34Z",
+     "values": {
+      "comments": 2,
+      "ig_reels_avg_watch_time": 5779,
+      "likes": 31,
+      "reach": 1637,
+      "reels_skip_rate": 64.8,
+      "saved": 1,
+      "shares": 0,
+      "total_interactions": 34,
+      "views": 2208
+     }
+    }
+   ],
    "video": true
   },
   "18150732961569497": {
@@ -1479,7 +1647,23 @@
    "label": "",
    "link": "https://www.instagram.com/p/DaTv3z4uW0I/",
    "posted_at": "2026-07-02T23:14:52Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": null,
+     "at": "2026-12-31T21:30:34Z",
+     "values": {
+      "comments": 2,
+      "follows": 1,
+      "likes": 38,
+      "profile_visits": 32,
+      "reach": 1426,
+      "saved": 3,
+      "shares": 5,
+      "total_interactions": 50,
+      "views": 2920
+     }
+    }
+   ],
    "video": false
   },
   "18453187366099104": {
@@ -1547,7 +1731,7 @@
    "video": true
   }
  },
- "feed_older_from": "QVFIVG4xcUVTZAk5Vdkx0YjdIeDVtb3REOW1iLWZALQ0FaTTFpRGdGU215WUMxejFOU1hiWEpnSGViZA2NRWW4tOU9aekV2YVVDQlJ0eDFJbmdNNkQwVDlpc2hR",
+ "feed_older_done": true,
  "followers": {
   "2026-12-31": 6311
  },
