@@ -585,16 +585,16 @@
   },
   "17951255451086866": {
    "final": {
-    "navigation": 13,
-    "reach": 17,
+    "navigation": 32,
+    "reach": 33,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 1,
-    "tap_back": 1,
-    "tap_exit": 1,
-    "tap_forward": 10,
+    "swipe_forward": 2,
+    "tap_back": 2,
+    "tap_exit": 3,
+    "tap_forward": 25,
     "total_interactions": 0,
-    "views": 23
+    "views": 43
    },
    "label": "Mikel Arteta on Lewis-Skelly's Arsenal future: 'Myles will play games, he's a player I love'",
    "posted_at": "2026-12-30T23:16:31Z",
@@ -611,6 +611,19 @@
      "tap_forward": 10,
      "total_interactions": 0,
      "views": 23
+    },
+    "6h": {
+     "at": "2026-12-31T05:25:31Z",
+     "navigation": 32,
+     "reach": 33,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 2,
+     "tap_back": 2,
+     "tap_exit": 3,
+     "tap_forward": 25,
+     "total_interactions": 0,
+     "views": 43
     }
    },
    "source": "auto",
