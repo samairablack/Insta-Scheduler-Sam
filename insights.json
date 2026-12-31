@@ -445,16 +445,16 @@
   },
   "17948324037095798": {
    "final": {
-    "navigation": 63,
-    "reach": 57,
+    "navigation": 95,
+    "reach": 91,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 2,
+    "swipe_forward": 3,
     "tap_back": 1,
-    "tap_exit": 3,
-    "tap_forward": 57,
-    "total_interactions": 0,
-    "views": 64
+    "tap_exit": 4,
+    "tap_forward": 87,
+    "total_interactions": 1,
+    "views": 99
    },
    "label": "Team news: Guimaraes returns to face Fulham",
    "posted_at": "2026-12-30T18:22:11Z",
@@ -469,6 +469,19 @@
      "tap_forward": 16,
      "total_interactions": 1,
      "views": 21
+    },
+    "23h": {
+     "at": "2026-12-31T17:05:30Z",
+     "navigation": 95,
+     "reach": 91,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 3,
+     "tap_back": 1,
+     "tap_exit": 4,
+     "tap_forward": 87,
+     "total_interactions": 1,
+     "views": 99
     },
     "6h": {
      "at": "2026-12-31T00:45:32Z",
@@ -485,7 +498,7 @@
     }
    },
    "source": "auto",
-   "status": "collecting",
+   "status": "done",
    "type": "headline",
    "variant": "A"
   },
@@ -1560,15 +1573,16 @@
   "18095630255273314": {
    "competition": "Premier League",
    "final": {
-    "navigation": 62,
-    "reach": 60,
+    "navigation": 94,
+    "reach": 93,
     "replies": 0,
     "shares": 0,
-    "tap_back": 2,
-    "tap_exit": 1,
-    "tap_forward": 59,
-    "total_interactions": 0,
-    "views": 64
+    "swipe_forward": 4,
+    "tap_back": 3,
+    "tap_exit": 2,
+    "tap_forward": 85,
+    "total_interactions": 1,
+    "views": 101
    },
    "label": "Team line-up: Fulham vs Arsenal (Premier League)",
    "match_id": "men-2026-12-30",
@@ -1584,6 +1598,19 @@
      "total_interactions": 1,
      "views": 19
     },
+    "23h": {
+     "at": "2026-12-31T17:05:30Z",
+     "navigation": 94,
+     "reach": 93,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 4,
+     "tap_back": 3,
+     "tap_exit": 2,
+     "tap_forward": 85,
+     "total_interactions": 1,
+     "views": 101
+    },
     "6h": {
      "at": "2026-12-31T00:45:32Z",
      "navigation": 62,
@@ -1598,7 +1625,7 @@
     }
    },
    "source": "instagram",
-   "status": "collecting",
+   "status": "done",
    "team": "men",
    "type": "lineup",
    "variant": "A"
