@@ -951,49 +951,8 @@
     "day": "2027-01-01",
     "initialized": true,
     "pending": {},
-    "posted_today": 0,
+    "posted_today": 1,
     "recent": [
-      {
-        "at": "2026-12-30T18:20:01.935772+00:00",
-        "people": [],
-        "source": "Arsenal FC",
-        "title": "Team news: Guimaraes returns to face Fulham",
-        "topics": [
-          "teamnews"
-        ]
-      },
-      {
-        "at": "2026-12-30T23:15:26.355780+00:00",
-        "people": [
-          "arteta",
-          "mikel arteta"
-        ],
-        "source": "Arsenal",
-        "title": "Mikel Arteta on Lewis-Skelly's Arsenal future: 'Myles will play games, he's a player I love'",
-        "topics": [
-          "manager"
-        ]
-      },
-      {
-        "at": "2026-12-31T00:15:26.457437+00:00",
-        "people": [
-          "arteta"
-        ],
-        "source": "BBC Sport",
-        "title": "'He's a player I love' - Arteta rules out Lewis-Skelly move",
-        "topics": [
-          "signing"
-        ]
-      },
-      {
-        "at": "2026-12-31T10:05:25.769391+00:00",
-        "people": [],
-        "source": "BBC Sport",
-        "title": "Maguire penalty award at Arsenal was incorrect - panel",
-        "topics": [
-          "award"
-        ]
-      },
       {
         "at": "2026-12-31T12:05:38.888646+00:00",
         "people": [
@@ -1005,12 +964,20 @@
         "topics": [
           "contract"
         ]
+      },
+      {
+        "at": "2027-01-01T22:30:40.658355+00:00",
+        "people": [
+          "arteta"
+        ],
+        "source": "Arsenal FC",
+        "title": "Arteta gives fitness update on Saka and Rice",
+        "topics": [
+          "injury"
+        ]
       }
     ],
     "seen": [
-      "https://www.nytimes.com/athletic/7792460/2026/11/20/premier-league-hope-o-meter-10-games/",
-      "https://www.nytimes.com/athletic/7789040/2026/11/20/newcastle-bruno-guimaraes-arsenal-return-fans/",
-      "https://www.nytimes.com/athletic/7794678/2026/11/20/one-nil-to-the-arsenal-history-george-graham/",
       "https://www.nytimes.com/athletic/7791765/2026/11/20/mikel-arteta-1-0-wins-premier-league-title/",
       "https://www.nytimes.com/athletic/7797370/2026/11/20/arsenal-team-news-william-saliba-saka-zubimendi/",
       "https://www.nytimes.com/athletic/7797478/2026/11/20/arteta-arsenal-fpl-tzolis/",
@@ -1607,7 +1574,10 @@
       "https://www.bbc.co.uk/sport/videos/c6vgg5p13l24o#0",
       "https://www.arsenal.com/news/vote-for-your-december-womens-player-of-the-month-a2iQC7c8DCnz",
       "https://www.arsenal.com/news/bench-cam-watch-mikels-fulham-reactions-aH3Fj6V4mcWY",
-      "https://www.arsenal.com/news/vote-for-your-december-mens-player-of-the-month-aPdQe9O1StLh"
+      "https://www.arsenal.com/news/vote-for-your-december-mens-player-of-the-month-aPdQe9O1StLh",
+      "https://www.arsenal.com/news/arteta-gives-fitness-update-on-saka-and-rice-aXksl1y85UEZ",
+      "https://www.arsenal.com/news/preview-arsenal-v-ipswich-town-aobWx1z4YHI7",
+      "https://www.arsenal.com/news/every-word-of-mikel-artetas-pre-ipswich-town-presser-aNEk17z1geMp"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1618,16 +1588,6 @@
     ]
   },
   "posts": [
-    {
-      "at": "2026-12-19T16:36:27Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/a91e14e44dd5cc6516d2725d549dffe0781faeaa/headline-https-www-arsenal-com-news-raya-we-expect-a-very-difficult-g-1797698176.jpg",
-      "key": "https://www.arsenal.com/news/raya-we-expect-a-very-difficult-game-aCOdU8k8OwiY",
-      "label": "Raya: “We expect a very difficult game”",
-      "media_id": "18113428958572403",
-      "state": "posted",
-      "type": "headline",
-      "variant": "A"
-    },
     {
       "at": "2026-12-19T19:57:44Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/3dd93b78104d3e8eff4f4d2bfe0db2b6bde73972/headline-https-www-arsenal-com-long-read-kepa-on-trophies-and-addicti-1797710250.jpg",
@@ -2217,6 +2177,16 @@
       "state": "posted",
       "type": "opponent",
       "variant": "A"
+    },
+    {
+      "at": "2027-01-01T22:31:45Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/4e9c4ae599c9c2b33e938fad334b5c153918b6bc/headline-https-www-arsenal-com-news-arteta-gives-fitness-update-on-sa-1798842647.mp4",
+      "key": "https://www.arsenal.com/news/arteta-gives-fitness-update-on-saka-and-rice-aXksl1y85UEZ",
+      "label": "Arteta gives fitness update on Saka and Rice",
+      "media_id": "18082644824773979",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -2248,7 +2218,7 @@
       "B": 0
     },
     "headline": {
-      "A": 52,
+      "A": 53,
       "B": 0
     },
     "lineup": {
