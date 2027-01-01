@@ -808,7 +808,14 @@
       "fulltime": {},
       "halftime": {},
       "kickoff": "2027-01-02T15:00:00Z",
-      "opponent": {},
+      "opponent": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/a99a21a6348431c31aac10e30b9b2ae02a997904/opponent-men-2027-01-02-opponent-1798822850.mp4",
+        "media_id": "18106986638544113",
+        "posted_at": "2027-01-01T17:01:45Z",
+        "state": "posted",
+        "variant": "A"
+      },
       "preview": {},
       "preview_hours": 3.0
     },
@@ -1612,16 +1619,6 @@
   },
   "posts": [
     {
-      "at": "2026-12-19T16:36:15Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/c54b4eb64552341c6bdc5d5e90606fc33edbbfa2/headline-https-www-arsenal-com-news-inside-training-watch-us-prepare--1797698149.jpg",
-      "key": "https://www.arsenal.com/news/inside-training-watch-us-prepare-for-man-united-aqq3L2G0kl7S",
-      "label": "Inside Training: Watch us prepare for Man United",
-      "media_id": "18117375781886670",
-      "state": "posted",
-      "type": "headline",
-      "variant": "A"
-    },
-    {
       "at": "2026-12-19T16:36:27Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/a91e14e44dd5cc6516d2725d549dffe0781faeaa/headline-https-www-arsenal-com-news-raya-we-expect-a-very-difficult-g-1797698176.jpg",
       "key": "https://www.arsenal.com/news/raya-we-expect-a-very-difficult-game-aCOdU8k8OwiY",
@@ -2210,6 +2207,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2027-01-01T17:01:45Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/a99a21a6348431c31aac10e30b9b2ae02a997904/opponent-men-2027-01-02-opponent-1798822850.mp4",
+      "key": "men-2027-01-02-opponent",
+      "label": "Arsenal vs Ipswich Town (Premier League)",
+      "media_id": "18106986638544113",
+      "state": "posted",
+      "type": "opponent",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -2249,7 +2256,7 @@
       "B": 0
     },
     "opponent": {
-      "A": 1,
+      "A": 2,
       "B": 0
     },
     "preview": {
