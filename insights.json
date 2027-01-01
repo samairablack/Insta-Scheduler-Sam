@@ -6197,16 +6197,16 @@
   },
   "18200154340398550": {
    "final": {
-    "navigation": 53,
-    "reach": 52,
+    "navigation": 140,
+    "reach": 132,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 4,
-    "tap_back": 2,
-    "tap_exit": 5,
-    "tap_forward": 42,
-    "total_interactions": 0,
-    "views": 60
+    "swipe_forward": 17,
+    "tap_back": 4,
+    "tap_exit": 18,
+    "tap_forward": 101,
+    "total_interactions": 1,
+    "views": 162
    },
    "label": "Sabah tickets: ticket tear",
    "posted_at": "2026-12-31T23:01:44Z",
@@ -6224,6 +6224,19 @@
      "total_interactions": 0,
      "views": 29
     },
+    "23h": {
+     "at": "2027-01-01T22:00:28Z",
+     "navigation": 140,
+     "reach": 132,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 17,
+     "tap_back": 4,
+     "tap_exit": 18,
+     "tap_forward": 101,
+     "total_interactions": 1,
+     "views": 162
+    },
     "6h": {
      "at": "2027-01-01T05:15:30Z",
      "navigation": 53,
@@ -6239,7 +6252,7 @@
     }
    },
    "source": "scheduled",
-   "status": "collecting",
+   "status": "done",
    "type": "scheduled",
    "variant": "A"
   },
