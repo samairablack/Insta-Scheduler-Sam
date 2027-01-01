@@ -2366,6 +2366,21 @@
       "total_interactions": 60,
       "views": 1263
      }
+    },
+    {
+     "age": "3d",
+     "at": "2027-01-01T16:30:41Z",
+     "values": {
+      "comments": 2,
+      "ig_reels_avg_watch_time": 7906,
+      "likes": 42,
+      "reach": 823,
+      "reels_skip_rate": 69.2,
+      "saved": 1,
+      "shares": 10,
+      "total_interactions": 62,
+      "views": 1293
+     }
     }
    ],
    "video": true
