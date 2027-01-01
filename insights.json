@@ -2565,7 +2565,8 @@
  },
  "feed_older_done": true,
  "followers": {
-  "2026-12-31": 6311
+  "2026-12-31": 6311,
+  "2027-01-01": 6311
  },
  "stories": {
   "17873659383661718": {
@@ -6079,16 +6080,16 @@
   },
   "18200154340398550": {
    "final": {
-    "navigation": 23,
-    "reach": 22,
+    "navigation": 53,
+    "reach": 52,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 1,
+    "swipe_forward": 4,
     "tap_back": 2,
-    "tap_exit": 2,
-    "tap_forward": 18,
+    "tap_exit": 5,
+    "tap_forward": 42,
     "total_interactions": 0,
-    "views": 29
+    "views": 60
    },
    "label": "Sabah tickets: ticket tear",
    "posted_at": "2026-12-31T23:01:44Z",
@@ -6105,6 +6106,19 @@
      "tap_forward": 18,
      "total_interactions": 0,
      "views": 29
+    },
+    "6h": {
+     "at": "2027-01-01T05:15:30Z",
+     "navigation": 53,
+     "reach": 52,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 4,
+     "tap_back": 2,
+     "tap_exit": 5,
+     "tap_forward": 42,
+     "total_interactions": 0,
+     "views": 60
     }
    },
    "source": "scheduled",
