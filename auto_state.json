@@ -941,10 +941,10 @@
     }
   },
   "news": {
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "initialized": true,
     "pending": {},
-    "posted_today": 3,
+    "posted_today": 0,
     "recent": [
       {
         "at": "2026-12-30T18:20:01.935772+00:00",

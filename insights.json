@@ -303,7 +303,23 @@
    "label": "Another win, a new year and another episode of #NorthBankNorth is out with it. We had an incredible December at Arsenal ",
    "link": "https://www.instagram.com/reel/DS_DU42EozW/",
    "posted_at": "2026-01-01T22:45:34Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": null,
+     "at": "2027-01-01T00:00:29Z",
+     "values": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 10302,
+      "likes": 47,
+      "reach": 942,
+      "reels_skip_rate": 54.7,
+      "saved": 0,
+      "shares": 6,
+      "total_interactions": 54,
+      "views": 1308
+     }
+    }
+   ],
    "video": true
   },
   "17913648285384553": {
@@ -695,7 +711,23 @@
    "label": "🚨🚨 Ticketing Alert 🚨🚨",
    "link": "https://www.instagram.com/p/DTjcHwoDnDW/",
    "posted_at": "2026-01-16T01:50:20Z",
-   "readings": [],
+   "readings": [
+    {
+     "age": null,
+     "at": "2027-01-01T00:00:29Z",
+     "values": {
+      "comments": 0,
+      "follows": 3,
+      "likes": 9,
+      "profile_visits": 12,
+      "reach": 817,
+      "saved": 0,
+      "shares": 3,
+      "total_interactions": 12,
+      "views": 1661
+     }
+    }
+   ],
    "video": false
   },
   "17991446412120632": {
