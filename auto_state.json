@@ -951,7 +951,7 @@
     "day": "2027-01-01",
     "initialized": true,
     "pending": {},
-    "posted_today": 1,
+    "posted_today": 2,
     "recent": [
       {
         "at": "2026-12-31T12:05:38.888646+00:00",
@@ -975,10 +975,20 @@
         "topics": [
           "injury"
         ]
+      },
+      {
+        "at": "2027-01-01T23:00:48.813897+00:00",
+        "people": [
+          "arteta"
+        ],
+        "source": "Arsenal",
+        "title": "Bukayo Saka in contention to make Arsenal return vs Ipswich - Arteta",
+        "topics": [
+          "comeback"
+        ]
       }
     ],
     "seen": [
-      "https://www.nytimes.com/athletic/7791765/2026/11/20/mikel-arteta-1-0-wins-premier-league-title/",
       "https://www.nytimes.com/athletic/7797370/2026/11/20/arsenal-team-news-william-saliba-saka-zubimendi/",
       "https://www.nytimes.com/athletic/7797478/2026/11/20/arteta-arsenal-fpl-tzolis/",
       "https://www.nytimes.com/athletic/7793862/2026/11/21/did-you-notice-premier-league-trends-2026-27/",
@@ -1577,7 +1587,8 @@
       "https://www.arsenal.com/news/vote-for-your-december-mens-player-of-the-month-aPdQe9O1StLh",
       "https://www.arsenal.com/news/arteta-gives-fitness-update-on-saka-and-rice-aXksl1y85UEZ",
       "https://www.arsenal.com/news/preview-arsenal-v-ipswich-town-aobWx1z4YHI7",
-      "https://www.arsenal.com/news/every-word-of-mikel-artetas-pre-ipswich-town-presser-aNEk17z1geMp"
+      "https://www.arsenal.com/news/every-word-of-mikel-artetas-pre-ipswich-town-presser-aNEk17z1geMp",
+      "https://www.nytimes.com/athletic/7902648/2027/01/01/bukayo-saka-arsenal-return-injury-ipswich-arteta/"
     ],
     "sources": [
       "https://www.arsenal.com/news/all/1",
@@ -1588,16 +1599,6 @@
     ]
   },
   "posts": [
-    {
-      "at": "2026-12-19T19:57:44Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/3dd93b78104d3e8eff4f4d2bfe0db2b6bde73972/headline-https-www-arsenal-com-long-read-kepa-on-trophies-and-addicti-1797710250.jpg",
-      "key": "https://www.arsenal.com/long-read/kepa-on-trophies-and-addiction-to-winning-agHBW5G9Gp9q",
-      "label": "Kepa on trophies and addiction to winning",
-      "media_id": "18006670142994772",
-      "state": "posted",
-      "type": "headline",
-      "variant": "A"
-    },
     {
       "at": "2026-12-20T13:22:38Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/8c411eb59cb0ce1b7feb8d54c0b1bce7fb7f94dc/headline-https-www-arsenal-com-news-odegaard-on-patience-calm-and-50--1797772945.jpg",
@@ -2187,6 +2188,16 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2027-01-01T23:02:09Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/48a785d9651d8e561c2b437f1fdc0779b1c0dcdb/headline-https-www-nytimes-com-athletic-7902648-2027-01-01-bukayo-sak-1798844454.mp4",
+      "key": "https://www.nytimes.com/athletic/7902648/2027/01/01/bukayo-saka-arsenal-return-injury-ipswich-arteta/",
+      "label": "Bukayo Saka in contention to make Arsenal return vs Ipswich - Arteta",
+      "media_id": "18128898436819783",
+      "state": "posted",
+      "type": "headline",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -2218,7 +2229,7 @@
       "B": 0
     },
     "headline": {
-      "A": 53,
+      "A": 54,
       "B": 0
     },
     "lineup": {

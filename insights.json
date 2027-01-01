@@ -298,30 +298,6 @@
    ],
    "video": false
   },
-  "17907477369298136": {
-   "kind": "REEL",
-   "label": "Another win, a new year and another episode of #NorthBankNorth is out with it. We had an incredible December at Arsenal ",
-   "link": "https://www.instagram.com/reel/DS_DU42EozW/",
-   "posted_at": "2026-01-01T22:45:34Z",
-   "readings": [
-    {
-     "age": null,
-     "at": "2027-01-01T00:00:29Z",
-     "values": {
-      "comments": 0,
-      "ig_reels_avg_watch_time": 10302,
-      "likes": 47,
-      "reach": 942,
-      "reels_skip_rate": 54.7,
-      "saved": 0,
-      "shares": 6,
-      "total_interactions": 54,
-      "views": 1308
-     }
-    }
-   ],
-   "video": true
-  },
   "17913648285384553": {
    "kind": "FEED",
    "label": "It's happening again, Toronto - the last meet up ahead of the #FWC26. Get in the mix with fans from all supporters clubs",
@@ -4332,15 +4308,16 @@
   "18106986638544113": {
    "competition": "Premier League",
    "final": {
-    "navigation": 28,
-    "reach": 26,
+    "navigation": 74,
+    "reach": 74,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 2,
-    "tap_exit": 3,
-    "tap_forward": 23,
+    "swipe_forward": 7,
+    "tap_back": 3,
+    "tap_exit": 12,
+    "tap_forward": 52,
     "total_interactions": 0,
-    "views": 36
+    "views": 89
    },
    "label": "Arsenal vs Ipswich Town (Premier League)",
    "match_id": "men-2027-01-02",
@@ -4357,6 +4334,19 @@
      "tap_forward": 23,
      "total_interactions": 0,
      "views": 36
+    },
+    "6h": {
+     "at": "2027-01-01T23:02:11Z",
+     "navigation": 74,
+     "reach": 74,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 7,
+     "tap_back": 3,
+     "tap_exit": 12,
+     "tap_forward": 52,
+     "total_interactions": 0,
+     "views": 89
     }
    },
    "source": "auto",
@@ -4998,6 +4988,15 @@
    "status": "done",
    "team": "men",
    "type": "branches1",
+   "variant": "A"
+  },
+  "18128898436819783": {
+   "label": "Bukayo Saka in contention to make Arsenal return vs Ipswich - Arteta",
+   "posted_at": "2027-01-01T23:02:09Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "type": "headline",
    "variant": "A"
   },
   "18131484269296660": {
