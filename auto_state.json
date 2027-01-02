@@ -948,10 +948,10 @@
     }
   },
   "news": {
-    "day": "2027-01-01",
+    "day": "2027-01-02",
     "initialized": true,
     "pending": {},
-    "posted_today": 2,
+    "posted_today": 0,
     "recent": [
       {
         "at": "2026-12-31T12:05:38.888646+00:00",

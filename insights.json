@@ -4030,9 +4030,35 @@
    "variant": "A"
   },
   "18082644824773979": {
+   "final": {
+    "navigation": 34,
+    "reach": 33,
+    "replies": 0,
+    "shares": 0,
+    "swipe_forward": 3,
+    "tap_back": 2,
+    "tap_exit": 4,
+    "tap_forward": 25,
+    "total_interactions": 0,
+    "views": 44
+   },
    "label": "Arteta gives fitness update on Saka and Rice",
    "posted_at": "2027-01-01T22:31:45Z",
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2027-01-02T00:00:54Z",
+     "navigation": 34,
+     "reach": 33,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 3,
+     "tap_back": 2,
+     "tap_exit": 4,
+     "tap_forward": 25,
+     "total_interactions": 0,
+     "views": 44
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "type": "headline",
