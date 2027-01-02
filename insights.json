@@ -2596,7 +2596,8 @@
  "feed_older_done": true,
  "followers": {
   "2026-12-31": 6311,
-  "2027-01-01": 6311
+  "2027-01-01": 6311,
+  "2027-01-02": 6314
  },
  "stories": {
   "17873659383661718": {
@@ -5031,16 +5032,16 @@
   },
   "18128898436819783": {
    "final": {
-    "navigation": 34,
-    "reach": 35,
+    "navigation": 72,
+    "reach": 66,
     "replies": 0,
     "shares": 0,
-    "swipe_forward": 4,
-    "tap_back": 4,
-    "tap_exit": 2,
-    "tap_forward": 24,
+    "swipe_forward": 5,
+    "tap_back": 6,
+    "tap_exit": 7,
+    "tap_forward": 54,
     "total_interactions": 0,
-    "views": 41
+    "views": 83
    },
    "label": "Bukayo Saka in contention to make Arsenal return vs Ipswich - Arteta",
    "posted_at": "2027-01-01T23:02:09Z",
@@ -5057,6 +5058,19 @@
      "tap_forward": 24,
      "total_interactions": 0,
      "views": 41
+    },
+    "6h": {
+     "at": "2027-01-02T05:05:30Z",
+     "navigation": 72,
+     "reach": 66,
+     "replies": 0,
+     "shares": 0,
+     "swipe_forward": 5,
+     "tap_back": 6,
+     "tap_exit": 7,
+     "tap_forward": 54,
+     "total_interactions": 0,
+     "views": 83
     }
    },
    "source": "auto",
