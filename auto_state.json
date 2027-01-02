@@ -816,7 +816,14 @@
         "state": "posted",
         "variant": "A"
       },
-      "preview": {},
+      "preview": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/daa36508bd477d041dedf573fe02e05bb52a3bb2/preview-men-2027-01-02-preview-1798891232.mp4",
+        "media_id": "17913455127671280",
+        "posted_at": "2027-01-02T12:02:03Z",
+        "state": "posted",
+        "variant": "A"
+      },
       "preview_hours": 3.0
     },
     "women-2026-12-16": {
@@ -1600,16 +1607,6 @@
   },
   "posts": [
     {
-      "at": "2026-12-20T13:22:38Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/8c411eb59cb0ce1b7feb8d54c0b1bce7fb7f94dc/headline-https-www-arsenal-com-news-odegaard-on-patience-calm-and-50--1797772945.jpg",
-      "key": "https://www.arsenal.com/news/odegaard-on-patience-calm-and-50-goals-for-arsenal-alRCT3p4tpHK",
-      "label": "Odegaard on patience, calm and 50 goals for Arsenal",
-      "media_id": "17951035995373870",
-      "state": "posted",
-      "type": "headline",
-      "variant": "A"
-    },
-    {
       "at": "2026-12-20T13:22:53Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/631dded602cfce62661c7014bf30fcf7000f38e8/headline-https-www-arsenal-com-news-team-news-two-changes-at-the-vall-1797772958.jpg",
       "key": "https://www.arsenal.com/news/team-news-two-changes-at-the-valley-aHQiG2W3abif",
@@ -2198,10 +2195,20 @@
       "state": "posted",
       "type": "headline",
       "variant": "A"
+    },
+    {
+      "at": "2027-01-02T12:02:03Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/daa36508bd477d041dedf573fe02e05bb52a3bb2/preview-men-2027-01-02-preview-1798891232.mp4",
+      "key": "men-2027-01-02-preview",
+      "label": "Arsenal vs Ipswich Town (Premier League)",
+      "media_id": "17913455127671280",
+      "state": "posted",
+      "type": "preview",
+      "variant": "A"
     }
   ],
   "timing_counts": {
-    "3": 3
+    "3": 4
   },
   "variant_counts": {
     "branches1": {
@@ -2241,7 +2248,7 @@
       "B": 0
     },
     "preview": {
-      "A": 3,
+      "A": 4,
       "B": 0
     },
     "preview-women": {

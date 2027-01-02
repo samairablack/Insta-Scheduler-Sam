@@ -2774,6 +2774,19 @@
    "type": "headline",
    "variant": "A"
   },
+  "17913455127671280": {
+   "competition": "Premier League",
+   "label": "Arsenal vs Ipswich Town (Premier League)",
+   "match_id": "men-2027-01-02",
+   "posted_at": "2027-01-02T12:02:03Z",
+   "preview_hours": 3.0,
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "men",
+   "type": "preview",
+   "variant": "A"
+  },
   "17925632820241290": {
    "competition": "Premier League",
    "final": {
