@@ -2776,11 +2776,33 @@
   },
   "17913455127671280": {
    "competition": "Premier League",
+   "final": {
+    "navigation": 7,
+    "reach": 8,
+    "replies": 0,
+    "shares": 0,
+    "tap_exit": 1,
+    "tap_forward": 6,
+    "total_interactions": 0,
+    "views": 13
+   },
    "label": "Arsenal vs Ipswich Town (Premier League)",
    "match_id": "men-2027-01-02",
    "posted_at": "2027-01-02T12:02:03Z",
    "preview_hours": 3.0,
-   "snapshots": {},
+   "snapshots": {
+    "1h": {
+     "at": "2027-01-02T13:04:23Z",
+     "navigation": 7,
+     "reach": 8,
+     "replies": 0,
+     "shares": 0,
+     "tap_exit": 1,
+     "tap_forward": 6,
+     "total_interactions": 0,
+     "views": 13
+    }
+   },
    "source": "auto",
    "status": "collecting",
    "team": "men",
@@ -4258,6 +4280,18 @@
    "type": "fulltime-women",
    "variant": "A"
   },
+  "18102135815259305": {
+   "competition": "Premier League",
+   "label": "Arsenal vs Ipswich Town (Premier League)",
+   "match_id": "men-2027-01-02",
+   "posted_at": "2027-01-02T13:03:07Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "men",
+   "type": "branches1",
+   "variant": "A"
+  },
   "18103714907660422": {
    "final": {
     "navigation": 61,
@@ -4805,6 +4839,18 @@
    "source": "auto",
    "status": "done",
    "type": "headline",
+   "variant": "A"
+  },
+  "18125108723280958": {
+   "competition": "Premier League",
+   "label": "Arsenal vs Ipswich Town (Premier League)",
+   "match_id": "men-2027-01-02",
+   "posted_at": "2027-01-02T13:04:20Z",
+   "snapshots": {},
+   "source": "auto",
+   "status": "collecting",
+   "team": "men",
+   "type": "branches2",
    "variant": "A"
   },
   "18125441210062836": {

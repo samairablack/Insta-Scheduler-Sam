@@ -803,8 +803,22 @@
       }
     },
     "men-2027-01-02": {
-      "branches1": {},
-      "branches2": {},
+      "branches1": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/ea056d1c1103af1644a9e9ff050ebb70d44724d1/branches1-men-2027-01-02-branches1-1798894898.mp4",
+        "media_id": "18102135815259305",
+        "posted_at": "2027-01-02T13:03:07Z",
+        "state": "posted",
+        "variant": "A"
+      },
+      "branches2": {
+        "error": null,
+        "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/10f10d425f838d06c899beca307cc29102b71024/branches2-men-2027-01-02-branches2-1798894987.mp4",
+        "media_id": "18125108723280958",
+        "posted_at": "2027-01-02T13:04:20Z",
+        "state": "posted",
+        "variant": "A"
+      },
       "fulltime": {},
       "halftime": {},
       "kickoff": "2027-01-02T15:00:00Z",
@@ -1607,26 +1621,6 @@
   },
   "posts": [
     {
-      "at": "2026-12-20T13:22:53Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/631dded602cfce62661c7014bf30fcf7000f38e8/headline-https-www-arsenal-com-news-team-news-two-changes-at-the-vall-1797772958.jpg",
-      "key": "https://www.arsenal.com/news/team-news-two-changes-at-the-valley-aHQiG2W3abif",
-      "label": "Team news: Two changes at The Valley",
-      "media_id": "17873659383661718",
-      "state": "posted",
-      "type": "headline",
-      "variant": "A"
-    },
-    {
-      "at": "2026-12-20T13:33:43Z",
-      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/7c16c7ec308aa67144f3b3e64c31920ba2ba1d10/preview-men-2026-12-20-preview-1797773593.jpg",
-      "key": "men-2026-12-20-preview",
-      "label": "Arsenal vs Man United (Premier League)",
-      "media_id": "18402392860162088",
-      "state": "posted",
-      "type": "preview",
-      "variant": "A"
-    },
-    {
       "at": "2026-12-20T13:54:34Z",
       "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/51acabacfbf17a27ace604baeccf3693abf0d09b/headline-https-www-arsenal-com-news-report-charlton-athletic-0-3-arse-1797774862.jpg",
       "key": "https://www.arsenal.com/news/report-charlton-athletic-0-3-arsenal-women-akzDI1t8pTHk",
@@ -2205,6 +2199,26 @@
       "state": "posted",
       "type": "preview",
       "variant": "A"
+    },
+    {
+      "at": "2027-01-02T13:03:07Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/ea056d1c1103af1644a9e9ff050ebb70d44724d1/branches1-men-2027-01-02-branches1-1798894898.mp4",
+      "key": "men-2027-01-02-branches1",
+      "label": "Arsenal vs Ipswich Town (Premier League)",
+      "media_id": "18102135815259305",
+      "state": "posted",
+      "type": "branches1",
+      "variant": "A"
+    },
+    {
+      "at": "2027-01-02T13:04:20Z",
+      "image_url": "https://raw.githubusercontent.com/samairablack/Insta-Scheduler-Sam/10f10d425f838d06c899beca307cc29102b71024/branches2-men-2027-01-02-branches2-1798894987.mp4",
+      "key": "men-2027-01-02-branches2",
+      "label": "Arsenal vs Ipswich Town (Premier League)",
+      "media_id": "18125108723280958",
+      "state": "posted",
+      "type": "branches2",
+      "variant": "A"
     }
   ],
   "timing_counts": {
@@ -2212,11 +2226,11 @@
   },
   "variant_counts": {
     "branches1": {
-      "A": 1,
+      "A": 2,
       "B": 0
     },
     "branches2": {
-      "A": 1,
+      "A": 2,
       "B": 0
     },
     "fulltime": {
